@@ -1,657 +1,1089 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RT Soft - Consultoria Logística e Automação de Processos</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>OutLog - Relatos de Segurança</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
-    :root {
-      --bg-app: #0b192c;
-      --surface: #1e3e62;
-      --surface-glass: rgba(30, 62, 98, 0.95);
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --border-accent: #ffb703;
-      
-      --brand-primary: #ffffff;
-      --brand-accent: #38bdf8;
-      --brand-yellow: #ffb703;
-      --brand-yellow-glow: rgba(255, 183, 3, 0.2);
-      
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.2);
+    .step-hidden { display: none; }
+    .btn-option { transition: all 0.15s ease; }
+    .btn-option:active { transform: scale(0.98); }
+    .farol-lamp-verde {
+      background: radial-gradient(circle at 30% 30%, #6ee7b7, #10b981 65%, #047857);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.75);
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-app);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
+    .farol-lamp-vermelho {
+      background: radial-gradient(circle at 30% 30%, #fda4af, #f43f5e 65%, #be123c);
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.75);
     }
-
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg-app); }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
-
-    /* Cabeçalho Compacto */
-    header {
-      background: var(--surface-glass);
-      backdrop-filter: blur(12px);
-      border-bottom: 2px solid var(--border-accent);
-      padding: 0.5rem 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .header-left { justify-self: start; }
-    .header-center { justify-self: center; text-align: center; }
-    .header-right { justify-self: end; }
-
-    .logo-container {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .logo-emblem {
-      width: 36px;
-      height: 36px;
-      background: linear-gradient(135deg, #0b192c, var(--brand-yellow));
-      color: #0b192c;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-
-    .logo-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 30%, var(--brand-accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1;
-    }
-
-    .logo-subtitle {
-      font-size: 0.65rem;
-      color: var(--brand-yellow);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .header-cta {
-      background: linear-gradient(135deg, var(--brand-yellow), #f59e0b);
-      color: #0b192c;
-      font-weight: 800;
-      padding: 0.45rem 1rem;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      font-size: 0.8rem;
-      transition: all 0.2s ease;
-    }
-
-    .header-cta:hover {
-      transform: translateY(-1px);
-    }
-
-    /* Layout Compacto de 3 Colunas */
-    .viewport-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      flex: 1;
-      padding: 8px 0;
-    }
-
-    .main-layout {
-      display: grid;
-      grid-template-columns: 240px 1fr 260px;
-      gap: 8px;
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 8px;
-      min-width: 900px;
-    }
-
-    /* Barras Laterais Fixas e Compactas */
-    .sidebar {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px;
-      height: 99%;
-      position: sticky;
-      top: 48px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .sidebar h3 {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--brand-yellow);
-      margin-bottom: 6px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border-subtle);
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-    }
-
-    /* Menu Esquerdo */
-    .menu-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .menu-item a {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.5rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-
-    .menu-item a:hover {
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--brand-accent);
-    }
-
-    .menu-item a.active {
-      background: rgba(255, 183, 3, 0.15);
-      color: var(--brand-yellow);
-      font-weight: 700;
-      border: 1px solid rgba(255, 183, 3, 0.3);
-    }
-
-    /* Coluna Central */
-    .content-column {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .pagina-conteudo {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      animation: fadeIn 0.2s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(3px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, #132847, #1e3e62);
-      border: 1px solid var(--border-accent);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hero-banner::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 4px; height: 100%;
-      background: var(--brand-yellow);
-    }
-
-    .hero-banner h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 0.4rem;
-      color: #fff;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-banner p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      max-width: 700px;
-      line-height: 1.5;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero-tags {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      background: rgba(255, 183, 3, 0.1);
-      border: 1px solid rgba(255, 183, 3, 0.3);
-      color: var(--brand-yellow);
-      padding: 0.15rem 0.5rem;
-      border-radius: 12px;
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-
-    /* Grids Compactas */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-    }
-
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 1rem;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease;
-    }
-
-    .service-card:hover {
-      border-color: var(--brand-yellow);
-    }
-
-    .service-icon {
-      width: 34px;
-      height: 34px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--brand-accent);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .service-card h4 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.25rem;
-    }
-
-    .service-card p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Caixa de Case */
-    .case-highlight-box {
-      background: rgba(255, 183, 3, 0.04);
-      border: 1px solid rgba(255, 183, 3, 0.2);
-      border-radius: 10px;
-      padding: 1rem;
-    }
-
-    .case-highlight-box h4 {
-      color: var(--brand-yellow);
-      font-size: 1rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .case-highlight-box p {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
-
-    /* Contato */
-    .contact-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 0.75rem;
-    }
-
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #ffffff;
-      padding: 0.7rem 1rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.85rem;
-      width: fit-content;
-      transition: opacity 0.2s;
-    }
-
-    .contact-btn:hover { opacity: 0.9; }
-
-    .contact-btn.email {
-      background: linear-gradient(135deg, var(--brand-accent), #0284c7);
-      color: #0b192c;
-    }
-
-    /* Widgets Laterais */
-    .widget-box {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.75rem;
-      margin-bottom: 6px;
-    }
-
-    .widget-box:last-child { margin-bottom: 0; }
-
-    .widget-title {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .widget-desc {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
-
-    .metric-value {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--brand-yellow);
-      margin-top: 0.15rem;
-    }
-
-    /* Rodapé Compacto */
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border-subtle);
-      padding: 0.75rem 1.5rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      margin-top: auto;
-    }
-
-    footer p span {
-      color: var(--brand-yellow);
-      font-weight: 700;
+    .farol-lamp-amarelo {
+      background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b 65%, #b45309);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
     }
   </style>
 </head>
-<body>
+<body class="bg-slate-900 text-slate-100">
 
-  <!-- Cabeçalho Executivo -->
-  <header>
-    <div class="header-left"></div>
-    
-    <div class="header-center">
-      <div class="logo-container" onclick="mudarPagina('home', document.getElementById('menuHome'))">
-        <div class="logo-emblem">RT</div>
-        <div style="text-align: left;">
-          <div class="logo-title">RT Soft</div>
-          <div class="logo-subtitle">Consultoria Logística & Automação</div>
+  <!-- ========================================== -->
+  <!-- MODAL DE LOGIN (APENAS MATRÍCULA)          -->
+  <!-- ========================================== -->
+  <div id="modal-login-matricula" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[100] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 px-5 py-4 border-b border-slate-800 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+          <i class="fa-solid fa-shield-halved text-lg"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider">OutLog • Relatos</h2>
+          <p class="text-[11px] text-slate-400">Informe sua matrícula para acessar</p>
         </div>
       </div>
-    </div>
 
-    <div class="header-right">
-      <button class="header-cta" onclick="mudarPagina('contato', document.getElementById('menuContato'))">Fale com Especialista</button>
-    </div>
-  </header>
-
-  <!-- Wrapper Principal -->
-  <div class="viewport-wrapper">
-    <div class="main-layout">
-
-      <!-- 1ª Coluna: Barra Lateral Esquerda (Fixa) -->
-      <aside class="sidebar">
-        <h3>Navegação</h3>
-        <ul class="menu-list">
-          <li class="menu-item"><a href="#" onclick="mudarPagina('home', this)" class="active" id="menuHome">📊 Visão Geral</a></li>
-          <li class="menu-item"><a href="#" onclick="mudarPagina('wms', this)">⚙️ Consultoria WMS</a></li>
-          <li class="menu-item"><a href="#" onclick="mudarPagina('patio', this)">🚀 Automação Pátio</a></li>
-          <li class="menu-item"><a href="#" onclick="mudarPagina('fefo', this)">📦 Controle FEFO/FIFO</a></li>
-          <li class="menu-item"><a href="#" onclick="mudarPagina('casessucesso', this)">🏆 Casos de Sucesso</a></li>
-          <li class="menu-item"><a href="#" onclick="mudarPagina('parceiros', this)">🤝 Parceiros & Clientes</a></li>
-          <li class="menu-item"><a href="#" onclick="mudarPagina('webapps', this)">🛠️ Web Apps & Nuvem</a></li>
-          <li class="menu-item"><a href="#" onclick="mudarPagina('contato', this)" id="menuContato">📞 Contato Direto</a></li>
-        </ul>
-      </aside>
-
-      <!-- 2ª Coluna: Coluna Central (Conteúdo SPA Dinâmico) -->
-      <main class="content-column">
-        
-        <!-- PÁGINA 01: VISÃO GERAL -->
-        <div id="secao-home" class="pagina-conteudo">
-          <div class="hero-banner">
-            <h2>Engenharia Logística & Software Sob Medida</h2>
-            <p>Eliminamos gargalos operacionais, planilhas instáveis e perdas de estoque por validade. Conectamos atendimento, armazém e expedição em fluxos digitais de alta performance.</p>
-            <div class="hero-tags">
-              <span class="tag">Zero Papel</span>
-              <span class="tag">Sincronização 24/7</span>
-              <span class="tag">Redução de Custos</span>
-            </div>
-          </div>
-          <div class="services-grid">
-            <div class="service-card">
-              <div class="service-icon">📋</div>
-              <h4>Diagnóstico Operacional</h4>
-              <p>Mapeamento completo dos fluxos logísticos para identificar perdas de tempo e gargalos ocultos.</p>
-            </div>
-            <div class="service-card">
-              <div class="service-icon">⚡</div>
-              <h4>Sistemas Web & APIs</h4>
-              <p>Substituição de arquivos descentralizados por plataformas web robustas baseadas em nuvem.</p>
-            </div>
-          </div>
+      <form onsubmit="event.preventDefault(); fazerLogin(false);" class="p-5 space-y-4">
+        <div>
+          <label for="usuario" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Matrícula
+          </label>
+          <input type="text" id="usuario" autocomplete="off" inputmode="text"
+            placeholder="Digite sua matrícula..."
+            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-xl px-4 py-3 text-sm text-white">
         </div>
 
-        <!-- PÁGINA 02: CONSULTORIA WMS -->
-        <div id="secao-wms" class="pagina-conteudo" style="display: none;">
-          <div class="hero-banner">
-            <h2>Consultoria WMS Especializada</h2>
-            <p>Otimizamos o endereçamento, a curva ABC e o fluxo de inventário do seu armazém para maximizar a velocidade de separação e reduzir erros de expedição.</p>
-            <div class="hero-tags">
-              <span class="tag">Endereçamento Dinâmico</span>
-              <span class="tag">Curva ABC</span>
-              <span class="tag">Acurácia de Inventário</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PÁGINA 03: AUTOMAÇÃO DE PÁTIO -->
-        <div id="secao-patio" class="pagina-conteudo" style="display: none;">
-          <div class="hero-banner">
-            <h2>Automação de Pátio & Docas</h2>
-            <p>Elimine o uso excessivo de rádios e pranchetas de papel. Gerencie filas de caminhões e chamadas de docas com painéis em tempo real.</p>
-            <div class="hero-tags">
-              <span class="tag">Zero Rádio</span>
-              <span class="tag">Controle de Portaria</span>
-              <span class="tag">Agilidade de Carga</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PÁGINA 04: CONTROLE FEFO / FIFO -->
-        <div id="secao-fefo" class="pagina-conteudo" style="display: none;">
-          <div class="hero-banner">
-            <h2>Controle Rigoroso FEFO / FIFO</h2>
-            <p>Garantia de saída por prioridade de vencimento (First Expired, First Out). Proteja sua operação contra prejuízos decorrentes de produtos vencidos.</p>
-            <div class="hero-tags">
-              <span class="tag">Algoritmo FEFO</span>
-              <span class="tag">Rastreabilidade de Lotes</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PÁGINA 05: CASOS DE SUCESSO -->
-        <div id="secao-casessucesso" class="pagina-conteudo" style="display: none;">
-          <div class="hero-banner">
-            <h2>Casos de Sucesso: Ecossistema Ambev</h2>
-            <p>Conheça como a implementação integrada da <strong>Plataforma OutLog</strong> e do módulo <strong>FEFOBOX</strong> revolucionou a operação logística do cliente Ambev.</p>
-            <div class="hero-tags">
-              <span class="tag">Cliente Ambev</span>
-              <span class="tag">OutLog & FEFOBOX</span>
-              <span class="tag">Estoque 24/7 Real-Time</span>
-            </div>
-          </div>
-
-          <div class="case-highlight-box">
-            <h4>Transformação Operacional Realizada</h4>
-            <p><strong>Desafio:</strong> Dependência de planilhas instáveis em SharePoint, preenchimento manual em papéis com siglas ambíguas, checagens constantes via rádio e pontos cegos de inventário.</p>
-            <br>
-            <p><strong>Solução RT Soft:</strong> Implantação do ecossistema digital completo composto pelo <em>ATENDIMENTO-PS</em> para pátio e carregamento e o <em>FEFOBOX / RECEBIMENTO-P1</em> para gestão de estoque virtual e endereçamento dinâmico por prioridade estrita de validade.</p>
-            <br>
-            <p><strong>Resultados:</strong> Comunicação 100% digital em 1 clique, eliminação completa de papéis e rádios, acurácia temporal contínua e ganho drástico na velocidade de atendimento e liberação de docas.</p>
-          </div>
-        </div>
-
-        <!-- PÁGINA 06: PARCEIROS & CLIENTES -->
-        <div id="secao-parceiros" class="pagina-conteudo" style="display: none;">
-          <div class="hero-banner">
-            <h2>Nossos Parceiros & Projetos</h2>
-            <p>Conheça as marcas líderes que confiam na engenharia de software e automação logística da RT Soft:</p>
-            <div class="hero-tags">
-              <span class="tag">Parcerias Estratégicas</span>
-              <span class="tag">Sistemas Dedicados</span>
-            </div>
-          </div>
-
-          <div class="services-grid">
-            <div class="service-card">
-              <div class="service-icon">🍺</div>
-              <h4>Ambev</h4>
-              <p><strong>Projeto:</strong> Plataforma OutLog & FEFOBOX.<br>Gestão completa de pátio, atendimento, carregamento e controle rigoroso de estoque virtual 24/7.</p>
-            </div>
-
-            <div class="service-card">
-              <div class="service-icon">🛒</div>
-              <h4>Mercados RedeFort</h4>
-              <p><strong>Projeto:</strong> AutoPDV RTSoft.<br>Automação inteligente para frente de caixa, agilizando transações e integrando o fluxo comercial ao estoque.</p>
-            </div>
-
-            <div class="service-card">
-              <div class="service-icon">💊</div>
-              <h4>Maxxi Farmácias</h4>
-              <p><strong>Projeto:</strong> SJ-SCAN - Atendimento Inteligente.<br>Solução voltada à triagem rápida, leitura de códigos e atendimento automatizado no varejo farmacêutico.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- PÁGINA 07: WEB APPS E NUVEM -->
-        <div id="secao-webapps" class="pagina-conteudo" style="display: none;">
-          <div class="hero-banner">
-            <h2>Desenvolvimento de Web Apps</h2>
-            <p>Criamos ferramentas sob medida conectadas a planilhas ou bancos de dados na nuvem para dar autonomia e segurança total aos operadores e diretores.</p>
-            <div class="hero-tags">
-              <span class="tag">Cloud Apps</span>
-              <span class="tag">Segurança de Dados</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PÁGINA 08: CONTATO DIRETO -->
-        <div id="secao-contato" class="pagina-conteudo" style="display: none;">
-          <div class="hero-banner">
-            <h2>Fale com a RT Soft</h2>
-            <p>Pronto para transformar a eficiência da sua operação logística? Entre em contato agora mesmo pelos nossos canais oficiais:</p>
-            
-            <div class="contact-box">
-              <a href="https://wa.me/5551981724762?text=Oi,%20como%20contrato%20seus%20servi%C3%A7os?" target="_blank" class="contact-btn">
-                💬 Chamar no WhatsApp (51 98172-4762)
-              </a>
-
-              <a href="mailto:rtsoftsoftwares@gmail.com" class="contact-btn email">
-                ✉️ Enviar E-mail (rtsoftsoftwares@gmail.com)
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </main>
-
-      <!-- 3ª Coluna: Barra Lateral Direita (Fixa) -->
-      <aside class="sidebar">
-        <h3>Performance</h3>
-        
-        <div class="widget-box">
-          <div class="widget-title">⏱️ Ganho Médio</div>
-          <div class="widget-desc">Redução no tempo de ciclo de atendimento e liberação de docas.</div>
-          <div class="metric-value">-35%</div>
-        </div>
-
-        <div class="widget-box">
-          <div class="widget-title">🛡️ Confiabilidade</div>
-          <div class="widget-desc">Uptime em soluções na nuvem sem perda de dados históricos.</div>
-          <div class="metric-value">99.9%</div>
-        </div>
-
-        <div class="widget-box">
-          <div class="widget-title">💡 Dica RT Soft</div>
-          <div class="widget-desc">A digitalização elimina erros manuais e de rádio.</div>
-        </div>
-      </aside>
-
+        <button type="submit" id="btnLogin"
+          class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>ACESSAR SISTEMA</span>
+        </button>
+      </form>
     </div>
   </div>
 
-  <!-- Rodapé -->
-  <footer>
-    <p>&copy; 2026 <span>RT Soft - Consultoria Logística e Automação de Processos</span>. Todos os direitos reservados.</p>
-  </footer>
+  <div>
+    <!-- Cabeçalho Compacto -->
+    <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+        <h1 class="text-sm font-bold tracking-wider uppercase text-slate-100">OutLog • Relatos</h1>
+        <span id="badge-usuario-logado" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300"></span>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="abrirModalMural()"
+          class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/50 text-emerald-300 flex items-center gap-1.5 transition relative">
+          <i class="fa-solid fa-users"></i>
+          <span>Mural</span>
+          <span id="badge-notificacoes-header" aria-label="Notificações não lidas" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black leading-tight animate-pulse">0</span>
+        </button>
 
-  <!-- Script de Navegação Dinâmica (SPA) -->
+        <button type="button" onclick="abrirModalMeusRelatos()"
+          class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Meus Relatos (<span id="badge-total-mes">0</span>)</span>
+        </button>
+
+        <button type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center gap-1.5 transition" onclick="carregarResumoMes(); atualizarBadgeNotificacoesHeader();">
+          Atualizar
+        </button>
+
+        <button type="button" onclick="sairDoSistema()" title="Trocar matrícula"
+          class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900 border border-rose-800/60 text-rose-300 flex items-center gap-1 transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Sair</span>
+        </button>
+
+        <span id="step-indicator" class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-800 text-slate-300">Passo 1 de 4</span>
+      </div>
+    </div>
+
+    <!-- Barra de Progresso -->
+    <div class="w-full bg-slate-800 h-1.5">
+      <div id="progress-bar" class="bg-blue-500 h-1.5 transition-all duration-300" style="width: 25%"></div>
+    </div>
+
+    <!-- Resumo das Seleções Anteriores -->
+    <div id="breadcrumb" class="hidden bg-slate-800/60 px-4 py-2 border-b border-slate-800 text-xs text-slate-300 flex flex-wrap gap-2 items-center">
+    </div>
+
+    <div class="p-4 space-y-4">
+
+      <!-- PASSO 1: TIPO DE RELATO -->
+      <div id="step-1" class="space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Selecione o Tipo de Relato</label>
+            <span id="status-sync-meta" class="text-[11px] text-slate-400">
+              <i class="fa-solid fa-rotate fa-spin mr-1 text-blue-400"></i>Aguardando login...
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" id="card-tipo-abordagem" onclick="selecionarTipo('ABORDAGEM POSITIVA (ATO INSEGURO)')"
+              class="btn-option w-full text-left p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="icon-tipo-abordagem" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
+                  <i class="fa-solid fa-user-shield text-base"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-100 truncate">ABORDAGEM POSITIVA (ATO INSEGURO)</div>
+                  <div class="text-xs text-slate-400 mt-0.5 truncate">Orientação preventiva de comportamento e Regras de Ouro</div>
+                </div>
+              </div>
+              <div id="meta-tipo-abordagem" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
+                <span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i>
+              </div>
+            </button>
+
+            <button type="button" id="card-tipo-condicao" onclick="selecionarTipo('CONDIÇÃO INSEGURA')"
+              class="btn-option w-full text-left p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="icon-tipo-condicao" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
+                  <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-100 truncate">CONDIÇÃO INSEGURA</div>
+                  <div class="text-xs text-slate-400 mt-0.5 truncate">Risco físico, estrutural, carga ou equipamento</div>
+                </div>
+              </div>
+              <div id="meta-tipo-condicao" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
+                <span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i>
+              </div>
+            </button>
+
+            <button type="button" id="card-tipo-reconhecimento" onclick="selecionarTipo('RECONHECIMENTO')"
+              class="btn-option w-full text-left p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="icon-tipo-reconhecimento" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
+                  <i class="fa-solid fa-award text-base"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-100 truncate">RECONHECIMENTO</div>
+                  <div class="text-xs text-slate-400 mt-0.5 truncate">Boa prática, cumprimento das Regras de Ouro ou atitude exemplar</div>
+                </div>
+              </div>
+              <div id="meta-tipo-reconhecimento" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
+                <span>0/1</span><i class="fa-solid fa-xmark text-rose-400"></i>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASSO 2: LOCAL -->
+      <div id="step-2" class="step-hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Onde ocorreu?</label>
+          <button type="button" onclick="irParaPasso(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-blue-400 hover:bg-slate-700">
+            <i class="fa-solid fa-arrow-left mr-1"></i>Voltar
+          </button>
+        </div>
+        <div id="grid-locais" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- PASSO 3: MODELO / TEXTO LIVRE -->
+      <div id="step-3" class="step-hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <label id="titulo-passo-3" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Escolha o Modelo</label>
+          <button type="button" onclick="voltarDoPasso3()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-blue-400 hover:bg-slate-700">
+            <i class="fa-solid fa-arrow-left mr-1"></i>Voltar
+          </button>
+        </div>
+
+        <div id="bloco-ocorrencia-escolha" class="space-y-4">
+          <div class="grid grid-cols-2 gap-2 p-1 bg-slate-950 rounded-xl border border-slate-800">
+            <button type="button" id="tab-pre" onclick="alternarModoDescricao('pre')" class="py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition">
+              <i class="fa-solid fa-list-check mr-1"></i> Modelos
+            </button>
+            <button type="button" id="tab-livre" onclick="alternarModoDescricao('livre')" class="py-2.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">
+              <i class="fa-solid fa-pen-to-square mr-1"></i> Texto Livre
+            </button>
+          </div>
+
+          <div id="box-pre-escolha" class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">Selecione um modelo:</label>
+              <button type="button" id="btn-toggle-modelos" onclick="alternarListaModelos()" class="hidden text-xs font-bold text-blue-400 hover:text-blue-300">
+                <i class="fa-solid fa-layer-group mr-1"></i>Trocar modelo
+              </button>
+            </div>
+            <div id="grid-exemplos-botoes" class="grid grid-cols-1 gap-2.5"></div>
+          </div>
+
+          <div id="visualizador-relato-inline" class="hidden bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3.5 shadow-xl">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-blue-400">Relato</span>
+                <strong id="titulo-exemplo-escolhido" class="text-sm text-white truncate block"></strong>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btn-editar-campos-modelo" onclick="reabrirModalCamposModelo()" class="hidden text-xs px-2.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 font-semibold">
+                  <i class="fa-solid fa-sliders mr-1"></i>Campos
+                </button>
+                <button type="button" onclick="copiarRelatoVisualizador()" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">
+                  <i class="fa-regular fa-copy mr-1"></i>Copiar
+                </button>
+                <button type="button" id="btn-trocar-modelo-visualizador" onclick="mostrarListaModelos()" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">
+                  <i class="fa-solid fa-rotate mr-1"></i>Modelos
+                </button>
+              </div>
+            </div>
+
+            <textarea id="texto-relato-unico" rows="6"
+              placeholder="Digite ou personalize o texto do relato aqui antes de enviar..."
+              oninput="estado.descricaoFinal = this.value"
+              class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-xl p-3.5 text-sm text-slate-100 leading-relaxed resize-y"></textarea>
+
+            <div class="border-2 border-dashed border-slate-700 rounded-xl p-3 bg-slate-900/40">
+              <input type="file" id="input-foto-camera" accept="image/*" capture="environment" class="hidden" onchange="processarImagem(event)">
+              <input type="file" id="input-foto-galeria" accept="image/*" class="hidden" onchange="processarImagem(event)">
+
+              <div id="area-sem-foto" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 text-left">
+                  <i class="fa-solid fa-camera text-xl text-slate-400 shrink-0"></i>
+                  <div>
+                    <div class="text-xs font-bold text-slate-200">Evidência (opcional)</div>
+                    <div class="text-[11px] text-slate-400">Tire uma foto ou escolha da galeria</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="document.getElementById('input-foto-camera').click()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition">
+                    <i class="fa-solid fa-camera mr-1 text-blue-400"></i>Câmera
+                  </button>
+                  <button type="button" onclick="document.getElementById('input-foto-galeria').click()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition">
+                    <i class="fa-solid fa-images mr-1 text-emerald-400"></i>Galeria
+                  </button>
+                </div>
+              </div>
+
+              <div id="area-com-foto" class="hidden space-y-2 text-center">
+                <img id="preview-foto" src="" alt="Preview" class="max-h-40 mx-auto rounded-lg border border-slate-700 object-contain">
+                <div class="flex justify-center gap-2 pt-1">
+                  <button type="button" onclick="document.getElementById('input-foto-camera').click()" class="px-3 py-1.5 bg-slate-800 text-xs rounded text-slate-200">Câmera</button>
+                  <button type="button" onclick="document.getElementById('input-foto-galeria').click()" class="px-3 py-1.5 bg-slate-800 text-xs rounded text-slate-200">Galeria</button>
+                  <button type="button" onclick="removerFoto()" class="px-3 py-1.5 bg-rose-950/60 text-rose-400 border border-rose-800/50 text-xs rounded">Remover</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="btn-enviar-final" onclick="iniciarFluxoEnvioRelato()"
+              class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span id="txt-btn-enviar">Enviar Relato sem Imagem</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCESSO -->
+      <div id="step-sucesso" class="step-hidden py-6 text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+          <h2 class="text-base font-bold text-white">Relato Enviado!</h2>
+          <p class="text-xs text-slate-400 mt-1">Os dados já foram gravados na aba RELATOS.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button type="button" onclick="resetarFormulario()" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
+            <i class="fa-solid fa-plus mr-1"></i> Registrar Novo Relato
+          </button>
+          <button type="button" onclick="abrirModalMeusRelatos()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">
+            <i class="fa-solid fa-list-ul mr-1"></i> Ver Meus Relatos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAIS AUXILIARES -->
+  <div id="modal-campos-modelo" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[60] flex items-center justify-center p-3">
+    <div class="bg-slate-900 border border-blue-500/40 rounded-2xl w-full max-w-md flex flex-col shadow-2xl overflow-hidden max-h-[90vh]">
+      <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider truncate">Preencher Modelo</h2>
+          <p id="subtitulo-modal-campos-modelo" class="text-[11px] text-blue-300 truncate"></p>
+        </div>
+        <button type="button" onclick="fecharModalCamposModelo(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="corpo-modal-campos-modelo" class="p-4 space-y-3 overflow-y-auto"></div>
+      <div class="bg-slate-950/80 px-4 py-3 border-t border-slate-800 flex items-center gap-2">
+        <button type="button" onclick="fecharModalCamposModelo(true)" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">Pular e editar no texto</button>
+        <button type="button" onclick="aplicarModalCamposModelo()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-check"></i><span>Montar Relato</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-escolher-colaborador" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+    <div class="bg-slate-900 border border-amber-500/50 rounded-2xl w-full max-w-md flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-user-tie text-amber-400 text-sm"></i>
+          <div>
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider">Relato de Terceiro</h2>
+            <p class="text-[11px] text-amber-300/90">Modo [Administrador]: selecione ou digite o colaborador</p>
+          </div>
+        </div>
+        <button type="button" onclick="fecharModalEscolherColaborador()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 space-y-3.5">
+        <div>
+          <label for="select-colaborador-terceiro" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Colaboradores</label>
+          <select id="select-colaborador-terceiro" onchange="sincronizarSelectColaboradorTerceiro()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></select>
+        </div>
+        <div>
+          <label for="input-colaborador-terceiro" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Ou Digite o Nome do Colaborador</label>
+          <input type="text" id="input-colaborador-terceiro" placeholder="Ex: Jose Pedro" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-amber-400">
+        </div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <button type="button" onclick="fecharModalEscolherColaborador()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">Cancelar</button>
+          <button type="button" onclick="confirmarColaboradorEEnviar()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-paper-plane"></i><span>Enviar Relato</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-mural-seguranca" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-h-[88vh] h-[87vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-comments"></i></div>
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider truncate">Mural de Segurança</h2>
+            <p class="text-[11px] text-slate-400 truncate">Curtidas, comentários e solicitações nos seus relatos</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="btn-aba-feed-mural" onclick="alternarAbaMural('feed')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-600/25 border border-emerald-500/50 text-emerald-300 transition flex items-center gap-1"><i class="fa-solid fa-newspaper"></i><span>Feed</span></button>
+          <button type="button" id="btn-aba-notificacoes-mural" onclick="alternarAbaMural('notificacoes')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-bell"></i><span>Notificações</span><span id="badge-notificacoes-mural" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
+          </button>
+          <button type="button" onclick="carregarFeedMural()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 transition"><i class="fa-solid fa-rotate"></i></button>
+          <button type="button" onclick="fecharModalMural()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div id="feed-mural-container" class="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-3 bg-slate-900/60"></div>
+      <div id="notificacoes-mural-container" class="hidden flex-1 min-h-0 overflow-y-auto p-3.5 space-y-3 bg-slate-900/60"></div>
+    </div>
+  </div>
+
+  <div id="modal-meus-relatos" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-5xl max-h-[92vh] h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h2 id="titulo-modal-relatos" class="text-sm font-bold text-white uppercase tracking-wider truncate">Meus Relatos do Mês</h2>
+          <p id="subtitulo-modal-relatos" class="text-[11px] text-slate-400 truncate"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="btn-voltar-farol" onclick="mostrarVisaoFarolAdmin()" class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 transition"><i class="fa-solid fa-traffic-light mr-1"></i>Farol</button>
+          <button type="button" onclick="fecharModalMeusRelatos()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <div id="abas-admin-relatos" class="hidden bg-slate-950/90 px-3 py-2 border-b border-slate-800 flex items-center gap-2 flex-wrap">
+        <button type="button" id="btn-tab-admin-farol" onclick="alternarAbaAdmin('farol')" class="text-xs font-bold px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 flex items-center gap-1.5 transition"><i class="fa-solid fa-traffic-light"></i><span>Farol dos Usuários</span></button>
+        <button type="button" id="btn-tab-admin-apelidos" onclick="alternarAbaAdmin('apelidos')" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center gap-1.5 transition"><i class="fa-solid fa-id-card"></i><span>Apelidos</span></button>
+        <button type="button" id="btn-tab-admin-modelos" onclick="alternarAbaAdmin('modelos')" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center gap-1.5 transition"><i class="fa-solid fa-list-check"></i><span>Modelos</span></button>
+      </div>
+
+      <div id="conteudo-tab-admin-farol" class="flex-1 min-h-0 flex flex-col overflow-hidden">
+        <div id="barra-filtro-admin-farol" class="hidden p-3 bg-slate-950/70 border-b border-slate-800">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="select-filtro-usuario-admin" onchange="selecionarUsuarioNoAdmin(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400"></select>
+            <div class="flex gap-1.5">
+              <input type="text" id="input-filtro-usuario-admin" placeholder="Digitar nome do usuário..." onkeydown="if(event.key==='Enter'){event.preventDefault();consultarUsuarioDigitadoAdmin();}" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+              <button type="button" onclick="consultarUsuarioDigitadoAdmin()" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 transition">Ver</button>
+            </div>
+          </div>
+        </div>
+        <div id="resumo-metas-modal" class="grid grid-cols-3 gap-2 p-3 bg-slate-950/60 border-b border-slate-800 text-center">
+          <div id="pill-modal-abordagem" class="p-2 rounded-lg bg-slate-900 border border-rose-500/50"><div class="text-[10px] font-bold text-slate-400 uppercase">Abordagem</div><div id="modal-cont-abordagem" class="text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1"><span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i></div></div>
+          <div id="pill-modal-condicao" class="p-2 rounded-lg bg-slate-900 border border-rose-500/50"><div class="text-[10px] font-bold text-slate-400 uppercase">Cond. Insegura</div><div id="modal-cont-condicao" class="text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1"><span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i></div></div>
+          <div id="pill-modal-reconhecimento" class="p-2 rounded-lg bg-slate-900 border border-rose-500/50"><div class="text-[10px] font-bold text-slate-400 uppercase">Reconhecimento</div><div id="modal-cont-reconhecimento" class="text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1"><span>0/1</span><i class="fa-solid fa-xmark text-rose-400"></i></div></div>
+        </div>
+        <div id="lista-meus-relatos" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 min-h-0"></div>
+      </div>
+
+      <div id="conteudo-tab-admin-apelidos" class="hidden flex-1 min-h-0 overflow-y-auto p-4">
+        <div class="max-w-xl mx-auto bg-slate-950/90 border border-amber-500/35 rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300"><i class="fa-solid fa-id-card mr-1.5"></i> Criar / Salvar Nome Padrão (aba apelidosCadastro)</span>
+            <span id="status-apelido-cadastro" class="text-[11px] text-slate-400"></span>
+          </div>
+          <div class="space-y-2.5">
+            <div><label for="input-nome-resumido-admin" class="block text-xs font-semibold text-slate-400 mb-1">Nome resumido</label><input type="text" id="input-nome-resumido-admin" placeholder="Ex: Alcemar Silva" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></div>
+            <div><label for="input-nome-padrao-admin" class="block text-xs font-semibold text-slate-400 mb-1">Nome padrão RELATOS</label><input type="text" id="input-nome-padrao-admin" placeholder="Ex: Alcemar da Silva Fortes" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></div>
+          </div>
+          <button type="button" onclick="salvarNomePadraoAdmin()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-floppy-disk"></i><span>Salvar na Planilha (apelidosCadastro)</span></button>
+        </div>
+      </div>
+
+      <div id="conteudo-tab-admin-modelos" class="hidden flex-1 min-h-0 overflow-y-auto p-4">
+        <div class="max-w-2xl mx-auto bg-slate-950/90 border border-blue-500/35 rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-300"><i class="fa-solid fa-list-check mr-1.5"></i> Modelos de relatos (padraoRelatos)</span>
+            <span id="status-modelo-relato" class="text-[11px] text-slate-400"></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="admin-modelo-tipo" onchange="aoAlterarTipoModeloAdmin()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
+              <option value="ABORDAGEM POSITIVA (ATO INSEGURO)">ABORDAGEM POSITIVA (ATO INSEGURO)</option>
+              <option value="CONDIÇÃO INSEGURA">CONDIÇÃO INSEGURA</option>
+              <option value="RECONHECIMENTO">RECONHECIMENTO</option>
+            </select>
+            <select id="admin-modelo-existente" onchange="selecionarModeloAdmin(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white"><option value="">Novo modelo...</option></select>
+          </div>
+          <input type="text" id="admin-modelo-titulo" maxlength="120" placeholder="Título resumido do exemplo" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400">
+          <textarea id="admin-modelo-mensagem" rows="5" placeholder="Mensagem completa. Use {placa}, {motorista}, {nome}..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400"></textarea>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="novoModeloAdmin()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Novo</button>
+            <button type="button" onclick="salvarModeloAdmin()" class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Salvar</button>
+            <button type="button" onclick="excluirModeloAdmin()" class="py-2.5 rounded-xl bg-rose-900/70 hover:bg-rose-800 text-rose-100 text-xs font-bold">Excluir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-interacao-relato" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[70] flex items-center justify-center p-3">
+    <div class="w-full max-w-xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="titulo-modal-interacao-relato" class="text-sm font-bold text-white">Comentar relato</h3>
+          <p id="subtitulo-modal-interacao-relato" class="text-[11px] text-slate-400 mt-0.5">Seu comentário será registrado no histórico de interações.</p>
+        </div>
+        <button type="button" onclick="fecharModalInteracaoRelato()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div id="aviso-modal-interacao-relato" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg p-2"></div>
+        <textarea id="texto-modal-interacao-relato" rows="5" maxlength="5000" placeholder="Escreva aqui..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 resize-y"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <span id="contador-modal-interacao-relato" class="text-[10px] text-slate-500">0 / 5000</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="fecharModalInteracaoRelato()" class="px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">Cancelar</button>
+            <button type="button" id="btn-salvar-interacao-relato" onclick="salvarInteracaoRelatoModal()" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i><span id="texto-btn-salvar-interacao-relato">Publicar comentário</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loader" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center z-50">
+    <div class="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+    <p id="texto-loader" class="text-xs font-semibold text-slate-300 mt-3 tracking-wider uppercase">Salvando na Planilha...</p>
+  </div>
+
   <script>
-    function mudarPagina(nomeSecao, elementoMenu) {
-      const paginas = document.querySelectorAll('.pagina-conteudo');
-      paginas.forEach(p => p.style.display = 'none');
+    // ============================================================
+    // CONFIGURAÇÃO DA API (COLE A URL /exec DO SEU WEB APP AQUI)
+    // ============================================================
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzSGJihV_x_eFA1-yzJisl6naV8deqknfylzwoqWkd_7Cnwry8KS6xYeVxL1glsfXMy/exec";
+    const LOCAL_STORAGE_MATRICULA = "outlog_matricula";
 
-      const alvo = document.getElementById('secao-' + nomeSecao);
-      if (alvo) {
-        alvo.style.display = 'flex';
-      }
+    function criarRunnerGAS() {
+  let _onSuccess = function () {};
+  let _onFailure = function (err) { console.error(err); };
 
-      const links = document.querySelectorAll('.menu-list a');
-      links.forEach(l => l.classList.remove('active'));
-      if (elementoMenu) {
-        elementoMenu.classList.add('active');
-      }
+  const builder = {
+    withSuccessHandler(fn) { _onSuccess = typeof fn === "function" ? fn : function () {}; return proxy; },
+    withFailureHandler(fn) { _onFailure = typeof fn === "function" ? fn : function () {}; return proxy; }
+  };
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  const proxy = new Proxy(builder, {
+    get(target, prop) {
+      if (prop in target) return target[prop];
+      return function (...args) {
+        const acao = String(prop);
+        const corpo = { action: acao, args };
+        if (acao === "validarLoginGitHub") {
+          corpo.usuario = String(args[0] ?? "").trim();
+        }
+
+        fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(corpo)
+        })
+          .then(async (resp) => {
+            const txt = await resp.text();
+            try { return JSON.parse(txt); }
+            catch (_) { throw new Error("Resposta não-JSON do Web App: " + txt.slice(0, 140)); }
+          })
+          .then((dados) => _onSuccess(dados))
+          .catch((erro) => _onFailure(erro));
+      };
     }
-  </script>
+  });
+  return proxy;
+}
 
+    if (typeof window.google === "undefined") window.google = {};
+    if (!window.google.script) window.google.script = {};
+    Object.defineProperty(window.google.script, "run", {
+      get: function () { return criarRunnerGAS(); },
+      configurable: true
+    });
+
+    // ============================================================
+    // CONSTANTES E ESTADO
+    // ============================================================
+    const NOME_ADMIN_EXIBICAO = "Richard Ferreira";
+    const LOCAIS = [
+      "OFICINA MACRO", "RF", "DESCARGA", "REVENDA",
+      "VASILHAME REVENDA", "INSUMOS VELHO", "ILHA", "SELO", "LINHAS", "INSUMOS NOVO",
+      "FRENTE DA ILHA", "BAIXO GIRO", "REFEITORIO", "QUIMICOS", "PORTARIA", "XAROPARIA"
+    ];
+    const USUARIOS_TERCEIROS = [];
+    const METAS_PADRAO = {
+      "ABORDAGEM POSITIVA (ATO INSEGURO)": 2,
+      "CONDIÇÃO INSEGURA": 2,
+      "RECONHECIMENTO": 1
+    };
+
+    let PADRAO_RELATOS = [];
+    let cachePostsMural = [];
+    let cacheNotificacoesMural = [];
+    let cacheAtividadesMural = [];
+    let totalAtividadesNaoLidasMural = 0;
+    let abaAtualMural = "feed";
+    let abaAtualAdmin = "farol";
+    let indicePostInteracaoMural = -1;
+    let tipoInteracaoModalMural = "COMENTARIO";
+    let origemInteracaoModal = "mural";
+    let objetoRelatoResumoSelecionado = null;
+    let contextoMeusRelatosAtual = null;
+
+    function limparEspacosFront(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
+    function chaveSemAcentoFront(v) { return limparEspacosFront(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+    function normalizarChaveUsuario(v) { return chaveSemAcentoFront(v); }
+    function nomeEhAdmin(v) {
+      const c = chaveSemAcentoFront(v);
+      return c === "[administrador]" || c === "administrador" || c === "richard ferreira";
+    }
+
+    let estado = {
+      colaboradorLogado: "",
+      colaborador: "",
+      matricula: "",
+      acessos: [],
+      tipo: "",
+      local: "",
+      modoDescricao: "pre",
+      indiceExemploSelecionado: 0,
+      valoresChaves: {},
+      dataOcorrido: "",
+      horaOcorrido: "",
+      descricaoFinal: "",
+      imagemBase64: "",
+      modoModalAdmin: "farol",
+      usuarioConsultadoAdmin: NOME_ADMIN_EXIBICAO,
+      resumoPorUsuarioAdmin: {},
+      listaApelidosCadastro: [],
+      listaUsuariosRelatosAdmin: [],
+      modeloAdminSelecionado: null,
+      resumoMes: {
+        contadores: { "ABORDAGEM POSITIVA (ATO INSEGURO)": 0, "CONDIÇÃO INSEGURA": 0, "RECONHECIMENTO": 0 },
+        metas: { ...METAS_PADRAO },
+        relatos: []
+      }
+    };
+
+    // ============================================================
+    // LOGIN NO PADRÃO DO OUTRO APP (fazerLogin -> validarLogin -> res.nome)
+    // ============================================================
+    function obterSessaoLocal() {
+      try {
+        const raw = localStorage.getItem("outlog_sessao");
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function salvarSessaoLocalmente(matricula, ip, nome, acesso) {
+      try {
+        localStorage.setItem("outlog_sessao", JSON.stringify({
+          matricula, ip, nome, acesso: Array.isArray(acesso) ? acesso : [], ts: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function limparSessaoLocal() {
+      try { localStorage.removeItem("outlog_sessao"); } catch (e) {}
+    }
+
+    function exibirModalCustomizado(mensagem) {
+      const overlay = document.createElement("div");
+      overlay.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(3,9,18,0.78);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:center;z-index:99999;";
+      const modalBox = document.createElement("div");
+      modalBox.style.cssText = "background:#111d2e;color:#e8eef7;padding:24px;border-radius:14px;border:1px solid rgba(148,163,184,0.22);box-shadow:0 24px 64px rgba(0,0,0,0.65);max-width:400px;width:88%;text-align:center;border-top:4px solid #ef4444;";
+      const textoMsg = document.createElement("p");
+      textoMsg.innerText = mensagem;
+      textoMsg.style.cssText = "font-size:14px;color:#cbd5e1;line-height:1.55;margin:0 0 20px 0;font-weight:500;";
+      const btnFechar = document.createElement("button");
+      btnFechar.innerText = "OK";
+      btnFechar.style.cssText = "background:#dc2626;color:#fff;border:none;padding:9px 32px;font-size:13.5px;border-radius:8px;cursor:pointer;font-weight:700;";
+      btnFechar.onclick = () => overlay.remove();
+      modalBox.appendChild(textoMsg);
+      modalBox.appendChild(btnFechar);
+      overlay.appendChild(modalBox);
+      document.body.appendChild(overlay);
+    }
+
+    function registrarLogSeguro(msg, usuario) {
+      try {
+        google.script.run.withFailureHandler(() => {}).registrarLog(msg, usuario);
+      } catch (e) {}
+    }
+
+    async function fazerLogin(autoLogin = false) {
+      const inputUser = document.getElementById("usuario");
+      let usuario = inputUser ? inputUser.value.trim() : "";
+      if (!usuario && autoLogin) {
+        usuario = localStorage.getItem(LOCAL_STORAGE_MATRICULA) || "";
+        if (usuario && inputUser) inputUser.value = usuario;
+      }
+      if (!usuario) {
+        if (!autoLogin) alert("Digite a matrícula");
+        return;
+      }
+
+      try { localStorage.setItem(LOCAL_STORAGE_MATRICULA, usuario); } catch (e) {}
+
+      const btn = document.getElementById("btnLogin");
+      const txtOriginal = btn ? btn.innerHTML : '<i class="fa-solid fa-right-to-bracket"></i><span>ACESSAR SISTEMA</span>';
+      const restaurarBotao = () => {
+        if (btn) { btn.innerHTML = txtOriginal; btn.disabled = false; }
+      };
+      if (btn) { btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i><span>Validando...</span>'; btn.disabled = true; }
+
+      const sessaoExistente = obterSessaoLocal();
+      let userIp = sessaoExistente ? (sessaoExistente.ip || "IP não identificado") : "IP não identificado";
+      try {
+        const respIp = await fetch("https://api.ipify.org?format=json");
+        if (respIp.ok) {
+          const dataIp = await respIp.json();
+          userIp = dataIp.ip || userIp;
+        }
+      } catch (err) {}
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          restaurarBotao();
+          if (res && res.success) {
+            const nomeValidado = obterNomeUsuarioBase(res.nome || usuario);
+            salvarSessaoLocalmente(usuario, userIp, nomeValidado, res.acesso);
+            registrarLogSeguro(`Login efetuado com sucesso | IP: ${userIp}`, nomeValidado);
+
+            estado.matricula = usuario;
+            estado.colaboradorLogado = nomeValidado;
+            estado.colaborador = nomeValidado;
+            estado.acessos = Array.isArray(res.acesso) ? res.acesso : [];
+
+            aplicarUsuarioNaInterface(nomeValidado);
+            document.getElementById("modal-login-matricula").classList.add("hidden");
+            inicializarApp();
+          } else {
+            limparSessaoLocal();
+            const stringResposta = res ? String(res.status || res.motivo || res.error || res.mensagem || "").toUpperCase() : "";
+            registrarLogSeguro(`Usuario tentou acesso Ambev | IP: ${userIp}`, usuario);
+
+            let mensagemFinal = (res && res.mensagem) ? res.mensagem : "Matrícula não encontrada.";
+            if (stringResposta.includes("NOK") || (res && res.nok)) {
+              mensagemFinal = "Acesso temporariamente indisponível, aguardando permissão oficial para uso do sistema OutLog.";
+            }
+            if (!autoLogin) exibirModalCustomizado(mensagemFinal);
+          }
+        })
+        .withFailureHandler((e) => {
+          restaurarBotao();
+          if (!autoLogin) exibirModalCustomizado("Erro de conexão: " + (e && e.message ? e.message : e));
+        })
+        .validarLoginGitHub(usuario);
+    }
+
+    function aplicarUsuarioNaInterface(nome) {
+      const badge = document.getElementById("badge-usuario-logado");
+      if (badge) { badge.innerText = nome; badge.classList.remove("hidden"); }
+    }
+
+    function sairDoSistema() {
+      limparSessaoLocal();
+      estado.colaboradorLogado = "";
+      estado.colaborador = "";
+      estado.matricula = "";
+      estado.acessos = [];
+      estado.resumoPorUsuarioAdmin = {};
+      document.getElementById("badge-usuario-logado").classList.add("hidden");
+      document.getElementById("usuario").value = "";
+      document.getElementById("modal-login-matricula").classList.remove("hidden");
+      setTimeout(() => document.getElementById("usuario").focus(), 50);
+    }
+
+    function resolverNomeViaApelidosFront(valor, listaApelidos) {
+      const limpo = limparEspacosFront(valor);
+      if (!limpo) return "";
+      if (nomeEhAdmin(limpo)) return NOME_ADMIN_EXIBICAO;
+      const chave = chaveSemAcentoFront(limpo);
+      const lista = Array.isArray(listaApelidos) ? listaApelidos : (estado.listaApelidosCadastro || []);
+      for (let i = 0; i < lista.length; i++) {
+        const item = lista[i];
+        const resumido = limparEspacosFront(item.nomeResumido);
+        const padrao = limparEspacosFront(item.nomePadrao);
+        if ((resumido && chave === chaveSemAcentoFront(resumido)) || (padrao && chave === chaveSemAcentoFront(padrao))) {
+          return padrao || resumido || limpo;
+        }
+      }
+      return limpo;
+    }
+
+    function obterNomeUsuarioBase(valor) {
+      const limpo = limparEspacosFront(valor);
+      if (!limpo) return "";
+      if (nomeEhAdmin(limpo)) return NOME_ADMIN_EXIBICAO;
+      return resolverNomeViaApelidosFront(limpo);
+    }
+
+    function usuarioEhAdministrador() { return nomeEhAdmin(estado.colaboradorLogado || estado.colaborador); }
+
+    function obterTodosUsuariosAdmin() {
+      const mapa = new Map();
+      (estado.listaUsuariosRelatosAdmin || []).forEach(n => { const c = limparEspacosFront(n); if (c && !mapa.has(chaveSemAcentoFront(c))) mapa.set(chaveSemAcentoFront(c), c); });
+      (estado.listaApelidosCadastro || []).forEach(item => { const c = limparEspacosFront(item.nomePadrao || item.nomeResumido); if (c && !mapa.has(chaveSemAcentoFront(c))) mapa.set(chaveSemAcentoFront(c), c); });
+      [NOME_ADMIN_EXIBICAO, ...USUARIOS_TERCEIROS].forEach(u => { const c = limparEspacosFront(u); if (c && !mapa.has(chaveSemAcentoFront(c))) mapa.set(chaveSemAcentoFront(c), c); });
+      return Array.from(mapa.values()).sort((a, b) => a.localeCompare(b, "pt-BR"));
+    }
+
+    function carregarApelidosCadastroFront() {
+      if (!estado.colaboradorLogado) return;
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          estado.listaApelidosCadastro = res.apelidos || [];
+          const nomeResolvido = resolverNomeViaApelidosFront(estado.colaboradorLogado, estado.listaApelidosCadastro);
+          if (nomeResolvido && chaveSemAcentoFront(estado.colaborador) !== chaveSemAcentoFront(nomeResolvido)) {
+            estado.colaboradorLogado = nomeResolvido; estado.colaborador = nomeResolvido;
+            aplicarUsuarioNaInterface(nomeResolvido);
+            carregarResumoMes(); atualizarBadgeNotificacoesHeader();
+          }
+        }
+      }).listarApelidosCadastro();
+    }
+
+    function salvarNomePadraoAdmin() {
+      const inputRes = document.getElementById("input-nome-resumido-admin");
+      const inputPad = document.getElementById("input-nome-padrao-admin");
+      const statusEl = document.getElementById("status-apelido-cadastro");
+      const nomeResumido = limparEspacosFront(inputRes && inputRes.value);
+      const nomePadrao = limparEspacosFront(inputPad && inputPad.value);
+      if (!nomeResumido || !nomePadrao) { alert("Preencha nome resumido e nome padrão."); return; }
+      if (statusEl) statusEl.innerText = "Salvando...";
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          estado.listaApelidosCadastro = res.apelidos || estado.listaApelidosCadastro;
+          estado.resumoPorUsuarioAdmin = {};
+          if (statusEl) statusEl.innerText = "Salvo!";
+          inputRes.value = ""; inputPad.value = "";
+          popularControlesAdminModal(nomePadrao);
+        } else alert((res && res.mensagem) || "Erro ao salvar.");
+      }).salvarApelidoCadastro({ nomeResumido, nomePadrao });
+    }
+
+    function renderizarLocais() {
+      const grid = document.getElementById("grid-locais");
+      if (!grid) return;
+      grid.innerHTML = LOCAIS.map(local => `<button type="button" onclick="selecionarLocal('${local}')" class="btn-option p-4 rounded-xl bg-slate-800/90 hover:bg-blue-600/20 border border-slate-700 hover:border-blue-500 text-xs font-bold text-slate-100 text-center transition">${local}</button>`).join("");
+    }
+
+    document.addEventListener("input", function (e) {
+      if (e.target && e.target.id === "texto-modal-interacao-relato") atualizarContadorInteracaoRelato();
+    });
+
+    function carregarResumoMes() {
+      if (!estado.colaborador) return;
+      const statusSync = document.getElementById("status-sync-meta");
+      if (statusSync) statusSync.innerHTML = `<i class="fa-solid fa-rotate fa-spin mr-1 text-blue-400"></i>Verificando metas...`;
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          estado.resumoMes.contadores = res.contadores || estado.resumoMes.contadores;
+          estado.resumoMes.metas = res.metas || estado.resumoMes.metas;
+          estado.resumoMes.relatos = res.relatos || [];
+          if (usuarioEhAdministrador()) {
+            estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(NOME_ADMIN_EXIBICAO)] = {
+              nome: NOME_ADMIN_EXIBICAO, contadores: { ...estado.resumoMes.contadores }, metas: { ...estado.resumoMes.metas }, relatos: [...estado.resumoMes.relatos]
+            };
+          }
+          if (statusSync) statusSync.innerHTML = `<i class="fa-solid fa-check text-emerald-400 mr-1"></i>Metas do mês atualizadas`;
+        }
+        atualizarVisualMetasBotoes();
+      }).withFailureHandler(() => atualizarVisualMetasBotoes()).obterResumoRelatosMes(obterNomeUsuarioBase(estado.colaborador));
+    }
+
+    function aplicarEstiloCardMeta(cardId, iconId, badgeId, atual, meta) {
+      const card = document.getElementById(cardId), icon = document.getElementById(iconId), badge = document.getElementById(badgeId);
+      if (!card || !icon || !badge) return;
+      const ok = atual >= meta;
+      icon.className = ok ? "w-10 h-10 rounded-lg bg-slate-900 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0" : "w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0";
+      badge.className = ok ? "shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-emerald-500/60 text-emerald-300 font-bold text-xs tracking-wide flex items-center gap-1.5" : "shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5";
+      badge.innerHTML = `<span>${atual}/${meta}</span><i class="fa-solid ${ok ? "fa-check text-emerald-400" : "fa-xmark text-rose-400"}"></i>`;
+    }
+
+    function atualizarVisualMetasBotoes() {
+      const c = estado.resumoMes.contadores, m = estado.resumoMes.metas;
+      aplicarEstiloCardMeta("card-tipo-abordagem", "icon-tipo-abordagem", "meta-tipo-abordagem", c["ABORDAGEM POSITIVA (ATO INSEGURO)"] || 0, m["ABORDAGEM POSITIVA (ATO INSEGURO)"] || 2);
+      aplicarEstiloCardMeta("card-tipo-condicao", "icon-tipo-condicao", "meta-tipo-condicao", c["CONDIÇÃO INSEGURA"] || 0, m["CONDIÇÃO INSEGURA"] || 2);
+      aplicarEstiloCardMeta("card-tipo-reconhecimento", "icon-tipo-reconhecimento", "meta-tipo-reconhecimento", c["RECONHECIMENTO"] || 0, m["RECONHECIMENTO"] || 1);
+      const badgeTotal = document.getElementById("badge-total-mes");
+      if (badgeTotal) badgeTotal.innerText = estado.resumoMes.relatos.length;
+    }
+
+    function alternarAbaAdmin(aba) {
+      abaAtualAdmin = aba;
+      document.getElementById("conteudo-tab-admin-farol").classList.toggle("hidden", aba !== "farol");
+      document.getElementById("conteudo-tab-admin-apelidos").classList.toggle("hidden", aba !== "apelidos");
+      document.getElementById("conteudo-tab-admin-modelos").classList.toggle("hidden", aba !== "modelos");
+      if (aba === "modelos") renderizarListaModelosAdmin();
+      if (aba === "farol" && estado.modoModalAdmin === "farol") mostrarVisaoFarolAdmin();
+    }
+
+    function popularControlesAdminModal(nomeSelecionado) {
+      const select = document.getElementById("select-filtro-usuario-admin"), input = document.getElementById("input-filtro-usuario-admin");
+      if (!select || !input) return;
+      renderizarListaModelosAdmin();
+      const usuarios = obterTodosUsuariosAdmin(), nomeResolvido = obterNomeUsuarioBase(nomeSelecionado || ""), atualNorm = chaveSemAcentoFront(nomeResolvido);
+      select.innerHTML = `<option value="">-- Escolha um usuário --</option>` + usuarios.map(u => `<option value="${u}" ${chaveSemAcentoFront(u) === atualNorm ? "selected" : ""}>${u}</option>`).join("");
+      input.value = nomeResolvido || "";
+    }
+
+    function abrirModalMeusRelatos() {
+      const modal = document.getElementById("modal-meus-relatos");
+      modal.classList.remove("hidden");
+      carregarApelidosCadastroFront(); carregarModelosRelatos(); carregarResumoMes();
+      if (usuarioEhAdministrador()) {
+        document.getElementById("abas-admin-relatos").classList.remove("hidden");
+        document.getElementById("barra-filtro-admin-farol").classList.remove("hidden");
+        popularControlesAdminModal(""); alternarAbaAdmin("farol"); mostrarVisaoFarolAdmin(); carregarUsuariosFarolAdmin();
+      } else {
+        document.getElementById("abas-admin-relatos").classList.add("hidden");
+        document.getElementById("barra-filtro-admin-farol").classList.add("hidden");
+        document.getElementById("conteudo-tab-admin-farol").classList.remove("hidden");
+        document.getElementById("conteudo-tab-admin-apelidos").classList.add("hidden");
+        document.getElementById("conteudo-tab-admin-modelos").classList.add("hidden");
+        document.getElementById("btn-voltar-farol").classList.add("hidden");
+        document.getElementById("resumo-metas-modal").classList.remove("hidden");
+        renderizarResumoEUsuariosNoModal(obterNomeUsuarioBase(estado.colaborador), estado.resumoMes.contadores, estado.resumoMes.metas, estado.resumoMes.relatos);
+      }
+    }
+
+    function carregarUsuariosFarolAdmin() {
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          estado.listaUsuariosRelatosAdmin = Array.isArray(res.usuarios) ? res.usuarios : [];
+          popularControlesAdminModal(estado.modoModalAdmin === "usuario" ? estado.usuarioConsultadoAdmin : "");
+          if (estado.modoModalAdmin === "farol") mostrarVisaoFarolAdmin();
+        }
+      }).listarUsuariosRelatosAdmin();
+    }
+
+    function mostrarVisaoFarolAdmin() {
+      estado.modoModalAdmin = "farol";
+      document.getElementById("titulo-modal-relatos").innerText = "Farol de Relatos • Todos os Usuários";
+      document.getElementById("btn-voltar-farol").classList.add("hidden");
+      document.getElementById("resumo-metas-modal").classList.add("hidden");
+      const lista = document.getElementById("lista-meus-relatos"), usuarios = obterTodosUsuariosAdmin();
+      lista.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">` + usuarios.map(u => {
+        const chave = chaveSemAcentoFront(u), info = estado.resumoPorUsuarioAdmin[chave];
+        const totalFeito = info ? (info.relatos || []).length : 0;
+        const metaTotal = info ? Object.values(info.metas || METAS_PADRAO).reduce((a, b) => a + (Number(b) || 0), 0) : 5;
+        const bateu = info && totalFeito >= metaTotal;
+        return `<button type="button" onclick="consultarRelatosUsuarioAdmin('${u.replace(/'/g, "\\'")}')" class="w-full text-left bg-slate-950 border ${!info ? "border-amber-500/40" : bateu ? "border-emerald-500/50" : "border-rose-500/50"} rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="text-sm font-bold text-slate-100 truncate">${escaparHtmlRelato(u)}</div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-extrabold">${totalFeito}/${metaTotal}</span>
+        </button>`;
+      }).join("") + `</div>`;
+    }
+
+    function selecionarUsuarioNoAdmin(nome) { const l = obterNomeUsuarioBase(nome); document.getElementById("input-filtro-usuario-admin").value = l || ""; if (l) consultarRelatosUsuarioAdmin(l); }
+    function consultarUsuarioDigitadoAdmin() { const d = document.getElementById("input-filtro-usuario-admin").value.trim(); if (d) consultarRelatosUsuarioAdmin(d); }
+    function consultarRelatosUsuarioAdmin(nomeAlvo) {
+      const nomeConsulta = obterNomeUsuarioBase(nomeAlvo), chave = chaveSemAcentoFront(nomeConsulta);
+      estado.modoModalAdmin = "usuario"; estado.usuarioConsultadoAdmin = nomeConsulta; alternarAbaAdmin("farol");
+      document.getElementById("btn-voltar-farol").classList.remove("hidden"); document.getElementById("resumo-metas-modal").classList.remove("hidden");
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          estado.resumoPorUsuarioAdmin[chave] = { nome: nomeConsulta, contadores: res.contadores || {}, metas: res.metas || METAS_PADRAO, relatos: res.relatos || [] };
+          renderizarResumoEUsuariosNoModal(nomeConsulta, res.contadores, res.metas, res.relatos);
+        }
+      }).obterResumoRelatosMes(nomeConsulta);
+    }
+
+    function renderizarResumoEUsuariosNoModal(nomeExibicao, contadores, metas, relatos) {
+      const c = contadores || {}, m = metas || METAS_PADRAO, itens = Array.isArray(relatos) ? relatos : [];
+      document.getElementById("titulo-modal-relatos").innerText = `Relatos • ${nomeExibicao}`;
+      document.getElementById("subtitulo-modal-relatos").innerText = `Operador: ${nomeExibicao}`;
+      const lista = document.getElementById("lista-meus-relatos");
+      if (!itens.length) { lista.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">Nenhum relato neste mês.</div>`; return; }
+      lista.innerHTML = itens.map(r => `<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5"><div class="flex justify-between text-[11px] text-slate-400"><span class="font-bold text-blue-300">${escaparHtmlRelato(r.tipo)}</span><span>${escaparHtmlRelato(r.dataHora)}</span></div><p class="text-xs text-slate-200 whitespace-pre-wrap">${escaparHtmlRelato(r.descricao)}</p></div>`).join("");
+    }
+
+    function fecharModalMeusRelatos() { document.getElementById("modal-meus-relatos").classList.add("hidden"); }
+
+    function obterModelosDoTipoAtual() { return (PADRAO_RELATOS || []).filter(item => normalizarChaveUsuario(item.tipo) === normalizarChaveUsuario(estado.tipo)); }
+    function carregarModelosRelatos() { google.script.run.withSuccessHandler(res => { if (res && res.status === "sucesso") { PADRAO_RELATOS = res.modelos || []; if (estado.tipo) renderizarBotoesExemplos(); renderizarListaModelosAdmin(); } }).listarPadraoRelatos(); }
+    function extrairCamposModelo(msg) { const out = [], v = new Set(), rx = /\{\s*([^{}]+?)\s*\}/g; let m; while ((m = rx.exec(String(msg || ""))) !== null) { const id = m[1].trim().toLowerCase(); if (!v.has(id)) { v.add(id); out.push({ id, chave: m[1].trim(), label: m[1].trim() }); } } return out; }
+    function escaparHtmlRelato(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c])); }
+    function obterDataAtualFormatada() { const a = new Date(); return `${String(a.getDate()).padStart(2,"0")}/${String(a.getMonth()+1).padStart(2,"0")}/${a.getFullYear()}`; }
+    function obterHoraAtualFormatada() { const a = new Date(); return `${String(a.getHours()).padStart(2,"0")}:${String(a.getMinutes()).padStart(2,"0")}`; }
+    function aplicarMascaraDataModal(i) { let d = i.value.replace(/\D/g,"").slice(0,8); if (d.length>=5) d = `${d.slice(0,2)}/${d.slice(2,4)}/${d.slice(4)}`; else if (d.length>=3) d = `${d.slice(0,2)}/${d.slice(2)}`; i.value = d; }
+    function aplicarMascaraHoraModal(i) { let d = i.value.replace(/\D/g,"").slice(0,4); if (d.length>=3) d = `${d.slice(0,2)}:${d.slice(2)}`; i.value = d; }
+
+    function configurarTelaPasso3() {
+      document.getElementById("titulo-passo-3").innerText = estado.tipo === "RECONHECIMENTO" ? "Reconhecimento • Modelo ou Texto Livre" : "Escolha o Modelo ou Texto Livre";
+      estado.dataOcorrido = obterDataAtualFormatada(); estado.horaOcorrido = obterHoraAtualFormatada(); estado.valoresChaves = {}; estado.descricaoFinal = "";
+      document.getElementById("texto-relato-unico").value = ""; document.getElementById("visualizador-relato-inline").classList.add("hidden");
+      document.getElementById("box-pre-escolha").classList.remove("step-hidden"); alternarModoDescricao("pre"); renderizarBotoesExemplos();
+    }
+
+    function renderizarBotoesExemplos() {
+      const c = document.getElementById("grid-exemplos-botoes"); if (!c) return;
+      const modelos = obterModelosDoTipoAtual();
+      c.innerHTML = modelos.length ? modelos.map((m, i) => `<button type="button" onclick="selecionarExemploBotao(${i})" class="btn-option w-full text-left p-3.5 rounded-xl border bg-slate-800/90 hover:bg-blue-600/20 border-slate-700 text-sm font-bold text-slate-100">${i+1}. ${escaparHtmlRelato(m.titulo || "Modelo")}</button>`).join("") : `<div class="p-4 rounded-xl border border-dashed border-slate-700 text-xs text-slate-400">Nenhum modelo cadastrado. Use Texto Livre.</div>`;
+    }
+
+    function mostrarListaModelos() { document.getElementById("box-pre-escolha").classList.remove("step-hidden"); renderizarBotoesExemplos(); }
+    function alternarListaModelos() { document.getElementById("box-pre-escolha").classList.toggle("step-hidden"); }
+    function selecionarExemploBotao(i) { estado.indiceExemploSelecionado = i; estado.modoDescricao = "pre"; estado.valoresChaves = {}; reabrirModalCamposModelo(); }
+
+    function reabrirModalCamposModelo() {
+      const m = obterModelosDoTipoAtual()[estado.indiceExemploSelecionado]; if (!m) return;
+      const campos = extrairCamposModelo(m.mensagem);
+      document.getElementById("subtitulo-modal-campos-modelo").innerText = m.titulo || "Modelo";
+      document.getElementById("corpo-modal-campos-modelo").innerHTML = `
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="mc_data" value="${estado.dataOcorrido || obterDataAtualFormatada()}" oninput="aplicarMascaraDataModal(this)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+          <input type="text" id="mc_hora" value="${estado.horaOcorrido || obterHoraAtualFormatada()}" oninput="aplicarMascaraHoraModal(this)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+        </div>` + campos.map(c => `<input type="text" id="mc_${c.id}" placeholder="${escaparHtmlRelato(c.label)}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">`).join("");
+      document.getElementById("modal-campos-modelo").classList.remove("hidden");
+    }
+
+    function fecharModalCamposModelo(abrir) { document.getElementById("modal-campos-modelo").classList.add("hidden"); if (abrir) abrirCaixaUnicaComModelo(true); }
+    function aplicarModalCamposModelo() {
+      const m = obterModelosDoTipoAtual()[estado.indiceExemploSelecionado]; if (!m) return;
+      estado.dataOcorrido = document.getElementById("mc_data").value; estado.horaOcorrido = document.getElementById("mc_hora").value;
+      extrairCamposModelo(m.mensagem).forEach(c => { estado.valoresChaves[c.id] = document.getElementById(`mc_${c.id}`).value; });
+      document.getElementById("modal-campos-modelo").classList.add("hidden"); abrirCaixaUnicaComModelo(false);
+    }
+
+    function abrirCaixaUnicaComModelo(placeholder) {
+      const m = obterModelosDoTipoAtual()[estado.indiceExemploSelecionado]; if (!m) return;
+      let t = String(m.mensagem || "");
+      extrairCamposModelo(t).forEach(c => { const v = limparEspacosFront(estado.valoresChaves[c.id] || "") || (placeholder ? `[${c.label}]` : ""); t = t.replace(new RegExp("\\{\\s*"+c.chave+"\\s*\\}","gi"), v); });
+      const finalTxt = `Data: ${estado.dataOcorrido} | Hora: ${estado.horaOcorrido}. ${t}`;
+      estado.descricaoFinal = finalTxt;
+      document.getElementById("box-pre-escolha").classList.add("step-hidden");
+      document.getElementById("visualizador-relato-inline").classList.remove("hidden");
+      document.getElementById("titulo-exemplo-escolhido").innerText = m.titulo || "Modelo";
+      document.getElementById("texto-relato-unico").value = finalTxt;
+    }
+
+    function alternarModoDescricao(modo) {
+      estado.modoDescricao = modo;
+      const tabPre = document.getElementById("tab-pre"), tabLivre = document.getElementById("tab-livre"), boxPre = document.getElementById("box-pre-escolha"), vis = document.getElementById("visualizador-relato-inline");
+      if (modo === "pre") { tabPre.className = "py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white"; tabLivre.className = "py-2.5 text-xs font-bold rounded-lg text-slate-400"; boxPre.classList.remove("step-hidden"); }
+      else { tabLivre.className = "py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white"; tabPre.className = "py-2.5 text-xs font-bold rounded-lg text-slate-400"; boxPre.classList.add("step-hidden"); vis.classList.remove("hidden"); document.getElementById("titulo-exemplo-escolhido").innerText = "Texto Livre"; }
+    }
+
+    function copiarRelatoVisualizador() { const v = document.getElementById("texto-relato-unico").value.trim(); if (v && navigator.clipboard) navigator.clipboard.writeText(v); }
+    function renderizarListaModelosAdmin() { const s = document.getElementById("admin-modelo-existente"); if (!s) return; const tipo = document.getElementById("admin-modelo-tipo").value; const itens = PADRAO_RELATOS.map((m,i)=>({...m,i})).filter(m=>normalizarChaveUsuario(m.tipo)===normalizarChaveUsuario(tipo)); s.innerHTML = '<option value="">Novo modelo...</option>' + itens.map(m=>`<option value="${m.i}">${escaparHtmlRelato(m.titulo)}</option>`).join(""); }
+    function aoAlterarTipoModeloAdmin() { estado.modeloAdminSelecionado = null; renderizarListaModelosAdmin(); }
+    function selecionarModeloAdmin(v) { const i = v===""?-1:Number(v); estado.modeloAdminSelecionado = i>=0?i:null; if (i>=0&&PADRAO_RELATOS[i]) { document.getElementById("admin-modelo-titulo").value = PADRAO_RELATOS[i].titulo; document.getElementById("admin-modelo-mensagem").value = PADRAO_RELATOS[i].mensagem; } }
+    function novoModeloAdmin() { estado.modeloAdminSelecionado = null; document.getElementById("admin-modelo-titulo").value = ""; document.getElementById("admin-modelo-mensagem").value = ""; }
+    function salvarModeloAdmin() { google.script.run.withSuccessHandler(r=>{ if(r&&r.status==="sucesso"){PADRAO_RELATOS=r.modelos||[];renderizarListaModelosAdmin();} }).salvarPadraoRelato({ tipo: document.getElementById("admin-modelo-tipo").value, titulo: document.getElementById("admin-modelo-titulo").value.trim(), mensagem: document.getElementById("admin-modelo-mensagem").value.trim(), indice: estado.modeloAdminSelecionado, administrador: estado.colaboradorLogado }); }
+    function excluirModeloAdmin() { if (estado.modeloAdminSelecionado===null) return; google.script.run.withSuccessHandler(r=>{ if(r&&r.status==="sucesso"){PADRAO_RELATOS=r.modelos||[];novoModeloAdmin();renderizarListaModelosAdmin();} }).excluirPadraoRelato({ indice: estado.modeloAdminSelecionado, administrador: estado.colaboradorLogado }); }
+
+    function irParaPasso(p) {
+      ["step-1","step-2","step-3","step-sucesso"].forEach(id=>document.getElementById(id).classList.add("step-hidden"));
+      document.getElementById(`step-${p}`).classList.remove("step-hidden");
+      const total = estado.tipo === "RECONHECIMENTO" ? 3 : 4;
+      document.getElementById("step-indicator").innerText = p === "sucesso" ? "Concluído" : `Passo ${Math.min(p,total)} de ${total}`;
+      document.getElementById("progress-bar").style.width = `${(Math.min(p,total)/total)*100}%`;
+    }
+    function voltarDoPasso3() { irParaPasso(estado.tipo === "RECONHECIMENTO" ? 1 : 2); }
+    function selecionarTipo(t) { estado.tipo = t; estado.local = t === "RECONHECIMENTO" ? "GERAL" : ""; if (t === "RECONHECIMENTO") { configurarTelaPasso3(); irParaPasso(3); } else { renderizarLocais(); irParaPasso(2); } }
+    function selecionarLocal(l) { estado.local = l; configurarTelaPasso3(); irParaPasso(3); }
+
+    function processarImagem(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); const mw = 700; c.width = img.width>mw?mw:img.width; c.height = img.width>mw?img.height*(mw/img.width):img.height; c.getContext("2d").drawImage(img,0,0,c.width,c.height); estado.imagemBase64 = c.toDataURL("image/jpeg",0.7); document.getElementById("preview-foto").src = estado.imagemBase64; document.getElementById("area-sem-foto").classList.add("hidden"); document.getElementById("area-com-foto").classList.remove("hidden"); document.getElementById("txt-btn-enviar").innerText = "Enviar Relato com Imagem"; }; img.src = ev.target.result; };
+      r.readAsDataURL(f);
+    }
+    function removerFoto() { estado.imagemBase64 = ""; document.getElementById("preview-foto").src = ""; document.getElementById("area-com-foto").classList.add("hidden"); document.getElementById("area-sem-foto").classList.remove("hidden"); document.getElementById("txt-btn-enviar").innerText = "Enviar Relato sem Imagem"; }
+
+    function iniciarFluxoEnvioRelato() {
+      const texto = limparEspacosFront(document.getElementById("texto-relato-unico").value);
+      if (!texto) { alert("Digite ou personalize o texto do relato antes de enviar."); return; }
+      estado.descricaoFinal = texto;
+      if (usuarioEhAdministrador()) { abrirModalEscolherColaborador(); return; }
+      enviarRelatoFinal(obterNomeUsuarioBase(estado.colaborador));
+    }
+
+    function abrirModalEscolherColaborador() {
+      const s = document.getElementById("select-colaborador-terceiro");
+      s.innerHTML = `<option value="">Selecione um colaborador...</option>` + obterTodosUsuariosAdmin().map(n => `<option value="${n}">${n}</option>`).join("");
+      document.getElementById("input-colaborador-terceiro").value = "";
+      document.getElementById("modal-escolher-colaborador").classList.remove("hidden");
+    }
+    function sincronizarSelectColaboradorTerceiro() { const s = document.getElementById("select-colaborador-terceiro"), i = document.getElementById("input-colaborador-terceiro"); if (s.value) i.value = s.value; }
+    function fecharModalEscolherColaborador() { document.getElementById("modal-escolher-colaborador").classList.add("hidden"); }
+    function confirmarColaboradorEEnviar() { const c = limparEspacosFront(document.getElementById("input-colaborador-terceiro").value || document.getElementById("select-colaborador-terceiro").value); if (!c) return alert("Selecione ou digite o nome."); fecharModalEscolherColaborador(); enviarRelatoFinal(c); }
+
+    function enviarRelatoFinal(colaboradorDestino) {
+      const colabEnvio = obterNomeUsuarioBase(colaboradorDestino || estado.colaborador || "");
+      document.getElementById("loader").classList.remove("hidden");
+      document.getElementById("btn-enviar-final").disabled = true;
+      google.script.run.withSuccessHandler(res => {
+        document.getElementById("loader").classList.add("hidden");
+        document.getElementById("btn-enviar-final").disabled = false;
+        if (res && res.status === "sucesso") { irParaPasso("sucesso"); carregarResumoMes(); }
+        else alert((res && res.mensagem) || "Erro ao salvar relato.");
+      }).withFailureHandler(err => {
+        document.getElementById("loader").classList.add("hidden");
+        document.getElementById("btn-enviar-final").disabled = false;
+        alert("Erro de comunicação: " + err.message);
+      }).salvarRelato({ colaborador: colabEnvio, tipo: estado.tipo, local: estado.local, descricao: estado.descricaoFinal, imagemBase64: estado.imagemBase64 });
+    }
+
+    function resetarFormulario() { estado.colaborador = estado.colaboradorLogado; estado.tipo = ""; estado.local = ""; estado.descricaoFinal = ""; document.getElementById("texto-relato-unico").value = ""; removerFoto(); irParaPasso(1); carregarResumoMes(); }
+
+    function atualizarBadgeNotificacoesHeader() { if (!estado.colaboradorLogado) return; google.script.run.withSuccessHandler(res => { if (res && res.status === "sucesso") { cacheNotificacoesMural = res.notificacoesPendentes || []; atualizarBadgesNotificacao(); } }).listarMuralRelatos(estado.colaboradorLogado); }
+    function atualizarBadgesNotificacao() { const t = (cacheNotificacoesMural||[]).length + (Number(totalAtividadesNaoLidasMural)||0); ["badge-notificacoes-header","badge-notificacoes-mural"].forEach(id=>{const el=document.getElementById(id);if(el){el.innerText=String(t);el.classList.toggle("hidden",t<=0);}}); }
+    function abrirModalMural() { document.getElementById("modal-mural-seguranca").classList.remove("hidden"); carregarFeedMural(); }
+    function fecharModalMural() { document.getElementById("modal-mural-seguranca").classList.add("hidden"); }
+    function alternarAbaMural(aba) { abaAtualMural = aba; document.getElementById("feed-mural-container").classList.toggle("hidden", aba!=="feed"); document.getElementById("notificacoes-mural-container").classList.toggle("hidden", aba!=="notificacoes"); }
+    function carregarFeedMural() { google.script.run.withSuccessHandler(res => { if (res && res.status === "sucesso") { cachePostsMural = res.posts || []; cacheNotificacoesMural = res.notificacoesPendentes || []; atualizarBadgesNotificacao(); renderizarFeedMural(); } }).listarMuralRelatos(estado.colaboradorLogado); }
+    function renderizarFeedMural() { const c = document.getElementById("feed-mural-container"); c.innerHTML = cachePostsMural.length ? cachePostsMural.map(p => `<div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2"><div class="flex justify-between text-xs"><strong class="text-white">${escaparHtmlRelato(p.autor)}</strong><span class="text-slate-400">${escaparHtmlRelato(p.dataHora)}</span></div><p class="text-xs text-slate-200 whitespace-pre-wrap">${escaparHtmlRelato(p.descricao)}</p></div>`).join("") : `<div class="text-center py-8 text-slate-400 text-xs">Nenhum relato no mural.</div>`; }
+    function atualizarContadorInteracaoRelato() { const c = document.getElementById("texto-modal-interacao-relato"), k = document.getElementById("contador-modal-interacao-relato"); if (c && k) k.innerText = `${c.value.length} / 5000`; }
+    function fecharModalInteracaoRelato() { document.getElementById("modal-interacao-relato").classList.add("hidden"); }
+    function salvarInteracaoRelatoModal() { fecharModalInteracaoRelato(); }
+
+    function inicializarApp() {
+      renderizarLocais();
+      carregarApelidosCadastroFront();
+      carregarModelosRelatos();
+      carregarResumoMes();
+      atualizarBadgeNotificacoesHeader();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderizarLocais();
+      const inputMat = document.getElementById("usuario");
+      const savedMat = localStorage.getItem(LOCAL_STORAGE_MATRICULA) || "";
+      if (inputMat && savedMat) inputMat.value = savedMat;
+      if (inputMat) setTimeout(() => inputMat.focus(), 80);
+    });
+  </script>
 </body>
 </html>
