@@ -107,7 +107,9 @@
 
     <div class="p-4 space-y-4">
 
-      <!-- PASSO 1: TIPO DE RELATO -->
+      <!-- ========================================== -->
+      <!-- PASSO 1: TIPO DE RELATO (COM META MENSAL)  -->
+      <!-- ========================================== -->
       <div id="step-1" class="space-y-4">
         <div>
           <div class="flex items-center justify-between mb-2.5">
@@ -126,11 +128,12 @@
                 </div>
                 <div class="min-w-0">
                   <div class="text-sm font-bold text-slate-100 truncate">ABORDAGEM POSITIVA (ATO INSEGURO)</div>
-                  <div class="text-xs text-slate-400 mt-0.5 truncate">Orientação preventiva de comportamento e Regras de Ouro</div>
+                  <div class="text-xs text-slate-400 mt-0.5 truncate" id="sub-tipo-abordagem">Orientação preventiva de comportamento e Regras de Ouro</div>
                 </div>
               </div>
               <div id="meta-tipo-abordagem" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
-                <span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i>
+                <span>0/2</span>
+                <i class="fa-solid fa-xmark text-rose-400"></i>
               </div>
             </button>
 
@@ -142,11 +145,12 @@
                 </div>
                 <div class="min-w-0">
                   <div class="text-sm font-bold text-slate-100 truncate">CONDIÇÃO INSEGURA</div>
-                  <div class="text-xs text-slate-400 mt-0.5 truncate">Risco físico, estrutural, carga ou equipamento</div>
+                  <div class="text-xs text-slate-400 mt-0.5 truncate" id="sub-tipo-condicao">Risco físico, estrutural, carga ou equipamento</div>
                 </div>
               </div>
               <div id="meta-tipo-condicao" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
-                <span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i>
+                <span>0/2</span>
+                <i class="fa-solid fa-xmark text-rose-400"></i>
               </div>
             </button>
 
@@ -158,18 +162,21 @@
                 </div>
                 <div class="min-w-0">
                   <div class="text-sm font-bold text-slate-100 truncate">RECONHECIMENTO</div>
-                  <div class="text-xs text-slate-400 mt-0.5 truncate">Boa prática, cumprimento das Regras de Ouro ou atitude exemplar</div>
+                  <div class="text-xs text-slate-400 mt-0.5 truncate" id="sub-tipo-reconhecimento">Boa prática, cumprimento das Regras de Ouro ou atitude exemplar</div>
                 </div>
               </div>
               <div id="meta-tipo-reconhecimento" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
-                <span>0/1</span><i class="fa-solid fa-xmark text-rose-400"></i>
+                <span>0/1</span>
+                <i class="fa-solid fa-xmark text-rose-400"></i>
               </div>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- PASSO 2: LOCAL -->
+      <!-- ========================================== -->
+      <!-- PASSO 2: SELEÇÃO DO LOCAL                  -->
+      <!-- ========================================== -->
       <div id="step-2" class="step-hidden space-y-3">
         <div class="flex items-center justify-between">
           <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Onde ocorreu?</label>
@@ -180,7 +187,9 @@
         <div id="grid-locais" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- PASSO 3: MODELO / TEXTO LIVRE -->
+      <!-- ========================================== -->
+      <!-- PASSO 3: MODELO / TEXTO LIVRE + CAIXA ÚNICA -->
+      <!-- ========================================== -->
       <div id="step-3" class="step-hidden space-y-4">
         <div class="flex items-center justify-between">
           <label id="titulo-passo-3" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Escolha o Modelo</label>
@@ -201,7 +210,9 @@
 
           <div id="box-pre-escolha" class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">Selecione um modelo:</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Selecione um modelo:
+              </label>
               <button type="button" id="btn-toggle-modelos" onclick="alternarListaModelos()" class="hidden text-xs font-bold text-blue-400 hover:text-blue-300">
                 <i class="fa-solid fa-layer-group mr-1"></i>Trocar modelo
               </button>
@@ -209,6 +220,7 @@
             <div id="grid-exemplos-botoes" class="grid grid-cols-1 gap-2.5"></div>
           </div>
 
+          <!-- CAIXA ÚNICA LIMPA: TEXTO EDITÁVEL + MÍDIA + ENVIO -->
           <div id="visualizador-relato-inline" class="hidden bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3.5 shadow-xl">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="min-w-0">
@@ -233,6 +245,7 @@
               oninput="estado.descricaoFinal = this.value"
               class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-xl p-3.5 text-sm text-slate-100 leading-relaxed resize-y"></textarea>
 
+            <!-- Inserir Imagem: Câmera ou Galeria -->
             <div class="border-2 border-dashed border-slate-700 rounded-xl p-3 bg-slate-900/40">
               <input type="file" id="input-foto-camera" accept="image/*" capture="environment" class="hidden" onchange="processarImagem(event)">
               <input type="file" id="input-foto-galeria" accept="image/*" class="hidden" onchange="processarImagem(event)">
@@ -246,10 +259,12 @@
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="document.getElementById('input-foto-camera').click()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition">
+                  <button type="button" onclick="document.getElementById('input-foto-camera').click()"
+                    class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition">
                     <i class="fa-solid fa-camera mr-1 text-blue-400"></i>Câmera
                   </button>
-                  <button type="button" onclick="document.getElementById('input-foto-galeria').click()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition">
+                  <button type="button" onclick="document.getElementById('input-foto-galeria').click()"
+                    class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition">
                     <i class="fa-solid fa-images mr-1 text-emerald-400"></i>Galeria
                   </button>
                 </div>
@@ -265,6 +280,7 @@
               </div>
             </div>
 
+            <!-- Botão de Envio Direto -->
             <button type="button" id="btn-enviar-final" onclick="iniciarFluxoEnvioRelato()"
               class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50">
               <i class="fa-solid fa-paper-plane"></i>
@@ -274,7 +290,9 @@
         </div>
       </div>
 
-      <!-- SUCESSO -->
+      <!-- ========================================== -->
+      <!-- TELA DE SUCESSO                            -->
+      <!-- ========================================== -->
       <div id="step-sucesso" class="step-hidden py-6 text-center space-y-4">
         <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-2xl">
           <i class="fa-solid fa-check"></i>
@@ -292,10 +310,13 @@
           </button>
         </div>
       </div>
+
     </div>
   </div>
 
-  <!-- MODAIS AUXILIARES -->
+  <!-- ========================================== -->
+  <!-- MODAL RÁPIDO: PREENCHER DADOS DO MODELO    -->
+  <!-- ========================================== -->
   <div id="modal-campos-modelo" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[60] flex items-center justify-center p-3">
     <div class="bg-slate-900 border border-blue-500/40 rounded-2xl w-full max-w-md flex flex-col shadow-2xl overflow-hidden max-h-[90vh]">
       <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
@@ -307,16 +328,26 @@
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
+
       <div id="corpo-modal-campos-modelo" class="p-4 space-y-3 overflow-y-auto"></div>
+
       <div class="bg-slate-950/80 px-4 py-3 border-t border-slate-800 flex items-center gap-2">
-        <button type="button" onclick="fecharModalCamposModelo(true)" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">Pular e editar no texto</button>
-        <button type="button" onclick="aplicarModalCamposModelo()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-check"></i><span>Montar Relato</span>
+        <button type="button" onclick="fecharModalCamposModelo(true)"
+          class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
+          Pular e editar no texto
+        </button>
+        <button type="button" onclick="aplicarModalCamposModelo()"
+          class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-check"></i>
+          <span>Montar Relato</span>
         </button>
       </div>
     </div>
   </div>
 
+  <!-- ========================================== -->
+  <!-- MODAL: ESCOLHER COLABORADOR ([Administrador]) -->
+  <!-- ========================================== -->
   <div id="modal-escolher-colaborador" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3">
     <div class="bg-slate-900 border border-amber-500/50 rounded-2xl w-full max-w-md flex flex-col shadow-2xl overflow-hidden">
       <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
@@ -327,51 +358,89 @@
             <p class="text-[11px] text-amber-300/90">Modo [Administrador]: selecione ou digite o colaborador</p>
           </div>
         </div>
-        <button type="button" onclick="fecharModalEscolherColaborador()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" onclick="fecharModalEscolherColaborador()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
+
       <div class="p-4 space-y-3.5">
         <div>
-          <label for="select-colaborador-terceiro" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Colaboradores</label>
-          <select id="select-colaborador-terceiro" onchange="sincronizarSelectColaboradorTerceiro()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></select>
+          <label for="select-colaborador-terceiro" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Colaboradores
+          </label>
+          <select id="select-colaborador-terceiro" onchange="sincronizarSelectColaboradorTerceiro()"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></select>
         </div>
+
         <div>
-          <label for="input-colaborador-terceiro" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Ou Digite o Nome do Colaborador</label>
-          <input type="text" id="input-colaborador-terceiro" placeholder="Ex: Jose Pedro" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-amber-400">
+          <label for="input-colaborador-terceiro" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Ou Digite o Nome do Colaborador
+          </label>
+          <input type="text" id="input-colaborador-terceiro" placeholder="Ex: Jose Pedro"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-amber-400">
         </div>
+
         <div class="flex items-center gap-2.5 pt-1">
-          <button type="button" onclick="fecharModalEscolherColaborador()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">Cancelar</button>
-          <button type="button" onclick="confirmarColaboradorEEnviar()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-paper-plane"></i><span>Enviar Relato</span>
+          <button type="button" onclick="fecharModalEscolherColaborador()"
+            class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
+            Cancelar
+          </button>
+          <button type="button" onclick="confirmarColaboradorEEnviar()"
+            class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Enviar Relato</span>
           </button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- ========================================== -->
+  <!-- MODAL: MURAL SOCIAL DE SEGURANÇA           -->
+  <!-- ========================================== -->
   <div id="modal-mural-seguranca" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex items-center justify-center p-3">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-h-[88vh] h-[87vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-comments"></i></div>
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-comments"></i>
+          </div>
           <div class="min-w-0">
             <h2 class="text-sm font-bold text-white uppercase tracking-wider truncate">Mural de Segurança</h2>
             <p class="text-[11px] text-slate-400 truncate">Curtidas, comentários e solicitações nos seus relatos</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="btn-aba-feed-mural" onclick="alternarAbaMural('feed')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-600/25 border border-emerald-500/50 text-emerald-300 transition flex items-center gap-1"><i class="fa-solid fa-newspaper"></i><span>Feed</span></button>
-          <button type="button" id="btn-aba-notificacoes-mural" onclick="alternarAbaMural('notificacoes')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-bell"></i><span>Notificações</span><span id="badge-notificacoes-mural" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
+          <button type="button" id="btn-aba-feed-mural" onclick="alternarAbaMural('feed')"
+            class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-600/25 border border-emerald-500/50 text-emerald-300 transition flex items-center gap-1">
+            <i class="fa-solid fa-newspaper"></i>
+            <span>Feed</span>
           </button>
-          <button type="button" onclick="carregarFeedMural()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 transition"><i class="fa-solid fa-rotate"></i></button>
-          <button type="button" onclick="fecharModalMural()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+
+          <button type="button" id="btn-aba-notificacoes-mural" onclick="alternarAbaMural('notificacoes')"
+            class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notificações</span>
+            <span id="badge-notificacoes-mural" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
+          </button>
+
+          <button type="button" onclick="carregarFeedMural()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 transition">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+          <button type="button" onclick="fecharModalMural()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
       </div>
+
       <div id="feed-mural-container" class="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-3 bg-slate-900/60"></div>
       <div id="notificacoes-mural-container" class="hidden flex-1 min-h-0 overflow-y-auto p-3.5 space-y-3 bg-slate-900/60"></div>
     </div>
   </div>
 
+  <!-- ========================================== -->
+  <!-- MODAL: MEUS RELATOS / FAROL COM ABAS ADMIN -->
+  <!-- ========================================== -->
   <div id="modal-meus-relatos" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-5xl max-h-[92vh] h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
@@ -380,53 +449,110 @@
           <p id="subtitulo-modal-relatos" class="text-[11px] text-slate-400 truncate"></p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="btn-voltar-farol" onclick="mostrarVisaoFarolAdmin()" class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 transition"><i class="fa-solid fa-traffic-light mr-1"></i>Farol</button>
-          <button type="button" onclick="fecharModalMeusRelatos()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" id="btn-voltar-farol" onclick="mostrarVisaoFarolAdmin()"
+            class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 transition">
+            <i class="fa-solid fa-traffic-light mr-1"></i>Farol
+          </button>
+          <button type="button" onclick="fecharModalMeusRelatos()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
       </div>
 
+      <!-- Abas Exclusivas do Administrador -->
       <div id="abas-admin-relatos" class="hidden bg-slate-950/90 px-3 py-2 border-b border-slate-800 flex items-center gap-2 flex-wrap">
-        <button type="button" id="btn-tab-admin-farol" onclick="alternarAbaAdmin('farol')" class="text-xs font-bold px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 flex items-center gap-1.5 transition"><i class="fa-solid fa-traffic-light"></i><span>Farol dos Usuários</span></button>
-        <button type="button" id="btn-tab-admin-apelidos" onclick="alternarAbaAdmin('apelidos')" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center gap-1.5 transition"><i class="fa-solid fa-id-card"></i><span>Apelidos</span></button>
-        <button type="button" id="btn-tab-admin-modelos" onclick="alternarAbaAdmin('modelos')" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center gap-1.5 transition"><i class="fa-solid fa-list-check"></i><span>Modelos</span></button>
+        <button type="button" id="btn-tab-admin-farol" onclick="alternarAbaAdmin('farol')"
+          class="text-xs font-bold px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-traffic-light"></i><span>Farol dos Usuários</span>
+        </button>
+        <button type="button" id="btn-tab-admin-apelidos" onclick="alternarAbaAdmin('apelidos')"
+          class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-id-card"></i><span>Apelidos</span>
+        </button>
+        <button type="button" id="btn-tab-admin-modelos" onclick="alternarAbaAdmin('modelos')"
+          class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-list-check"></i><span>Modelos</span>
+        </button>
       </div>
 
+      <!-- ABA ADMIN: FAROL DOS USUÁRIOS / MEUS RELATOS -->
       <div id="conteudo-tab-admin-farol" class="flex-1 min-h-0 flex flex-col overflow-hidden">
         <div id="barra-filtro-admin-farol" class="hidden p-3 bg-slate-950/70 border-b border-slate-800">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <select id="select-filtro-usuario-admin" onchange="selecionarUsuarioNoAdmin(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400"></select>
+            <select id="select-filtro-usuario-admin" onchange="selecionarUsuarioNoAdmin(this.value)"
+              class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400"></select>
             <div class="flex gap-1.5">
-              <input type="text" id="input-filtro-usuario-admin" placeholder="Digitar nome do usuário..." onkeydown="if(event.key==='Enter'){event.preventDefault();consultarUsuarioDigitadoAdmin();}" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
-              <button type="button" onclick="consultarUsuarioDigitadoAdmin()" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 transition">Ver</button>
+              <input type="text" id="input-filtro-usuario-admin" placeholder="Digitar nome do usuário..."
+                onkeydown="if(event.key==='Enter'){event.preventDefault();consultarUsuarioDigitadoAdmin();}"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+              <button type="button" onclick="consultarUsuarioDigitadoAdmin()"
+                class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 transition">
+                Ver
+              </button>
             </div>
           </div>
         </div>
+
         <div id="resumo-metas-modal" class="grid grid-cols-3 gap-2 p-3 bg-slate-950/60 border-b border-slate-800 text-center">
-          <div id="pill-modal-abordagem" class="p-2 rounded-lg bg-slate-900 border border-rose-500/50"><div class="text-[10px] font-bold text-slate-400 uppercase">Abordagem</div><div id="modal-cont-abordagem" class="text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1"><span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i></div></div>
-          <div id="pill-modal-condicao" class="p-2 rounded-lg bg-slate-900 border border-rose-500/50"><div class="text-[10px] font-bold text-slate-400 uppercase">Cond. Insegura</div><div id="modal-cont-condicao" class="text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1"><span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i></div></div>
-          <div id="pill-modal-reconhecimento" class="p-2 rounded-lg bg-slate-900 border border-rose-500/50"><div class="text-[10px] font-bold text-slate-400 uppercase">Reconhecimento</div><div id="modal-cont-reconhecimento" class="text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1"><span>0/1</span><i class="fa-solid fa-xmark text-rose-400"></i></div></div>
+          <div id="pill-modal-abordagem" class="p-2 rounded-lg bg-slate-900 border border-rose-500/50">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">Abordagem</div>
+            <div id="modal-cont-abordagem" class="text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1">
+              <span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i>
+            </div>
+          </div>
+          <div id="pill-modal-condicao" class="p-2 rounded-lg bg-slate-900 border border-rose-500/50">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">Cond. Insegura</div>
+            <div id="modal-cont-condicao" class="text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1">
+              <span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i>
+            </div>
+          </div>
+          <div id="pill-modal-reconhecimento" class="p-2 rounded-lg bg-slate-900 border border-rose-500/50">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">Reconhecimento</div>
+            <div id="modal-cont-reconhecimento" class="text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1">
+              <span>0/1</span><i class="fa-solid fa-xmark text-rose-400"></i>
+            </div>
+          </div>
         </div>
+
         <div id="lista-meus-relatos" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 min-h-0"></div>
       </div>
 
+      <!-- ABA ADMIN: APELIDOS -->
       <div id="conteudo-tab-admin-apelidos" class="hidden flex-1 min-h-0 overflow-y-auto p-4">
         <div class="max-w-xl mx-auto bg-slate-950/90 border border-amber-500/35 rounded-2xl p-4 space-y-3.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-300"><i class="fa-solid fa-id-card mr-1.5"></i> Criar / Salvar Nome Padrão (aba apelidosCadastro)</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">
+              <i class="fa-solid fa-id-card mr-1.5"></i> Criar / Salvar Nome Padrão (aba apelidosCadastro)
+            </span>
             <span id="status-apelido-cadastro" class="text-[11px] text-slate-400"></span>
           </div>
           <div class="space-y-2.5">
-            <div><label for="input-nome-resumido-admin" class="block text-xs font-semibold text-slate-400 mb-1">Nome resumido</label><input type="text" id="input-nome-resumido-admin" placeholder="Ex: Alcemar Silva" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></div>
-            <div><label for="input-nome-padrao-admin" class="block text-xs font-semibold text-slate-400 mb-1">Nome padrão RELATOS</label><input type="text" id="input-nome-padrao-admin" placeholder="Ex: Alcemar da Silva Fortes" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></div>
+            <div>
+              <label for="input-nome-resumido-admin" class="block text-xs font-semibold text-slate-400 mb-1">Nome resumido</label>
+              <input type="text" id="input-nome-resumido-admin" placeholder="Ex: Alcemar Silva"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+            </div>
+            <div>
+              <label for="input-nome-padrao-admin" class="block text-xs font-semibold text-slate-400 mb-1">Nome padrão RELATOS</label>
+              <input type="text" id="input-nome-padrao-admin" placeholder="Ex: Alcemar da Silva Fortes"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+            </div>
           </div>
-          <button type="button" onclick="salvarNomePadraoAdmin()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-floppy-disk"></i><span>Salvar na Planilha (apelidosCadastro)</span></button>
+          <button type="button" onclick="salvarNomePadraoAdmin()"
+            class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Salvar na Planilha (apelidosCadastro)</span>
+          </button>
         </div>
       </div>
 
+      <!-- ABA ADMIN: MODELOS -->
       <div id="conteudo-tab-admin-modelos" class="hidden flex-1 min-h-0 overflow-y-auto p-4">
         <div class="max-w-2xl mx-auto bg-slate-950/90 border border-blue-500/35 rounded-2xl p-4 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-300"><i class="fa-solid fa-list-check mr-1.5"></i> Modelos de relatos (padraoRelatos)</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-300">
+              <i class="fa-solid fa-list-check mr-1.5"></i> Modelos de relatos (padraoRelatos)
+            </span>
             <span id="status-modelo-relato" class="text-[11px] text-slate-400"></span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -435,10 +561,15 @@
               <option value="CONDIÇÃO INSEGURA">CONDIÇÃO INSEGURA</option>
               <option value="RECONHECIMENTO">RECONHECIMENTO</option>
             </select>
-            <select id="admin-modelo-existente" onchange="selecionarModeloAdmin(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white"><option value="">Novo modelo...</option></select>
+            <select id="admin-modelo-existente" onchange="selecionarModeloAdmin(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
+              <option value="">Novo modelo...</option>
+            </select>
           </div>
-          <input type="text" id="admin-modelo-titulo" maxlength="120" placeholder="Título resumido do exemplo" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400">
-          <textarea id="admin-modelo-mensagem" rows="5" placeholder="Mensagem completa. Use {placa}, {motorista}, {nome}..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400"></textarea>
+          <input type="text" id="admin-modelo-titulo" maxlength="120" placeholder="Título resumido do exemplo (ex: Falta de Cerquite)"
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400">
+          <textarea id="admin-modelo-mensagem" rows="5" placeholder="Mensagem completa. Use {placa}, {motorista}, {nome}, {local}, {doca} etc."
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400"></textarea>
+          <div class="text-[11px] text-slate-400">Tudo que estiver entre chaves será perguntado ao usuário no modal rápido ao selecionar o modelo.</div>
           <div class="grid grid-cols-3 gap-2">
             <button type="button" onclick="novoModeloAdmin()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Novo</button>
             <button type="button" onclick="salvarModeloAdmin()" class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Salvar</button>
@@ -449,6 +580,7 @@
     </div>
   </div>
 
+  <!-- MODAL: COMENTÁRIO / EDIÇÃO DE RELATO -->
   <div id="modal-interacao-relato" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[70] flex items-center justify-center p-3">
     <div class="w-full max-w-xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3">
@@ -456,22 +588,43 @@
           <h3 id="titulo-modal-interacao-relato" class="text-sm font-bold text-white">Comentar relato</h3>
           <p id="subtitulo-modal-interacao-relato" class="text-[11px] text-slate-400 mt-0.5">Seu comentário será registrado no histórico de interações.</p>
         </div>
-        <button type="button" onclick="fecharModalInteracaoRelato()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" onclick="fecharModalInteracaoRelato()" aria-label="Fechar"
+          class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
       <div class="p-4 space-y-3">
         <div id="aviso-modal-interacao-relato" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg p-2"></div>
-        <textarea id="texto-modal-interacao-relato" rows="5" maxlength="5000" placeholder="Escreva aqui..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 resize-y"></textarea>
+        <textarea id="texto-modal-interacao-relato" rows="5" maxlength="5000"
+          placeholder="Escreva aqui..."
+          class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 resize-y"></textarea>
         <div class="flex items-center justify-between gap-2">
           <span id="contador-modal-interacao-relato" class="text-[10px] text-slate-500">0 / 5000</span>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="fecharModalInteracaoRelato()" class="px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">Cancelar</button>
-            <button type="button" id="btn-salvar-interacao-relato" onclick="salvarInteracaoRelatoModal()" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i><span id="texto-btn-salvar-interacao-relato">Publicar comentário</span></button>
+            <button type="button" onclick="fecharModalInteracaoRelato()"
+              class="px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">Cancelar</button>
+            <button type="button" id="btn-salvar-interacao-relato" onclick="salvarInteracaoRelatoModal()"
+              class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i><span id="texto-btn-salvar-interacao-relato">Publicar comentário</span>
+            </button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Visualizador de evidência dos relatos -->
+  <div id="modal-foto-relato" class="hidden fixed inset-0 bg-black/95 backdrop-blur-sm z-[100] flex items-center justify-center p-3" onclick="fecharModalFotoRelato()">
+    <button type="button" onclick="fecharModalFotoRelato()" aria-label="Fechar imagem"
+      class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white flex items-center justify-center">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="w-full h-80% flex items-center justify-center" onclick="event.stopPropagation()">
+      <img id="imagem-ampliada-relato" src="" alt="Evidência do relato" class="max-w-full max-h-80% object-contain rounded-lg shadow-2xl">
+    </div>
+  </div>
+
+  <!-- Overlay de Carregamento -->
   <div id="loader" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center z-50">
     <div class="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
     <p id="texto-loader" class="text-xs font-semibold text-slate-300 mt-3 tracking-wider uppercase">Salvando na Planilha...</p>
@@ -479,48 +632,48 @@
 
   <script>
     // ============================================================
-    // CONFIGURAÇÃO DA API (COLE A URL /exec DO SEU WEB APP AQUI)
+    // CONFIGURAÇÃO DA API (WEB APP /exec)
     // ============================================================
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzSGJihV_x_eFA1-yzJisl6naV8deqknfylzwoqWkd_7Cnwry8KS6xYeVxL1glsfXMy/exec";
     const LOCAL_STORAGE_MATRICULA = "outlog_matricula";
 
     function criarRunnerGAS() {
-  let _onSuccess = function () {};
-  let _onFailure = function (err) { console.error(err); };
+      let _onSuccess = function () {};
+      let _onFailure = function (err) { console.error(err); };
 
-  const builder = {
-    withSuccessHandler(fn) { _onSuccess = typeof fn === "function" ? fn : function () {}; return proxy; },
-    withFailureHandler(fn) { _onFailure = typeof fn === "function" ? fn : function () {}; return proxy; }
-  };
-
-  const proxy = new Proxy(builder, {
-    get(target, prop) {
-      if (prop in target) return target[prop];
-      return function (...args) {
-        const acao = String(prop);
-        const corpo = { action: acao, args };
-        if (acao === "validarLoginGitHub") {
-          corpo.usuario = String(args[0] ?? "").trim();
-        }
-
-        fetch(GAS_WEBAPP_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(corpo)
-        })
-          .then(async (resp) => {
-            const txt = await resp.text();
-            try { return JSON.parse(txt); }
-            catch (_) { throw new Error("Resposta não-JSON do Web App: " + txt.slice(0, 140)); }
-          })
-          .then((dados) => _onSuccess(dados))
-          .catch((erro) => _onFailure(erro));
+      const builder = {
+        withSuccessHandler(fn) { _onSuccess = typeof fn === "function" ? fn : function () {}; return proxy; },
+        withFailureHandler(fn) { _onFailure = typeof fn === "function" ? fn : function () {}; return proxy; }
       };
+
+      const proxy = new Proxy(builder, {
+        get(target, prop) {
+          if (prop in target) return target[prop];
+          return function (...args) {
+            const acao = String(prop);
+            const corpo = { action: acao, args };
+            if (acao === "validarLoginGitHub") {
+              corpo.usuario = String(args[0] ?? "").trim();
+            }
+
+            fetch(GAS_WEBAPP_URL, {
+              method: "POST",
+              redirect: "follow",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(corpo)
+            })
+              .then(async (resp) => {
+                const txt = await resp.text();
+                try { return JSON.parse(txt); }
+                catch (_) { throw new Error("Resposta não-JSON do Web App: " + txt.slice(0, 140)); }
+              })
+              .then((dados) => _onSuccess(dados))
+              .catch((erro) => _onFailure(erro));
+          };
+        }
+      });
+      return proxy;
     }
-  });
-  return proxy;
-}
 
     if (typeof window.google === "undefined") window.google = {};
     if (!window.google.script) window.google.script = {};
@@ -533,12 +686,15 @@
     // CONSTANTES E ESTADO
     // ============================================================
     const NOME_ADMIN_EXIBICAO = "Richard Ferreira";
+
     const LOCAIS = [
       "OFICINA MACRO", "RF", "DESCARGA", "REVENDA",
       "VASILHAME REVENDA", "INSUMOS VELHO", "ILHA", "SELO", "LINHAS", "INSUMOS NOVO",
       "FRENTE DA ILHA", "BAIXO GIRO", "REFEITORIO", "QUIMICOS", "PORTARIA", "XAROPARIA"
     ];
+
     const USUARIOS_TERCEIROS = [];
+
     const METAS_PADRAO = {
       "ABORDAGEM POSITIVA (ATO INSEGURO)": 2,
       "CONDIÇÃO INSEGURA": 2,
@@ -558,12 +714,24 @@
     let objetoRelatoResumoSelecionado = null;
     let contextoMeusRelatosAtual = null;
 
-    function limparEspacosFront(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
-    function chaveSemAcentoFront(v) { return limparEspacosFront(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-    function normalizarChaveUsuario(v) { return chaveSemAcentoFront(v); }
-    function nomeEhAdmin(v) {
-      const c = chaveSemAcentoFront(v);
-      return c === "[administrador]" || c === "administrador" || c === "richard ferreira";
+    function limparEspacosFront(valor) {
+      return String(valor || "").replace(/\s+/g, " ").trim();
+    }
+
+    function chaveSemAcentoFront(valor) {
+      return limparEspacosFront(valor)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function normalizarChaveUsuario(valor) {
+      return chaveSemAcentoFront(valor);
+    }
+
+    function nomeEhAdmin(valor) {
+      const chave = chaveSemAcentoFront(valor);
+      return chave === "[administrador]" || chave === "administrador" || chave === "richard ferreira";
     }
 
     let estado = {
@@ -587,14 +755,18 @@
       listaUsuariosRelatosAdmin: [],
       modeloAdminSelecionado: null,
       resumoMes: {
-        contadores: { "ABORDAGEM POSITIVA (ATO INSEGURO)": 0, "CONDIÇÃO INSEGURA": 0, "RECONHECIMENTO": 0 },
+        contadores: {
+          "ABORDAGEM POSITIVA (ATO INSEGURO)": 0,
+          "CONDIÇÃO INSEGURA": 0,
+          "RECONHECIMENTO": 0
+        },
         metas: { ...METAS_PADRAO },
         relatos: []
       }
     };
 
     // ============================================================
-    // LOGIN NO PADRÃO DO OUTRO APP (fazerLogin -> validarLogin -> res.nome)
+    // LOGIN POR MATRÍCULA
     // ============================================================
     function obterSessaoLocal() {
       try {
@@ -727,8 +899,10 @@
       const limpo = limparEspacosFront(valor);
       if (!limpo) return "";
       if (nomeEhAdmin(limpo)) return NOME_ADMIN_EXIBICAO;
+
       const chave = chaveSemAcentoFront(limpo);
       const lista = Array.isArray(listaApelidos) ? listaApelidos : (estado.listaApelidosCadastro || []);
+
       for (let i = 0; i < lista.length; i++) {
         const item = lista[i];
         const resumido = limparEspacosFront(item.nomeResumido);
@@ -747,29 +921,51 @@
       return resolverNomeViaApelidosFront(limpo);
     }
 
-    function usuarioEhAdministrador() { return nomeEhAdmin(estado.colaboradorLogado || estado.colaborador); }
+    function usuarioEhAdministrador() {
+      return nomeEhAdmin(estado.colaboradorLogado || estado.colaborador);
+    }
 
     function obterTodosUsuariosAdmin() {
       const mapa = new Map();
-      (estado.listaUsuariosRelatosAdmin || []).forEach(n => { const c = limparEspacosFront(n); if (c && !mapa.has(chaveSemAcentoFront(c))) mapa.set(chaveSemAcentoFront(c), c); });
-      (estado.listaApelidosCadastro || []).forEach(item => { const c = limparEspacosFront(item.nomePadrao || item.nomeResumido); if (c && !mapa.has(chaveSemAcentoFront(c))) mapa.set(chaveSemAcentoFront(c), c); });
-      [NOME_ADMIN_EXIBICAO, ...USUARIOS_TERCEIROS].forEach(u => { const c = limparEspacosFront(u); if (c && !mapa.has(chaveSemAcentoFront(c))) mapa.set(chaveSemAcentoFront(c), c); });
+      (estado.listaUsuariosRelatosAdmin || []).forEach(nomeUsuario => {
+        const escolhido = limparEspacosFront(nomeUsuario);
+        if (escolhido && !mapa.has(chaveSemAcentoFront(escolhido))) mapa.set(chaveSemAcentoFront(escolhido), escolhido);
+      });
+      (estado.listaApelidosCadastro || []).forEach(item => {
+        const escolhido = limparEspacosFront(item.nomePadrao || item.nomeResumido);
+        if (escolhido && !mapa.has(chaveSemAcentoFront(escolhido))) mapa.set(chaveSemAcentoFront(escolhido), escolhido);
+      });
+      [NOME_ADMIN_EXIBICAO, ...USUARIOS_TERCEIROS].forEach(u => {
+        const limpo = limparEspacosFront(u);
+        if (limpo && !mapa.has(chaveSemAcentoFront(limpo))) mapa.set(chaveSemAcentoFront(limpo), limpo);
+      });
       return Array.from(mapa.values()).sort((a, b) => a.localeCompare(b, "pt-BR"));
     }
 
     function carregarApelidosCadastroFront() {
       if (!estado.colaboradorLogado) return;
-      google.script.run.withSuccessHandler(function (res) {
-        if (res && res.status === "sucesso") {
-          estado.listaApelidosCadastro = res.apelidos || [];
-          const nomeResolvido = resolverNomeViaApelidosFront(estado.colaboradorLogado, estado.listaApelidosCadastro);
-          if (nomeResolvido && chaveSemAcentoFront(estado.colaborador) !== chaveSemAcentoFront(nomeResolvido)) {
-            estado.colaboradorLogado = nomeResolvido; estado.colaborador = nomeResolvido;
-            aplicarUsuarioNaInterface(nomeResolvido);
-            carregarResumoMes(); atualizarBadgeNotificacoesHeader();
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (res && res.status === "sucesso") {
+            estado.listaApelidosCadastro = res.apelidos || [];
+            const nomeResolvidoLogado = resolverNomeViaApelidosFront(estado.colaboradorLogado, estado.listaApelidosCadastro);
+            if (nomeResolvidoLogado) {
+              const mudou = chaveSemAcentoFront(estado.colaborador) !== chaveSemAcentoFront(nomeResolvidoLogado);
+              estado.colaboradorLogado = nomeResolvidoLogado;
+              estado.colaborador = nomeResolvidoLogado;
+              if (mudou) {
+                aplicarUsuarioNaInterface(nomeResolvidoLogado);
+                carregarResumoMes();
+                atualizarBadgeNotificacoesHeader();
+              }
+            }
+            if (usuarioEhAdministrador() && !document.getElementById("modal-meus-relatos").classList.contains("hidden")) {
+              popularControlesAdminModal(estado.modoModalAdmin === "usuario" ? estado.usuarioConsultadoAdmin : "");
+              if (estado.modoModalAdmin === "farol" && abaAtualAdmin === "farol") mostrarVisaoFarolAdmin();
+            }
           }
-        }
-      }).listarApelidosCadastro();
+        })
+        .listarApelidosCadastro();
     }
 
     function salvarNomePadraoAdmin() {
@@ -778,55 +974,87 @@
       const statusEl = document.getElementById("status-apelido-cadastro");
       const nomeResumido = limparEspacosFront(inputRes && inputRes.value);
       const nomePadrao = limparEspacosFront(inputPad && inputPad.value);
-      if (!nomeResumido || !nomePadrao) { alert("Preencha nome resumido e nome padrão."); return; }
-      if (statusEl) statusEl.innerText = "Salvando...";
-      google.script.run.withSuccessHandler(function (res) {
-        if (res && res.status === "sucesso") {
-          estado.listaApelidosCadastro = res.apelidos || estado.listaApelidosCadastro;
-          estado.resumoPorUsuarioAdmin = {};
-          if (statusEl) statusEl.innerText = "Salvo!";
-          inputRes.value = ""; inputPad.value = "";
-          popularControlesAdminModal(nomePadrao);
-        } else alert((res && res.mensagem) || "Erro ao salvar.");
-      }).salvarApelidoCadastro({ nomeResumido, nomePadrao });
+
+      if (!nomeResumido) { alert("Digite o nome resumido."); if (inputRes) inputRes.focus(); return; }
+      if (!nomePadrao) { alert("Digite o nome padrão da aba RELATOS."); if (inputPad) inputPad.focus(); return; }
+
+      if (statusEl) statusEl.innerHTML = `<i class="fa-solid fa-rotate fa-spin mr-1 text-amber-400"></i>Salvando...`;
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (res && res.status === "sucesso") {
+            estado.listaApelidosCadastro = res.apelidos || estado.listaApelidosCadastro;
+            estado.resumoPorUsuarioAdmin = {};
+            if (statusEl) statusEl.innerHTML = `<i class="fa-solid fa-check text-emerald-400 mr-1"></i>Salvo em apelidosCadastro!`;
+            if (inputRes) inputRes.value = "";
+            if (inputPad) inputPad.value = "";
+            popularControlesAdminModal(nomePadrao);
+          } else {
+            if (statusEl) statusEl.innerText = "Erro ao salvar";
+            alert((res && res.mensagem) || "Não foi possível salvar o nome padrão.");
+          }
+        })
+        .withFailureHandler(function (err) {
+          if (statusEl) statusEl.innerText = "Falha de comunicação";
+          alert("Erro ao salvar apelido: " + err.message);
+        })
+        .salvarApelidoCadastro({ nomeResumido, nomePadrao });
     }
 
     function renderizarLocais() {
       const grid = document.getElementById("grid-locais");
       if (!grid) return;
-      grid.innerHTML = LOCAIS.map(local => `<button type="button" onclick="selecionarLocal('${local}')" class="btn-option p-4 rounded-xl bg-slate-800/90 hover:bg-blue-600/20 border border-slate-700 hover:border-blue-500 text-xs font-bold text-slate-100 text-center transition">${local}</button>`).join("");
+      grid.innerHTML = LOCAIS.map(local => `
+        <button type="button" onclick="selecionarLocal('${local}')"
+          class="btn-option p-4 rounded-xl bg-slate-800/90 hover:bg-blue-600/20 border border-slate-700 hover:border-blue-500 text-xs font-bold text-slate-100 text-center transition">
+          ${local}
+        </button>
+      `).join("");
     }
 
-    document.addEventListener("input", function (e) {
-      if (e.target && e.target.id === "texto-modal-interacao-relato") atualizarContadorInteracaoRelato();
+    document.addEventListener("input", function (event) {
+      if (event.target && event.target.id === "texto-modal-interacao-relato") atualizarContadorInteracaoRelato();
     });
 
     function carregarResumoMes() {
       if (!estado.colaborador) return;
       const statusSync = document.getElementById("status-sync-meta");
       if (statusSync) statusSync.innerHTML = `<i class="fa-solid fa-rotate fa-spin mr-1 text-blue-400"></i>Verificando metas...`;
-      google.script.run.withSuccessHandler(function (res) {
-        if (res && res.status === "sucesso") {
-          estado.resumoMes.contadores = res.contadores || estado.resumoMes.contadores;
-          estado.resumoMes.metas = res.metas || estado.resumoMes.metas;
-          estado.resumoMes.relatos = res.relatos || [];
-          if (usuarioEhAdministrador()) {
-            estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(NOME_ADMIN_EXIBICAO)] = {
-              nome: NOME_ADMIN_EXIBICAO, contadores: { ...estado.resumoMes.contadores }, metas: { ...estado.resumoMes.metas }, relatos: [...estado.resumoMes.relatos]
-            };
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (res && res.status === "sucesso") {
+            estado.resumoMes.contadores = res.contadores || estado.resumoMes.contadores;
+            estado.resumoMes.metas = res.metas || estado.resumoMes.metas;
+            estado.resumoMes.relatos = res.relatos || [];
+            if (usuarioEhAdministrador()) {
+              estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(NOME_ADMIN_EXIBICAO)] = {
+                nome: NOME_ADMIN_EXIBICAO,
+                contadores: { ...estado.resumoMes.contadores },
+                metas: { ...estado.resumoMes.metas },
+                relatos: [...estado.resumoMes.relatos]
+              };
+            }
+            if (statusSync) statusSync.innerHTML = `<i class="fa-solid fa-check text-emerald-400 mr-1"></i>Metas do mês atualizadas`;
           }
-          if (statusSync) statusSync.innerHTML = `<i class="fa-solid fa-check text-emerald-400 mr-1"></i>Metas do mês atualizadas`;
-        }
-        atualizarVisualMetasBotoes();
-      }).withFailureHandler(() => atualizarVisualMetasBotoes()).obterResumoRelatosMes(obterNomeUsuarioBase(estado.colaborador));
+          atualizarVisualMetasBotoes();
+        })
+        .withFailureHandler(function () {
+          if (statusSync) statusSync.innerText = "Offline";
+          atualizarVisualMetasBotoes();
+        })
+        .obterResumoRelatosMes(obterNomeUsuarioBase(estado.colaborador));
     }
 
     function aplicarEstiloCardMeta(cardId, iconId, badgeId, atual, meta) {
       const card = document.getElementById(cardId), icon = document.getElementById(iconId), badge = document.getElementById(badgeId);
       if (!card || !icon || !badge) return;
       const ok = atual >= meta;
-      icon.className = ok ? "w-10 h-10 rounded-lg bg-slate-900 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0" : "w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0";
-      badge.className = ok ? "shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-emerald-500/60 text-emerald-300 font-bold text-xs tracking-wide flex items-center gap-1.5" : "shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5";
+      icon.className = ok
+        ? "w-10 h-10 rounded-lg bg-slate-900 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0"
+        : "w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0";
+      badge.className = ok
+        ? "shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-emerald-500/60 text-emerald-300 font-bold text-xs tracking-wide flex items-center gap-1.5"
+        : "shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5";
       badge.innerHTML = `<span>${atual}/${meta}</span><i class="fa-solid ${ok ? "fa-check text-emerald-400" : "fa-xmark text-rose-400"}"></i>`;
     }
 
@@ -839,235 +1067,1406 @@
       if (badgeTotal) badgeTotal.innerText = estado.resumoMes.relatos.length;
     }
 
+    // ============================================================
+    // ABAS DO ADMINISTRADOR, FAROL E MEUS RELATOS
+    // ============================================================
     function alternarAbaAdmin(aba) {
       abaAtualAdmin = aba;
-      document.getElementById("conteudo-tab-admin-farol").classList.toggle("hidden", aba !== "farol");
-      document.getElementById("conteudo-tab-admin-apelidos").classList.toggle("hidden", aba !== "apelidos");
-      document.getElementById("conteudo-tab-admin-modelos").classList.toggle("hidden", aba !== "modelos");
+      const farol = document.getElementById("conteudo-tab-admin-farol");
+      const apelidos = document.getElementById("conteudo-tab-admin-apelidos");
+      const modelos = document.getElementById("conteudo-tab-admin-modelos");
+      const bFarol = document.getElementById("btn-tab-admin-farol");
+      const bApelidos = document.getElementById("btn-tab-admin-apelidos");
+      const bModelos = document.getElementById("btn-tab-admin-modelos");
+
+      const ativo = "text-xs font-bold px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 flex items-center gap-1.5 transition";
+      const ativoBlue = "text-xs font-bold px-3 py-2 rounded-lg bg-blue-600/25 border border-blue-500/50 text-blue-300 flex items-center gap-1.5 transition";
+      const inativo = "text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center gap-1.5 transition";
+
+      farol.classList.toggle("hidden", aba !== "farol");
+      apelidos.classList.toggle("hidden", aba !== "apelidos");
+      modelos.classList.toggle("hidden", aba !== "modelos");
+
+      bFarol.className = aba === "farol" ? ativo : inativo;
+      bApelidos.className = aba === "apelidos" ? ativo : inativo;
+      bModelos.className = aba === "modelos" ? ativoBlue : inativo;
+
       if (aba === "modelos") renderizarListaModelosAdmin();
       if (aba === "farol" && estado.modoModalAdmin === "farol") mostrarVisaoFarolAdmin();
     }
 
     function popularControlesAdminModal(nomeSelecionado) {
-      const select = document.getElementById("select-filtro-usuario-admin"), input = document.getElementById("input-filtro-usuario-admin");
+      const select = document.getElementById("select-filtro-usuario-admin");
+      const input = document.getElementById("input-filtro-usuario-admin");
       if (!select || !input) return;
+
       renderizarListaModelosAdmin();
-      const usuarios = obterTodosUsuariosAdmin(), nomeResolvido = obterNomeUsuarioBase(nomeSelecionado || ""), atualNorm = chaveSemAcentoFront(nomeResolvido);
-      select.innerHTML = `<option value="">-- Escolha um usuário --</option>` + usuarios.map(u => `<option value="${u}" ${chaveSemAcentoFront(u) === atualNorm ? "selected" : ""}>${u}</option>`).join("");
+      const usuarios = obterTodosUsuariosAdmin();
+      const nomeResolvido = obterNomeUsuarioBase(nomeSelecionado || "");
+      const atualNorm = chaveSemAcentoFront(nomeResolvido);
+
+      select.innerHTML = `<option value="">-- Escolha um usuário --</option>` + usuarios.map(u =>
+        `<option value="${u}" ${chaveSemAcentoFront(u) === atualNorm ? "selected" : ""}>${u}</option>`
+      ).join("");
       input.value = nomeResolvido || "";
     }
 
     function abrirModalMeusRelatos() {
       const modal = document.getElementById("modal-meus-relatos");
+      if (!modal) return;
       modal.classList.remove("hidden");
-      carregarApelidosCadastroFront(); carregarModelosRelatos(); carregarResumoMes();
+      carregarApelidosCadastroFront();
+      carregarModelosRelatos();
+      carregarResumoMes();
+
+      const abasAdmin = document.getElementById("abas-admin-relatos");
+      const barraFiltro = document.getElementById("barra-filtro-admin-farol");
+
       if (usuarioEhAdministrador()) {
-        document.getElementById("abas-admin-relatos").classList.remove("hidden");
-        document.getElementById("barra-filtro-admin-farol").classList.remove("hidden");
-        popularControlesAdminModal(""); alternarAbaAdmin("farol"); mostrarVisaoFarolAdmin(); carregarUsuariosFarolAdmin();
+        abasAdmin.classList.remove("hidden");
+        barraFiltro.classList.remove("hidden");
+        popularControlesAdminModal("");
+        alternarAbaAdmin("farol");
+        mostrarVisaoFarolAdmin();
+        carregarUsuariosFarolAdmin();
       } else {
-        document.getElementById("abas-admin-relatos").classList.add("hidden");
-        document.getElementById("barra-filtro-admin-farol").classList.add("hidden");
+        abasAdmin.classList.add("hidden");
+        barraFiltro.classList.add("hidden");
         document.getElementById("conteudo-tab-admin-farol").classList.remove("hidden");
         document.getElementById("conteudo-tab-admin-apelidos").classList.add("hidden");
         document.getElementById("conteudo-tab-admin-modelos").classList.add("hidden");
         document.getElementById("btn-voltar-farol").classList.add("hidden");
         document.getElementById("resumo-metas-modal").classList.remove("hidden");
-        renderizarResumoEUsuariosNoModal(obterNomeUsuarioBase(estado.colaborador), estado.resumoMes.contadores, estado.resumoMes.metas, estado.resumoMes.relatos);
+        renderizarResumoEUsuariosNoModal(
+          obterNomeUsuarioBase(estado.colaborador),
+          estado.resumoMes.contadores,
+          estado.resumoMes.metas,
+          estado.resumoMes.relatos
+        );
       }
     }
 
     function carregarUsuariosFarolAdmin() {
-      google.script.run.withSuccessHandler(function (res) {
-        if (res && res.status === "sucesso") {
-          estado.listaUsuariosRelatosAdmin = Array.isArray(res.usuarios) ? res.usuarios : [];
-          popularControlesAdminModal(estado.modoModalAdmin === "usuario" ? estado.usuarioConsultadoAdmin : "");
-          if (estado.modoModalAdmin === "farol") mostrarVisaoFarolAdmin();
-        }
-      }).listarUsuariosRelatosAdmin();
+      if (!usuarioEhAdministrador()) return;
+      const lista = document.getElementById("lista-meus-relatos");
+      if (lista && !(estado.listaUsuariosRelatosAdmin || []).length) {
+        lista.innerHTML = '<div class="text-center py-8 text-slate-400 text-xs"><i class="fa-solid fa-rotate fa-spin mr-2"></i>Carregando colaboradores da aba RELATOS...</div>';
+      }
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (res && res.status === "sucesso") {
+            estado.listaUsuariosRelatosAdmin = Array.isArray(res.usuarios) ? res.usuarios : [];
+            popularControlesAdminModal(estado.modoModalAdmin === "usuario" ? estado.usuarioConsultadoAdmin : "");
+            if (estado.modoModalAdmin === "farol") mostrarVisaoFarolAdmin();
+          } else {
+            mostrarVisaoFarolAdmin();
+          }
+        })
+        .withFailureHandler(function () { mostrarVisaoFarolAdmin(); })
+        .listarUsuariosRelatosAdmin();
     }
 
     function mostrarVisaoFarolAdmin() {
+      if (!usuarioEhAdministrador()) return;
       estado.modoModalAdmin = "farol";
       document.getElementById("titulo-modal-relatos").innerText = "Farol de Relatos • Todos os Usuários";
+      document.getElementById("subtitulo-modal-relatos").innerText = `Administrador: ${NOME_ADMIN_EXIBICAO} • Toque em um usuário para ver detalhes`;
       document.getElementById("btn-voltar-farol").classList.add("hidden");
       document.getElementById("resumo-metas-modal").classList.add("hidden");
-      const lista = document.getElementById("lista-meus-relatos"), usuarios = obterTodosUsuariosAdmin();
-      lista.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">` + usuarios.map(u => {
-        const chave = chaveSemAcentoFront(u), info = estado.resumoPorUsuarioAdmin[chave];
-        const totalFeito = info ? (info.relatos || []).length : 0;
-        const metaTotal = info ? Object.values(info.metas || METAS_PADRAO).reduce((a, b) => a + (Number(b) || 0), 0) : 5;
-        const bateu = info && totalFeito >= metaTotal;
-        return `<button type="button" onclick="consultarRelatosUsuarioAdmin('${u.replace(/'/g, "\\'")}')" class="w-full text-left bg-slate-950 border ${!info ? "border-amber-500/40" : bateu ? "border-emerald-500/50" : "border-rose-500/50"} rounded-2xl p-3.5 flex items-center justify-between gap-3">
-          <div class="text-sm font-bold text-slate-100 truncate">${escaparHtmlRelato(u)}</div>
-          <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-extrabold">${totalFeito}/${metaTotal}</span>
-        </button>`;
-      }).join("") + `</div>`;
-    }
 
-    function selecionarUsuarioNoAdmin(nome) { const l = obterNomeUsuarioBase(nome); document.getElementById("input-filtro-usuario-admin").value = l || ""; if (l) consultarRelatosUsuarioAdmin(l); }
-    function consultarUsuarioDigitadoAdmin() { const d = document.getElementById("input-filtro-usuario-admin").value.trim(); if (d) consultarRelatosUsuarioAdmin(d); }
-    function consultarRelatosUsuarioAdmin(nomeAlvo) {
-      const nomeConsulta = obterNomeUsuarioBase(nomeAlvo), chave = chaveSemAcentoFront(nomeConsulta);
-      estado.modoModalAdmin = "usuario"; estado.usuarioConsultadoAdmin = nomeConsulta; alternarAbaAdmin("farol");
-      document.getElementById("btn-voltar-farol").classList.remove("hidden"); document.getElementById("resumo-metas-modal").classList.remove("hidden");
-      google.script.run.withSuccessHandler(function (res) {
-        if (res && res.status === "sucesso") {
-          estado.resumoPorUsuarioAdmin[chave] = { nome: nomeConsulta, contadores: res.contadores || {}, metas: res.metas || METAS_PADRAO, relatos: res.relatos || [] };
-          renderizarResumoEUsuariosNoModal(nomeConsulta, res.contadores, res.metas, res.relatos);
-        }
-      }).obterResumoRelatosMes(nomeConsulta);
-    }
-
-    function renderizarResumoEUsuariosNoModal(nomeExibicao, contadores, metas, relatos) {
-      const c = contadores || {}, m = metas || METAS_PADRAO, itens = Array.isArray(relatos) ? relatos : [];
-      document.getElementById("titulo-modal-relatos").innerText = `Relatos • ${nomeExibicao}`;
-      document.getElementById("subtitulo-modal-relatos").innerText = `Operador: ${nomeExibicao}`;
       const lista = document.getElementById("lista-meus-relatos");
-      if (!itens.length) { lista.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">Nenhum relato neste mês.</div>`; return; }
-      lista.innerHTML = itens.map(r => `<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5"><div class="flex justify-between text-[11px] text-slate-400"><span class="font-bold text-blue-300">${escaparHtmlRelato(r.tipo)}</span><span>${escaparHtmlRelato(r.dataHora)}</span></div><p class="text-xs text-slate-200 whitespace-pre-wrap">${escaparHtmlRelato(r.descricao)}</p></div>`).join("");
+      const usuarios = obterTodosUsuariosAdmin();
+
+      estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(NOME_ADMIN_EXIBICAO)] = {
+        nome: NOME_ADMIN_EXIBICAO,
+        contadores: { ...estado.resumoMes.contadores },
+        metas: { ...estado.resumoMes.metas },
+        relatos: [...estado.resumoMes.relatos]
+      };
+
+      const cabecalho = `
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center">
+              <i class="fa-solid fa-traffic-light text-xl text-amber-400"></i>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-white">Painel de Farol Mensal</div>
+              <div class="text-[11px] text-slate-400">${usuarios.length} colaboradores monitorados</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-bold">
+            <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-3 h-3 rounded-full farol-lamp-verde inline-block"></span>OK</span>
+            <span class="flex items-center gap-1.5 text-rose-300"><span class="w-3 h-3 rounded-full farol-lamp-vermelho inline-block"></span>Pendente</span>
+          </div>
+        </div>
+      `;
+
+      const cards = usuarios.map(u => {
+        const nomeUsuario = limparEspacosFront(u);
+        const chave = chaveSemAcentoFront(nomeUsuario);
+        const info = estado.resumoPorUsuarioAdmin[chave];
+        const nomeExibido = (info && info.nome) || nomeUsuario;
+        const totalFeito = info ? (info.relatos || []).length : 0;
+        const metaTotal = info
+          ? Object.values(info.metas || METAS_PADRAO).reduce((acc, v) => acc + (Number(v) || 0), 0)
+          : Object.values(METAS_PADRAO).reduce((acc, v) => acc + v, 0);
+        const bateuMeta = info && totalFeito >= metaTotal && metaTotal > 0;
+        const corBorda = !info ? "border-amber-500/40 hover:border-amber-400" : bateuMeta ? "border-emerald-500/50 hover:border-emerald-400" : "border-rose-500/50 hover:border-rose-400";
+        const lamp = !info
+          ? `<span class="w-7 h-7 rounded-full farol-lamp-amarelo shrink-0 inline-flex items-center justify-center text-[10px] font-black text-slate-950">?</span>`
+          : bateuMeta
+            ? `<span class="w-7 h-7 rounded-full farol-lamp-verde shrink-0 inline-flex items-center justify-center text-xs font-black text-slate-950"><i class="fa-solid fa-check"></i></span>`
+            : `<span class="w-7 h-7 rounded-full farol-lamp-vermelho shrink-0 inline-flex items-center justify-center text-xs font-black text-white"><i class="fa-solid fa-exclamation"></i></span>`;
+        const resumoQtd = info ? `${totalFeito} de ${metaTotal} relato(s) no mês` : `Toque para consultar`;
+
+        return `
+          <button type="button" onclick="consultarRelatosUsuarioAdmin('${nomeExibido.replace(/'/g, "\\'")}')"
+            class="w-full text-left bg-slate-950/95 hover:bg-slate-950 border ${corBorda} rounded-2xl p-3.5 flex items-center justify-between gap-3.5 transition">
+            <div class="flex items-center gap-3.5 min-w-0">
+              ${lamp}
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-100 truncate">${escaparHtmlRelato(nomeExibido)}</div>
+                <div class="text-xs text-slate-400 mt-0.5">${resumoQtd}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-extrabold ${bateuMeta ? "text-emerald-300" : "text-slate-200"}">${totalFeito}/${metaTotal}</span>
+              <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      lista.innerHTML = cabecalho + (usuarios.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">${cards}</div>` : '<div class="text-center py-8 text-slate-400 text-xs">Nenhum colaborador localizado na aba RELATOS ou em apelidosCadastro.</div>');
+
+      usuarios.forEach(u => {
+        const nomeConsulta = obterNomeUsuarioBase(u);
+        const chave = chaveSemAcentoFront(nomeConsulta);
+        if (estado.resumoPorUsuarioAdmin[chave]) return;
+        google.script.run
+          .withSuccessHandler(function (res) {
+            if (res && res.status === "sucesso") {
+              const nomePlanilha = limparEspacosFront(res.colaborador) || nomeConsulta;
+              const dadosRes = {
+                nome: nomePlanilha,
+                contadores: res.contadores || { "ABORDAGEM POSITIVA (ATO INSEGURO)": 0, "CONDIÇÃO INSEGURA": 0, "RECONHECIMENTO": 0 },
+                metas: res.metas || { ...METAS_PADRAO },
+                relatos: res.relatos || []
+              };
+              estado.resumoPorUsuarioAdmin[chave] = dadosRes;
+              estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(nomePlanilha)] = dadosRes;
+              if (estado.modoModalAdmin === "farol" && abaAtualAdmin === "farol" && !document.getElementById("modal-meus-relatos").classList.contains("hidden")) {
+                mostrarVisaoFarolAdmin();
+              }
+            }
+          })
+          .obterResumoRelatosMes(nomeConsulta);
+      });
+    }
+
+    function selecionarUsuarioNoAdmin(nomeEscolhido) {
+      const limpo = obterNomeUsuarioBase(nomeEscolhido);
+      document.getElementById("input-filtro-usuario-admin").value = limpo || "";
+      if (limpo) consultarRelatosUsuarioAdmin(limpo);
+    }
+
+    function consultarUsuarioDigitadoAdmin() {
+      const digitado = document.getElementById("input-filtro-usuario-admin").value.trim();
+      if (!digitado) { alert("Digite ou selecione o nome do usuário."); return; }
+      consultarRelatosUsuarioAdmin(digitado);
+    }
+
+    function consultarRelatosUsuarioAdmin(nomeAlvo) {
+      const nomeConsulta = obterNomeUsuarioBase(nomeAlvo);
+      const chave = chaveSemAcentoFront(nomeConsulta);
+      estado.modoModalAdmin = "usuario";
+      estado.usuarioConsultadoAdmin = nomeConsulta;
+      alternarAbaAdmin("farol");
+      popularControlesAdminModal(nomeConsulta);
+      document.getElementById("btn-voltar-farol").classList.remove("hidden");
+      document.getElementById("resumo-metas-modal").classList.remove("hidden");
+
+      if (estado.resumoPorUsuarioAdmin[chave]) {
+        const cache = estado.resumoPorUsuarioAdmin[chave];
+        renderizarResumoEUsuariosNoModal(cache.nome || nomeConsulta, cache.contadores, cache.metas, cache.relatos);
+        return;
+      }
+
+      document.getElementById("lista-meus-relatos").innerHTML = `<div class="text-center py-6 text-slate-400 text-xs"><i class="fa-solid fa-rotate fa-spin mr-1 text-blue-400"></i>Carregando relatos de ${escaparHtmlRelato(nomeConsulta)}...</div>`;
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (res && res.status === "sucesso") {
+            const nomeFinal = limparEspacosFront(res.colaborador) || nomeConsulta;
+            const dados = {
+              nome: nomeFinal,
+              contadores: res.contadores || { "ABORDAGEM POSITIVA (ATO INSEGURO)": 0, "CONDIÇÃO INSEGURA": 0, "RECONHECIMENTO": 0 },
+              metas: res.metas || { ...METAS_PADRAO },
+              relatos: res.relatos || []
+            };
+            estado.resumoPorUsuarioAdmin[chave] = dados;
+            estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(nomeFinal)] = dados;
+            renderizarResumoEUsuariosNoModal(nomeFinal, dados.contadores, dados.metas, dados.relatos);
+          } else {
+            document.getElementById("lista-meus-relatos").innerHTML = `<div class="text-center py-6 text-rose-400 text-xs">Não foi possível carregar os relatos.</div>`;
+          }
+        })
+        .obterResumoRelatosMes(nomeConsulta);
+    }
+
+    function obterIdRelatoResumo(r, indice) {
+      r = r || {};
+      const identificadores = [r.idRelato, r.ID_RELATO, r.id, r.identificador, r.codigoRelato, r.rowId, r.linhaRelato, r.linhaPlanilha, r.numeroLinha, r.rowNumber, r.numeroLinhaPlanilha];
+      for (const valor of identificadores) {
+        if (valor !== undefined && valor !== null && String(valor).trim() !== "") return String(valor).trim();
+      }
+      return "MEUSRELATOS-" + String(indice + 1) + "-" + String(r.dataHora || "").replace(/[^\d]/g, "");
+    }
+
+    function usuarioPodeEditarRelatoResumo(relato, nomeExibicao) {
+      relato = relato || {};
+      const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
+      const dono = obterNomeUsuarioBase(relato.colaborador || relato.autorOriginal || relato.autor || relato.nomeColaborador || nomeExibicao);
+      return !!usuarioAtual && !!dono && chaveSemAcentoFront(usuarioAtual) === chaveSemAcentoFront(dono);
+    }
+
+    function abrirEdicaoRelatoMeus(idx) {
+      const item = contextoMeusRelatosAtual && contextoMeusRelatosAtual.itens ? contextoMeusRelatosAtual.itens[idx] : null;
+      if (!item || !item.relato || !item.post) { alert("Não foi possível localizar este relato."); return; }
+      if (!usuarioPodeEditarRelatoResumo(item.relato, item.nomeAutor)) { alert("Somente o autor do relato pode editá-lo."); return; }
+
+      origemInteracaoModal = "meus-relatos";
+      indicePostInteracaoMural = -1;
+      objetoRelatoResumoSelecionado = item;
+      tipoInteracaoModalMural = "EDITAR_RELATO";
+
+      document.getElementById("titulo-modal-interacao-relato").innerText = "Editar meu relato";
+      document.getElementById("subtitulo-modal-interacao-relato").innerText = "A alteração será salva na aba RELATOS e registrada no histórico de INTERAÇÕES.";
+      document.getElementById("texto-btn-salvar-interacao-relato").innerText = "Salvar alterações";
+
+      const campo = document.getElementById("texto-modal-interacao-relato");
+      campo.value = String(item.post.descricao || "");
+      campo.maxLength = 10000;
+      campo.placeholder = "Edite a descrição do seu relato...";
+      const aviso = document.getElementById("aviso-modal-interacao-relato");
+      aviso.innerText = "Somente a descrição será alterada. A data, o tipo, o local e a evidência original serão preservados.";
+      aviso.classList.remove("hidden");
+
+      atualizarContadorInteracaoRelato();
+      document.getElementById("modal-interacao-relato").classList.remove("hidden");
+      setTimeout(() => campo.focus(), 60);
+    }
+
+    function renderizarResumoEUsuariosNoModal(nomeExibicao, contadores, metas, relatos, naoBuscarFotos) {
+      const c = contadores || {}, m = metas || METAS_PADRAO, itens = Array.isArray(relatos) ? relatos : [];
+      const nomeLimpoExibicao = limparEspacosFront(nomeExibicao);
+
+      atualizarPillModal("pill-modal-abordagem", "modal-cont-abordagem", c["ABORDAGEM POSITIVA (ATO INSEGURO)"] || 0, m["ABORDAGEM POSITIVA (ATO INSEGURO)"] || 2);
+      atualizarPillModal("pill-modal-condicao", "modal-cont-condicao", c["CONDIÇÃO INSEGURA"] || 0, m["CONDIÇÃO INSEGURA"] || 2);
+      atualizarPillModal("pill-modal-reconhecimento", "modal-cont-reconhecimento", c["RECONHECIMENTO"] || 0, m["RECONHECIMENTO"] || 1);
+
+      document.getElementById("titulo-modal-relatos").innerText = usuarioEhAdministrador() ? `Relatos • ${nomeLimpoExibicao}` : "Meus Relatos do Mês";
+      document.getElementById("subtitulo-modal-relatos").innerText = `Operador: ${nomeLimpoExibicao || "NÃO IDENTIFICADO"}`;
+
+      contextoMeusRelatosAtual = { nome: nomeLimpoExibicao, contadores: c, metas: m, relatos: itens, itens: [] };
+      const lista = document.getElementById("lista-meus-relatos");
+
+      if (!itens.length) {
+        lista.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">Nenhum relato registrado neste mês para ${escaparHtmlRelato(nomeLimpoExibicao || "este usuário")}.</div>`;
+        return;
+      }
+
+      contextoMeusRelatosAtual.itens = itens.map((r, idx) => {
+        const nomeAutor = limparEspacosFront(r.colaborador || r.autorOriginal || r.autor || r.nomeColaborador || nomeLimpoExibicao);
+        return {
+          relato: r,
+          nomeAutor: nomeAutor,
+          post: {
+            idRelato: obterIdRelatoResumo(r, idx),
+            autor: nomeAutor,
+            autorOriginal: nomeAutor,
+            tipo: String(r.tipo || "").trim(),
+            local: String(r.local || "").trim(),
+            descricao: String(r.descricao || "").trim(),
+            descricaoOriginal: String(r.descricao || "").trim(),
+            dataHora: String(r.dataHora || "").trim(),
+            temImagem: relatoIndicaFoto(r),
+            fotoUrl: obterUrlFotoRelato(r)
+          }
+        };
+      });
+
+      lista.innerHTML = itens.map((r, idx) => {
+        let corTag = "bg-amber-500/15 text-amber-300 border-amber-500/40";
+        if (r.tipo === "CONDIÇÃO INSEGURA") corTag = "bg-rose-500/15 text-rose-300 border-rose-500/40";
+        if (r.tipo === "RECONHECIMENTO") corTag = "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
+        const podeEditar = usuarioPodeEditarRelatoResumo(r, contextoMeusRelatosAtual.itens[idx].nomeAutor);
+        const btnEditar = podeEditar ? `
+          <div class="pt-2 border-t border-slate-800/80 flex justify-end">
+            <button type="button" onclick="abrirEdicaoRelatoMeus(${idx})"
+              class="px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[11px] font-bold transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-pen-to-square"></i><span>Editar relato</span>
+            </button>
+          </div>` : "";
+        return `
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${corTag}">${escaparHtmlRelato(r.tipo)}</span>
+              <span class="text-[11px] text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${escaparHtmlRelato(r.dataHora)}</span>
+            </div>
+            ${r.local ? `<div class="text-[11px] text-slate-400"><strong class="text-slate-300">Local:</strong> ${escaparHtmlRelato(r.local)}</div>` : ""}
+            <p class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words">${escaparHtmlRelato(r.descricao)}</p>
+            ${renderizarFotoRelatoHTML(r)}
+            ${btnEditar}
+          </div>`;
+      }).join("");
+
+      if (!naoBuscarFotos) {
+        const referenciaRelatos = itens;
+        carregarFotosDosRelatos(itens, function () {
+          if (contextoMeusRelatosAtual && contextoMeusRelatosAtual.relatos === referenciaRelatos) {
+            renderizarResumoEUsuariosNoModal(nomeLimpoExibicao, c, m, itens, true);
+          }
+        });
+      }
+    }
+
+    function atualizarPillModal(pillId, contId, atual, meta) {
+      const pill = document.getElementById(pillId), cont = document.getElementById(contId);
+      if (!pill || !cont) return;
+      const ok = atual >= meta;
+      pill.className = ok ? "p-2 rounded-lg bg-slate-900 border border-emerald-500/60" : "p-2 rounded-lg bg-slate-900 border border-rose-500/50";
+      cont.className = ok ? "text-xs font-extrabold text-emerald-300 mt-0.5 flex items-center justify-center gap-1" : "text-xs font-extrabold text-slate-200 mt-0.5 flex items-center justify-center gap-1";
+      cont.innerHTML = `<span>${atual}/${meta}</span><i class="fa-solid ${ok ? "fa-check text-emerald-400" : "fa-xmark text-rose-400"}"></i>`;
     }
 
     function fecharModalMeusRelatos() { document.getElementById("modal-meus-relatos").classList.add("hidden"); }
 
-    function obterModelosDoTipoAtual() { return (PADRAO_RELATOS || []).filter(item => normalizarChaveUsuario(item.tipo) === normalizarChaveUsuario(estado.tipo)); }
-    function carregarModelosRelatos() { google.script.run.withSuccessHandler(res => { if (res && res.status === "sucesso") { PADRAO_RELATOS = res.modelos || []; if (estado.tipo) renderizarBotoesExemplos(); renderizarListaModelosAdmin(); } }).listarPadraoRelatos(); }
-    function extrairCamposModelo(msg) { const out = [], v = new Set(), rx = /\{\s*([^{}]+?)\s*\}/g; let m; while ((m = rx.exec(String(msg || ""))) !== null) { const id = m[1].trim().toLowerCase(); if (!v.has(id)) { v.add(id); out.push({ id, chave: m[1].trim(), label: m[1].trim() }); } } return out; }
-    function escaparHtmlRelato(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c])); }
-    function obterDataAtualFormatada() { const a = new Date(); return `${String(a.getDate()).padStart(2,"0")}/${String(a.getMonth()+1).padStart(2,"0")}/${a.getFullYear()}`; }
-    function obterHoraAtualFormatada() { const a = new Date(); return `${String(a.getHours()).padStart(2,"0")}:${String(a.getMinutes()).padStart(2,"0")}`; }
-    function aplicarMascaraDataModal(i) { let d = i.value.replace(/\D/g,"").slice(0,8); if (d.length>=5) d = `${d.slice(0,2)}/${d.slice(2,4)}/${d.slice(4)}`; else if (d.length>=3) d = `${d.slice(0,2)}/${d.slice(2)}`; i.value = d; }
-    function aplicarMascaraHoraModal(i) { let d = i.value.replace(/\D/g,"").slice(0,4); if (d.length>=3) d = `${d.slice(0,2)}:${d.slice(2)}`; i.value = d; }
+    // ============================================================
+    // MODELOS, MODAL RÁPIDO DE CAMPOS E CAIXA ÚNICA
+    // ============================================================
+    function obterModelosDoTipoAtual() {
+      return (PADRAO_RELATOS || []).filter(item => normalizarChaveUsuario(item.tipo) === normalizarChaveUsuario(estado.tipo));
+    }
+
+    function carregarModelosRelatos(callback) {
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          PADRAO_RELATOS = Array.isArray(res.modelos) ? res.modelos : [];
+          if (estado.tipo && !document.getElementById("step-3").classList.contains("step-hidden")) renderizarBotoesExemplos();
+          renderizarListaModelosAdmin();
+          if (typeof callback === "function") callback();
+        }
+      }).listarPadraoRelatos();
+    }
+
+    function nomeCampoModelo(chave) {
+      const nomes = {
+        placa: "Placa", motorista: "Nome do Motorista", nome: "Nome", colaborador: "Colaborador",
+        local: "Local", doca: "Doca / Baia", setor: "Setor", frota: "Frota / Equipamento",
+        equipamento: "Equipamento", ponto: "Ponto de Referência", atividade: "Atividade",
+        epi: "EPI", data: "Data", hora: "Hora", detalhe: "Detalhes"
+      };
+      return nomes[chave.toLowerCase()] || chave.replace(/[_-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function extrairCamposModelo(mensagem) {
+      const encontrados = [], vistos = new Set();
+      const regex = /\{\s*([^{}]+?)\s*\}/g;
+      let m;
+      while ((m = regex.exec(String(mensagem || ""))) !== null) {
+        const chave = m[1].trim();
+        if (!/^[a-zA-ZÀ-ÿ0-9_-]+$/.test(chave)) continue;
+        const id = chave.toLowerCase();
+        if (!vistos.has(id)) {
+          vistos.add(id);
+          encontrados.push({ id, chave, label: nomeCampoModelo(chave) });
+        }
+      }
+      return encontrados;
+    }
+
+    function escaparHtmlRelato(valor) {
+      return String(valor == null ? "" : valor).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c]));
+    }
+
+    function normalizarUrlFotoRelato(valor) {
+      if (valor == null) return "";
+      if (typeof valor === "object") {
+        const candidatos = [valor.url, valor.urlImagem, valor.imagemUrl, valor.fotoUrl, valor.contentUrl, valor.dataUrl, valor.base64, valor.src];
+        for (const candidato of candidatos) {
+          const urlObjeto = normalizarUrlFotoRelato(candidato);
+          if (urlObjeto) return urlObjeto;
+        }
+        return "";
+      }
+
+      let url = String(valor).trim();
+      if (!url) return "";
+      if (/^data:image\//i.test(url)) return url;
+      if (/^https?:\/\//i.test(url)) return url;
+      if (/^[A-Za-z0-9+/=\r\n]+$/.test(url) && url.length > 160) {
+        return "data:image/jpeg;base64," + url.replace(/\s/g, "");
+      }
+      return "";
+    }
+
+    function obterUrlFotoRelato(relato) {
+      relato = relato || {};
+      const campos = [
+        relato.fotoUrl, relato.urlFoto, relato.imagemUrl, relato.urlImagem,
+        relato.evidenciaUrl, relato.urlEvidencia, relato.imageUrl, relato.srcImagem,
+        relato.imagemBase64, relato.fotoBase64, relato.imagemDataUrl,
+        relato.dataUrlImagem, relato.foto, relato.imagem, relato.evidencia,
+        relato.image, relato.imagemEvidencia
+      ];
+      for (const campo of campos) {
+        const url = normalizarUrlFotoRelato(campo);
+        if (url) return url;
+      }
+      return "";
+    }
+
+    function relatoIndicaFoto(relato) {
+      relato = relato || {};
+      if (obterUrlFotoRelato(relato)) return true;
+      const valores = [relato.temImagem, relato.possuiImagem, relato.temFoto, relato.possuiFoto, relato.comImagem, relato.evidenciaAnexada];
+      return valores.some(valor => valor === true || valor === 1 || ["true", "1", "sim", "yes"].includes(String(valor == null ? "" : valor).trim().toLowerCase()));
+    }
+
+    function renderizarFotoRelatoHTML(relato) {
+      relato = relato || {};
+      const url = obterUrlFotoRelato(relato);
+      if (url) {
+        const urlSegura = escaparHtmlRelato(url);
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-2 space-y-1.5">
+            <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400"><i class="fa-solid fa-camera mr-1 text-blue-400"></i>Evidência fotográfica</div>
+            <img src="${urlSegura}" alt="Foto anexada ao relato" loading="lazy" decoding="async"
+              referrerpolicy="no-referrer"
+              onclick="abrirModalFotoRelato(this.currentSrc || this.src)"
+              onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden')"
+              class="max-h-72 w-full object-contain rounded-lg border border-slate-800 cursor-zoom-in bg-black/20">
+            <div class="hidden text-[11px] text-amber-300 py-3 text-center"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Não foi possível carregar esta imagem. Atualize o mural ou a lista de relatos.</div>
+            <div class="text-[10px] text-slate-500 text-center">Toque na foto para ampliar</div>
+          </div>`;
+      }
+      if (relatoIndicaFoto(relato)) {
+        const tentou = !!relato.__outlogFotoTentada;
+        return `<div class="rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 text-[10px] ${tentou ? "text-amber-300" : "text-blue-300"}"><i class="fa-solid ${tentou ? "fa-triangle-exclamation" : "fa-rotate fa-spin"} mr-1"></i>${tentou ? "A planilha indica que há uma foto, mas o servidor não conseguiu recuperar os dados da imagem. Verifique a autorização do Apps Script e tente novamente." : "Carregando foto anexada na planilha..."}</div>`;
+      }
+      return "";
+    }
+
+    function montarReferenciaFotoRelato(relato, indice) {
+      relato = relato || {};
+      return {
+        indice: indice,
+        idRelato: String(relato.idRelato || relato.ID_RELATO || relato.id || relato.identificador || relato.codigoRelato || ""),
+        linhaPlanilha: Number(relato.linhaPlanilha || relato.linhaRelato || relato.numeroLinha || relato.rowNumber || relato.rowId || relato.numeroLinhaPlanilha || 0) || 0,
+        dataHora: String(relato.dataHora || relato.data || relato.dataRegistro || ""),
+        colaborador: String(relato.colaborador || relato.autorOriginal || relato.autor || relato.nomeColaborador || ""),
+        tipo: String(relato.tipo || relato.tipoRelato || ""),
+        local: String(relato.local || relato.localOcorrencia || ""),
+        descricao: String(relato.descricao || relato.descricaoOriginal || "")
+      };
+    }
+
+    function carregarFotosDosRelatos(relatos, callback) {
+      const lista = Array.isArray(relatos) ? relatos : [];
+      const pendentes = [];
+      lista.forEach(function (relato, indice) {
+        if (!relato || typeof relato !== "object") return;
+        if (obterUrlFotoRelato(relato) || relato.__outlogFotoSolicitada || relato.__outlogFotoTentada) return;
+        relato.__outlogFotoSolicitada = true;
+        pendentes.push(relato);
+      });
+
+      if (!pendentes.length) {
+        if (typeof callback === "function") callback();
+        return;
+      }
+
+      const payload = pendentes.map(function (relato, indice) {
+        return montarReferenciaFotoRelato(relato, indice);
+      });
+      const finalizar = function (res) {
+        const fotos = res && Array.isArray(res.fotos) ? res.fotos : [];
+        pendentes.forEach(function (relato, indice) {
+          const foto = fotos[indice] || {};
+          const url = normalizarUrlFotoRelato(foto.url || foto.imagemUrl || foto.fotoUrl || foto.contentUrl || foto.dataUrl);
+          if (url) {
+            relato.fotoUrl = url;
+            relato.imagemUrl = url;
+            relato.temImagem = true;
+          } else if (foto.temImagem === true) {
+            relato.temImagem = true;
+          }
+          relato.__outlogFotoTentada = true;
+        });
+        if (typeof callback === "function") callback();
+      };
+
+      try {
+        google.script.run
+          .withSuccessHandler(function (res) { finalizar(res); })
+          .withFailureHandler(function () { finalizar(null); })
+          .obterFotosRelatosParaExibicao(payload);
+      } catch (erro) {
+        finalizar(null);
+      }
+    }
+
+    function abrirModalFotoRelato(url) {
+      const foto = normalizarUrlFotoRelato(url);
+      if (!foto) return;
+      const modal = document.getElementById("modal-foto-relato");
+      const imagem = document.getElementById("imagem-ampliada-relato");
+      if (!modal || !imagem) return;
+      imagem.src = foto;
+      modal.classList.remove("hidden");
+    }
+
+    function fecharModalFotoRelato() {
+      const modal = document.getElementById("modal-foto-relato");
+      const imagem = document.getElementById("imagem-ampliada-relato");
+      if (modal) modal.classList.add("hidden");
+      if (imagem) imagem.src = "";
+    }
+
+    function obterDataAtualFormatada() {
+      const a = new Date();
+      return `${String(a.getDate()).padStart(2, "0")}/${String(a.getMonth() + 1).padStart(2, "0")}/${a.getFullYear()}`;
+    }
+
+    function obterHoraAtualFormatada() {
+      const a = new Date();
+      return `${String(a.getHours()).padStart(2, "0")}:${String(a.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function aplicarMascaraDataModal(input) {
+      let d = String(input.value || "").replace(/\D/g, "").slice(0, 8);
+      if (d.length >= 5) d = `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}`;
+      else if (d.length >= 3) d = `${d.slice(0, 2)}/${d.slice(2)}`;
+      input.value = d;
+    }
+
+    function aplicarMascaraHoraModal(input) {
+      let d = String(input.value || "").replace(/\D/g, "").slice(0, 4);
+      if (d.length >= 3) d = `${d.slice(0, 2)}:${d.slice(2)}`;
+      input.value = d;
+    }
 
     function configurarTelaPasso3() {
       document.getElementById("titulo-passo-3").innerText = estado.tipo === "RECONHECIMENTO" ? "Reconhecimento • Modelo ou Texto Livre" : "Escolha o Modelo ou Texto Livre";
-      estado.dataOcorrido = obterDataAtualFormatada(); estado.horaOcorrido = obterHoraAtualFormatada(); estado.valoresChaves = {}; estado.descricaoFinal = "";
-      document.getElementById("texto-relato-unico").value = ""; document.getElementById("visualizador-relato-inline").classList.add("hidden");
-      document.getElementById("box-pre-escolha").classList.remove("step-hidden"); alternarModoDescricao("pre"); renderizarBotoesExemplos();
+      estado.dataOcorrido = obterDataAtualFormatada();
+      estado.horaOcorrido = obterHoraAtualFormatada();
+      estado.valoresChaves = {};
+      estado.descricaoFinal = "";
+      document.getElementById("texto-relato-unico").value = "";
+      document.getElementById("visualizador-relato-inline").classList.add("hidden");
+      document.getElementById("btn-toggle-modelos").classList.add("hidden");
+      document.getElementById("box-pre-escolha").classList.remove("step-hidden");
+      alternarModoDescricao("pre");
+      renderizarBotoesExemplos();
     }
 
     function renderizarBotoesExemplos() {
-      const c = document.getElementById("grid-exemplos-botoes"); if (!c) return;
+      const container = document.getElementById("grid-exemplos-botoes");
+      if (!container) return;
       const modelos = obterModelosDoTipoAtual();
-      c.innerHTML = modelos.length ? modelos.map((m, i) => `<button type="button" onclick="selecionarExemploBotao(${i})" class="btn-option w-full text-left p-3.5 rounded-xl border bg-slate-800/90 hover:bg-blue-600/20 border-slate-700 text-sm font-bold text-slate-100">${i+1}. ${escaparHtmlRelato(m.titulo || "Modelo")}</button>`).join("") : `<div class="p-4 rounded-xl border border-dashed border-slate-700 text-xs text-slate-400">Nenhum modelo cadastrado. Use Texto Livre.</div>`;
+      if (!modelos.length) {
+        container.innerHTML = '<div class="p-4 rounded-xl border border-dashed border-slate-700 text-xs text-slate-400">Nenhum modelo cadastrado para este tipo. Use a aba Texto Livre ou cadastre em Modelos (Admin).</div>';
+        return;
+      }
+      container.innerHTML = modelos.map((item, idx) => `
+        <button type="button" onclick="selecionarExemploBotao(${idx})"
+          class="btn-option w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 bg-slate-800/90 hover:bg-blue-600/20 border-slate-700 hover:border-blue-400 text-slate-100">
+          <span class="text-sm font-bold leading-snug">${idx + 1}. ${escaparHtmlRelato(item.titulo || "Modelo sem título")}</span>
+          <i class="fa-solid fa-chevron-right text-blue-400 text-base shrink-0"></i>
+        </button>
+      `).join("");
     }
 
-    function mostrarListaModelos() { document.getElementById("box-pre-escolha").classList.remove("step-hidden"); renderizarBotoesExemplos(); }
-    function alternarListaModelos() { document.getElementById("box-pre-escolha").classList.toggle("step-hidden"); }
-    function selecionarExemploBotao(i) { estado.indiceExemploSelecionado = i; estado.modoDescricao = "pre"; estado.valoresChaves = {}; reabrirModalCamposModelo(); }
+    function mostrarListaModelos() {
+      document.getElementById("box-pre-escolha").classList.remove("step-hidden");
+      renderizarBotoesExemplos();
+    }
+
+    function alternarListaModelos() {
+      document.getElementById("box-pre-escolha").classList.toggle("step-hidden");
+    }
+
+    function selecionarExemploBotao(idx) {
+      estado.indiceExemploSelecionado = idx;
+      estado.modoDescricao = "pre";
+      estado.valoresChaves = {};
+      estado.dataOcorrido = obterDataAtualFormatada();
+      estado.horaOcorrido = obterHoraAtualFormatada();
+      reabrirModalCamposModelo();
+    }
 
     function reabrirModalCamposModelo() {
-      const m = obterModelosDoTipoAtual()[estado.indiceExemploSelecionado]; if (!m) return;
-      const campos = extrairCamposModelo(m.mensagem);
-      document.getElementById("subtitulo-modal-campos-modelo").innerText = m.titulo || "Modelo";
+      const modelo = obterModelosDoTipoAtual()[estado.indiceExemploSelecionado];
+      if (!modelo) return;
+      const campos = extrairCamposModelo(modelo.mensagem);
+      document.getElementById("subtitulo-modal-campos-modelo").innerText = modelo.titulo || "Modelo selecionado";
       document.getElementById("corpo-modal-campos-modelo").innerHTML = `
         <div class="grid grid-cols-2 gap-2.5">
-          <input type="text" id="mc_data" value="${estado.dataOcorrido || obterDataAtualFormatada()}" oninput="aplicarMascaraDataModal(this)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-          <input type="text" id="mc_hora" value="${estado.horaOcorrido || obterHoraAtualFormatada()}" oninput="aplicarMascaraHoraModal(this)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-        </div>` + campos.map(c => `<input type="text" id="mc_${c.id}" placeholder="${escaparHtmlRelato(c.label)}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">`).join("");
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="mc_data" class="text-xs font-semibold text-slate-400">Data</label>
+              <button type="button" onclick="document.getElementById('mc_data').value=obterDataAtualFormatada()" class="text-[10px] font-bold text-blue-400 hover:underline">Hoje</button>
+            </div>
+            <input type="text" id="mc_data" inputmode="numeric" maxlength="10" value="${estado.dataOcorrido || obterDataAtualFormatada()}" oninput="aplicarMascaraDataModal(this)"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400">
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="mc_hora" class="text-xs font-semibold text-slate-400">Hora</label>
+              <button type="button" onclick="document.getElementById('mc_hora').value=obterHoraAtualFormatada()" class="text-[10px] font-bold text-blue-400 hover:underline">Agora</button>
+            </div>
+            <input type="text" id="mc_hora" inputmode="numeric" maxlength="5" value="${estado.horaOcorrido || obterHoraAtualFormatada()}" oninput="aplicarMascaraHoraModal(this)"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400">
+          </div>
+        </div>
+        ${campos.map(c => `
+          <div>
+            <label for="mc_${c.id}" class="block text-xs font-semibold text-slate-400 mb-1">${escaparHtmlRelato(c.label)}</label>
+            <input type="text" id="mc_${c.id}" value="${escaparHtmlRelato(estado.valoresChaves[c.id] || "")}" placeholder="Informe ${escaparHtmlRelato(c.label.toLowerCase())}..."
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400">
+          </div>
+        `).join("")}
+      `;
       document.getElementById("modal-campos-modelo").classList.remove("hidden");
     }
 
-    function fecharModalCamposModelo(abrir) { document.getElementById("modal-campos-modelo").classList.add("hidden"); if (abrir) abrirCaixaUnicaComModelo(true); }
-    function aplicarModalCamposModelo() {
-      const m = obterModelosDoTipoAtual()[estado.indiceExemploSelecionado]; if (!m) return;
-      estado.dataOcorrido = document.getElementById("mc_data").value; estado.horaOcorrido = document.getElementById("mc_hora").value;
-      extrairCamposModelo(m.mensagem).forEach(c => { estado.valoresChaves[c.id] = document.getElementById(`mc_${c.id}`).value; });
-      document.getElementById("modal-campos-modelo").classList.add("hidden"); abrirCaixaUnicaComModelo(false);
+    function montarTextoFinalModelo(modelo, usarPlaceholderSeVazio) {
+      let texto = String(modelo.mensagem || "");
+      extrairCamposModelo(texto).forEach(campo => {
+        const valor = limparEspacosFront(estado.valoresChaves[campo.id] || "");
+        const subst = valor || (usarPlaceholderSeVazio ? `[${campo.label}]` : "");
+        texto = texto.replace(new RegExp("\\{\\s*" + campo.chave + "\\s*\\}", "gi"), subst);
+      });
+      const prefixos = [];
+      if (estado.dataOcorrido) prefixos.push(`Data: ${estado.dataOcorrido}`);
+      if (estado.horaOcorrido) prefixos.push(`Hora: ${estado.horaOcorrido}`);
+      return prefixos.length ? `${prefixos.join(" | ")}. ${texto}` : texto;
     }
 
-    function abrirCaixaUnicaComModelo(placeholder) {
-      const m = obterModelosDoTipoAtual()[estado.indiceExemploSelecionado]; if (!m) return;
-      let t = String(m.mensagem || "");
-      extrairCamposModelo(t).forEach(c => { const v = limparEspacosFront(estado.valoresChaves[c.id] || "") || (placeholder ? `[${c.label}]` : ""); t = t.replace(new RegExp("\\{\\s*"+c.chave+"\\s*\\}","gi"), v); });
-      const finalTxt = `Data: ${estado.dataOcorrido} | Hora: ${estado.horaOcorrido}. ${t}`;
-      estado.descricaoFinal = finalTxt;
+    function fecharModalCamposModelo(abrirCaixaMesmoAssim) {
+      document.getElementById("modal-campos-modelo").classList.add("hidden");
+      if (abrirCaixaMesmoAssim) abrirCaixaUnicaComModelo(true);
+    }
+
+    function aplicarModalCamposModelo() {
+      const modelo = obterModelosDoTipoAtual()[estado.indiceExemploSelecionado];
+      if (!modelo) return;
+      estado.dataOcorrido = limparEspacosFront(document.getElementById("mc_data").value);
+      estado.horaOcorrido = limparEspacosFront(document.getElementById("mc_hora").value);
+      extrairCamposModelo(modelo.mensagem).forEach(c => {
+        const inp = document.getElementById(`mc_${c.id}`);
+        estado.valoresChaves[c.id] = inp ? inp.value : "";
+      });
+      document.getElementById("modal-campos-modelo").classList.add("hidden");
+      abrirCaixaUnicaComModelo(false);
+    }
+
+    function abrirCaixaUnicaComModelo(usarPlaceholders) {
+      const modelo = obterModelosDoTipoAtual()[estado.indiceExemploSelecionado];
+      if (!modelo) return;
+      const texto = montarTextoFinalModelo(modelo, usarPlaceholders);
+      estado.descricaoFinal = texto;
       document.getElementById("box-pre-escolha").classList.add("step-hidden");
+      document.getElementById("btn-toggle-modelos").classList.remove("hidden");
       document.getElementById("visualizador-relato-inline").classList.remove("hidden");
-      document.getElementById("titulo-exemplo-escolhido").innerText = m.titulo || "Modelo";
-      document.getElementById("texto-relato-unico").value = finalTxt;
+      document.getElementById("titulo-exemplo-escolhido").innerText = modelo.titulo || "Modelo selecionado";
+      document.getElementById("btn-editar-campos-modelo").classList.remove("hidden");
+      document.getElementById("btn-trocar-modelo-visualizador").classList.remove("hidden");
+      const area = document.getElementById("texto-relato-unico");
+      area.value = texto;
+      setTimeout(() => area.focus(), 40);
     }
 
     function alternarModoDescricao(modo) {
       estado.modoDescricao = modo;
-      const tabPre = document.getElementById("tab-pre"), tabLivre = document.getElementById("tab-livre"), boxPre = document.getElementById("box-pre-escolha"), vis = document.getElementById("visualizador-relato-inline");
-      if (modo === "pre") { tabPre.className = "py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white"; tabLivre.className = "py-2.5 text-xs font-bold rounded-lg text-slate-400"; boxPre.classList.remove("step-hidden"); }
-      else { tabLivre.className = "py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white"; tabPre.className = "py-2.5 text-xs font-bold rounded-lg text-slate-400"; boxPre.classList.add("step-hidden"); vis.classList.remove("hidden"); document.getElementById("titulo-exemplo-escolhido").innerText = "Texto Livre"; }
+      const tabPre = document.getElementById("tab-pre");
+      const tabLivre = document.getElementById("tab-livre");
+      const boxPre = document.getElementById("box-pre-escolha");
+      const vis = document.getElementById("visualizador-relato-inline");
+      const area = document.getElementById("texto-relato-unico");
+
+      if (modo === "pre") {
+        tabPre.className = "py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition";
+        tabLivre.className = "py-2.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition";
+        boxPre.classList.remove("step-hidden");
+        if (!area.value.trim()) vis.classList.add("hidden");
+      } else {
+        tabLivre.className = "py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition";
+        tabPre.className = "py-2.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition";
+        boxPre.classList.add("step-hidden");
+        vis.classList.remove("hidden");
+        document.getElementById("titulo-exemplo-escolhido").innerText = "Texto Livre";
+        document.getElementById("btn-editar-campos-modelo").classList.add("hidden");
+        document.getElementById("btn-trocar-modelo-visualizador").classList.add("hidden");
+        setTimeout(() => area.focus(), 40);
+      }
     }
 
-    function copiarRelatoVisualizador() { const v = document.getElementById("texto-relato-unico").value.trim(); if (v && navigator.clipboard) navigator.clipboard.writeText(v); }
-    function renderizarListaModelosAdmin() { const s = document.getElementById("admin-modelo-existente"); if (!s) return; const tipo = document.getElementById("admin-modelo-tipo").value; const itens = PADRAO_RELATOS.map((m,i)=>({...m,i})).filter(m=>normalizarChaveUsuario(m.tipo)===normalizarChaveUsuario(tipo)); s.innerHTML = '<option value="">Novo modelo...</option>' + itens.map(m=>`<option value="${m.i}">${escaparHtmlRelato(m.titulo)}</option>`).join(""); }
-    function aoAlterarTipoModeloAdmin() { estado.modeloAdminSelecionado = null; renderizarListaModelosAdmin(); }
-    function selecionarModeloAdmin(v) { const i = v===""?-1:Number(v); estado.modeloAdminSelecionado = i>=0?i:null; if (i>=0&&PADRAO_RELATOS[i]) { document.getElementById("admin-modelo-titulo").value = PADRAO_RELATOS[i].titulo; document.getElementById("admin-modelo-mensagem").value = PADRAO_RELATOS[i].mensagem; } }
-    function novoModeloAdmin() { estado.modeloAdminSelecionado = null; document.getElementById("admin-modelo-titulo").value = ""; document.getElementById("admin-modelo-mensagem").value = ""; }
-    function salvarModeloAdmin() { google.script.run.withSuccessHandler(r=>{ if(r&&r.status==="sucesso"){PADRAO_RELATOS=r.modelos||[];renderizarListaModelosAdmin();} }).salvarPadraoRelato({ tipo: document.getElementById("admin-modelo-tipo").value, titulo: document.getElementById("admin-modelo-titulo").value.trim(), mensagem: document.getElementById("admin-modelo-mensagem").value.trim(), indice: estado.modeloAdminSelecionado, administrador: estado.colaboradorLogado }); }
-    function excluirModeloAdmin() { if (estado.modeloAdminSelecionado===null) return; google.script.run.withSuccessHandler(r=>{ if(r&&r.status==="sucesso"){PADRAO_RELATOS=r.modelos||[];novoModeloAdmin();renderizarListaModelosAdmin();} }).excluirPadraoRelato({ indice: estado.modeloAdminSelecionado, administrador: estado.colaboradorLogado }); }
+    function copiarRelatoVisualizador() {
+      const val = (document.getElementById("texto-relato-unico").value || "").trim();
+      if (val && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val);
+    }
 
-    function irParaPasso(p) {
-      ["step-1","step-2","step-3","step-sucesso"].forEach(id=>document.getElementById(id).classList.add("step-hidden"));
-      document.getElementById(`step-${p}`).classList.remove("step-hidden");
+    function renderizarListaModelosAdmin() {
+      if (!usuarioEhAdministrador()) return;
+      const select = document.getElementById("admin-modelo-existente");
+      if (!select) return;
+      const atual = select.value;
+      const tipo = document.getElementById("admin-modelo-tipo").value;
+      const itens = PADRAO_RELATOS.map((m, i) => ({ ...m, indice: i })).filter(m => normalizarChaveUsuario(m.tipo) === normalizarChaveUsuario(tipo));
+      select.innerHTML = '<option value="">Novo modelo...</option>' + itens.map(m =>
+        `<option value="${m.indice}">${escaparHtmlRelato(m.titulo || "Modelo sem título")}</option>`
+      ).join("");
+      if (atual && itens.some(m => String(m.indice) === atual)) select.value = atual;
+    }
+
+    function aoAlterarTipoModeloAdmin() {
+      estado.modeloAdminSelecionado = null;
+      document.getElementById("admin-modelo-existente").value = "";
+      document.getElementById("admin-modelo-mensagem").value = "";
+      document.getElementById("admin-modelo-titulo").value = "";
+      renderizarListaModelosAdmin();
+    }
+
+    function selecionarModeloAdmin(valor) {
+      const idx = valor === "" ? -1 : Number(valor);
+      estado.modeloAdminSelecionado = idx >= 0 ? idx : null;
+      const mensagem = document.getElementById("admin-modelo-mensagem");
+      const titulo = document.getElementById("admin-modelo-titulo");
+      if (idx >= 0 && PADRAO_RELATOS[idx]) {
+        document.getElementById("admin-modelo-tipo").value = PADRAO_RELATOS[idx].tipo;
+        mensagem.value = PADRAO_RELATOS[idx].mensagem || "";
+        titulo.value = PADRAO_RELATOS[idx].titulo || "";
+      } else {
+        mensagem.value = "";
+        titulo.value = "";
+      }
+      renderizarListaModelosAdmin();
+    }
+
+    function novoModeloAdmin() {
+      estado.modeloAdminSelecionado = null;
+      document.getElementById("admin-modelo-existente").value = "";
+      document.getElementById("admin-modelo-titulo").value = "";
+      document.getElementById("admin-modelo-mensagem").value = "";
+      document.getElementById("status-modelo-relato").innerText = "Novo modelo";
+      document.getElementById("admin-modelo-titulo").focus();
+    }
+
+    function salvarModeloAdmin() {
+      if (!usuarioEhAdministrador()) return;
+      const tipo = document.getElementById("admin-modelo-tipo").value;
+      const titulo = document.getElementById("admin-modelo-titulo").value.trim();
+      const mensagem = document.getElementById("admin-modelo-mensagem").value.trim();
+      const status = document.getElementById("status-modelo-relato");
+      if (!titulo || !mensagem) { alert("Preencha título e mensagem."); return; }
+      status.innerText = "Salvando...";
+      google.script.run.withSuccessHandler(res => {
+        if (!res || res.status !== "sucesso") { status.innerText = "Erro"; alert((res && res.mensagem) || "Erro ao salvar."); return; }
+        PADRAO_RELATOS = res.modelos || [];
+        estado.modeloAdminSelecionado = res.indice;
+        renderizarListaModelosAdmin();
+        document.getElementById("admin-modelo-existente").value = String(res.indice);
+        status.innerText = "Salvo na planilha";
+        if (estado.tipo) renderizarBotoesExemplos();
+      }).withFailureHandler(err => { status.innerText = "Falha"; alert(err.message || err); })
+        .salvarPadraoRelato({ tipo, titulo, mensagem, indice: estado.modeloAdminSelecionado, administrador: estado.colaboradorLogado });
+    }
+
+    function excluirModeloAdmin() {
+      if (!usuarioEhAdministrador() || estado.modeloAdminSelecionado === null) { alert("Selecione um modelo para excluir."); return; }
+      if (!confirm("Excluir este modelo de relato?")) return;
+      const status = document.getElementById("status-modelo-relato");
+      status.innerText = "Excluindo...";
+      google.script.run.withSuccessHandler(res => {
+        if (!res || res.status !== "sucesso") { status.innerText = "Erro"; alert((res && res.mensagem) || "Não foi possível excluir."); return; }
+        PADRAO_RELATOS = res.modelos || [];
+        estado.modeloAdminSelecionado = null;
+        novoModeloAdmin();
+        renderizarListaModelosAdmin();
+        renderizarBotoesExemplos();
+        status.innerText = "Excluído";
+      }).withFailureHandler(err => { status.innerText = "Falha"; alert(err.message || err); })
+        .excluirPadraoRelato({ indice: estado.modeloAdminSelecionado, administrador: estado.colaboradorLogado });
+    }
+
+    function irParaPasso(passo) {
+      ["step-1", "step-2", "step-3", "step-sucesso"].forEach(id => document.getElementById(id).classList.add("step-hidden"));
+      document.getElementById(`step-${passo}`).classList.remove("step-hidden");
       const total = estado.tipo === "RECONHECIMENTO" ? 3 : 4;
-      document.getElementById("step-indicator").innerText = p === "sucesso" ? "Concluído" : `Passo ${Math.min(p,total)} de ${total}`;
-      document.getElementById("progress-bar").style.width = `${(Math.min(p,total)/total)*100}%`;
+      const exibido = passo === "sucesso" ? total : Math.min(passo, total);
+      document.getElementById("step-indicator").innerText = passo === "sucesso" ? "Concluído" : `Passo ${exibido} de ${total}`;
+      document.getElementById("progress-bar").style.width = `${(exibido / total) * 100}%`;
+      atualizarBreadcrumb(passo);
     }
-    function voltarDoPasso3() { irParaPasso(estado.tipo === "RECONHECIMENTO" ? 1 : 2); }
-    function selecionarTipo(t) { estado.tipo = t; estado.local = t === "RECONHECIMENTO" ? "GERAL" : ""; if (t === "RECONHECIMENTO") { configurarTelaPasso3(); irParaPasso(3); } else { renderizarLocais(); irParaPasso(2); } }
-    function selecionarLocal(l) { estado.local = l; configurarTelaPasso3(); irParaPasso(3); }
 
-    function processarImagem(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => { const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); const mw = 700; c.width = img.width>mw?mw:img.width; c.height = img.width>mw?img.height*(mw/img.width):img.height; c.getContext("2d").drawImage(img,0,0,c.width,c.height); estado.imagemBase64 = c.toDataURL("image/jpeg",0.7); document.getElementById("preview-foto").src = estado.imagemBase64; document.getElementById("area-sem-foto").classList.add("hidden"); document.getElementById("area-com-foto").classList.remove("hidden"); document.getElementById("txt-btn-enviar").innerText = "Enviar Relato com Imagem"; }; img.src = ev.target.result; };
-      r.readAsDataURL(f);
+    function voltarDoPasso3() { irParaPasso(estado.tipo === "RECONHECIMENTO" ? 1 : 2); }
+
+    function atualizarBreadcrumb(passo) {
+      const bc = document.getElementById("breadcrumb");
+      if (passo === 1 || passo === "sucesso") { bc.classList.add("hidden"); return; }
+      bc.classList.remove("hidden");
+      let html = `<span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-blue-400 font-semibold">${estado.tipo}</span>`;
+      if (passo >= 3 && estado.tipo !== "RECONHECIMENTO" && estado.local) {
+        html += `<i class="fa-solid fa-chevron-right text-[10px] text-slate-600"></i><span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-emerald-400 font-semibold">${estado.local}</span>`;
+      }
+      bc.innerHTML = html;
     }
-    function removerFoto() { estado.imagemBase64 = ""; document.getElementById("preview-foto").src = ""; document.getElementById("area-com-foto").classList.add("hidden"); document.getElementById("area-sem-foto").classList.remove("hidden"); document.getElementById("txt-btn-enviar").innerText = "Enviar Relato sem Imagem"; }
+
+    function selecionarTipo(tipo) {
+      estado.tipo = tipo;
+      estado.local = tipo === "RECONHECIMENTO" ? "GERAL" : "";
+      estado.indiceExemploSelecionado = 0;
+      if (tipo === "RECONHECIMENTO") { configurarTelaPasso3(); irParaPasso(3); }
+      else { renderizarLocais(); irParaPasso(2); }
+    }
+
+    function selecionarLocal(local) {
+      estado.local = local;
+      configurarTelaPasso3();
+      irParaPasso(3);
+    }
+
+    function processarImagem(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const MAX_WIDTH = 700;
+          const scaleSize = MAX_WIDTH / img.width;
+          canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
+          canvas.height = img.width > MAX_WIDTH ? img.height * scaleSize : img.height;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          estado.imagemBase64 = canvas.toDataURL("image/jpeg", 0.7);
+          document.getElementById("preview-foto").src = estado.imagemBase64;
+          document.getElementById("area-sem-foto").classList.add("hidden");
+          document.getElementById("area-com-foto").classList.remove("hidden");
+          document.getElementById("txt-btn-enviar").innerText = "Enviar Relato com Imagem";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removerFoto() {
+      estado.imagemBase64 = "";
+      ["input-foto-camera", "input-foto-galeria"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+      document.getElementById("preview-foto").src = "";
+      document.getElementById("area-com-foto").classList.add("hidden");
+      document.getElementById("area-sem-foto").classList.remove("hidden");
+      document.getElementById("txt-btn-enviar").innerText = "Enviar Relato sem Imagem";
+    }
 
     function iniciarFluxoEnvioRelato() {
       const texto = limparEspacosFront(document.getElementById("texto-relato-unico").value);
-      if (!texto) { alert("Digite ou personalize o texto do relato antes de enviar."); return; }
+      if (!texto) {
+        alert("Digite ou personalize o texto do relato antes de enviar.");
+        document.getElementById("texto-relato-unico").focus();
+        return;
+      }
       estado.descricaoFinal = texto;
       if (usuarioEhAdministrador()) { abrirModalEscolherColaborador(); return; }
       enviarRelatoFinal(obterNomeUsuarioBase(estado.colaborador));
     }
 
     function abrirModalEscolherColaborador() {
-      const s = document.getElementById("select-colaborador-terceiro");
-      s.innerHTML = `<option value="">Selecione um colaborador...</option>` + obterTodosUsuariosAdmin().map(n => `<option value="${n}">${n}</option>`).join("");
-      document.getElementById("input-colaborador-terceiro").value = "";
-      document.getElementById("modal-escolher-colaborador").classList.remove("hidden");
+      const modal = document.getElementById("modal-escolher-colaborador");
+      const select = document.getElementById("select-colaborador-terceiro");
+      const input = document.getElementById("input-colaborador-terceiro");
+      const listaOrdenada = obterTodosUsuariosAdmin().map(n => limparEspacosFront(n)).filter(Boolean).sort((a, b) => a.localeCompare(b, "pt-BR"));
+      select.innerHTML = `<option value="">Selecione um colaborador...</option>` + listaOrdenada.map(nomeColab => `<option value="${nomeColab}">${nomeColab}</option>`).join("");
+      input.value = "";
+      modal.classList.remove("hidden");
+      setTimeout(() => input.focus(), 50);
     }
-    function sincronizarSelectColaboradorTerceiro() { const s = document.getElementById("select-colaborador-terceiro"), i = document.getElementById("input-colaborador-terceiro"); if (s.value) i.value = s.value; }
+
+    function sincronizarSelectColaboradorTerceiro() {
+      const select = document.getElementById("select-colaborador-terceiro");
+      const input = document.getElementById("input-colaborador-terceiro");
+      if (select && input && select.value) input.value = select.value;
+    }
+
     function fecharModalEscolherColaborador() { document.getElementById("modal-escolher-colaborador").classList.add("hidden"); }
-    function confirmarColaboradorEEnviar() { const c = limparEspacosFront(document.getElementById("input-colaborador-terceiro").value || document.getElementById("select-colaborador-terceiro").value); if (!c) return alert("Selecione ou digite o nome."); fecharModalEscolherColaborador(); enviarRelatoFinal(c); }
+
+    function confirmarColaboradorEEnviar() {
+      const input = document.getElementById("input-colaborador-terceiro");
+      const select = document.getElementById("select-colaborador-terceiro");
+      const escolhido = limparEspacosFront((input && input.value) || (select && select.value) || "");
+      if (!escolhido) { alert("Selecione ou digite o nome do colaborador."); return; }
+      fecharModalEscolherColaborador();
+      estado.colaborador = escolhido;
+      enviarRelatoFinal(escolhido);
+    }
 
     function enviarRelatoFinal(colaboradorDestino) {
       const colabEnvio = obterNomeUsuarioBase(colaboradorDestino || estado.colaborador || "");
       document.getElementById("loader").classList.remove("hidden");
       document.getElementById("btn-enviar-final").disabled = true;
-      google.script.run.withSuccessHandler(res => {
-        document.getElementById("loader").classList.add("hidden");
-        document.getElementById("btn-enviar-final").disabled = false;
-        if (res && res.status === "sucesso") { irParaPasso("sucesso"); carregarResumoMes(); }
-        else alert((res && res.mensagem) || "Erro ao salvar relato.");
-      }).withFailureHandler(err => {
-        document.getElementById("loader").classList.add("hidden");
-        document.getElementById("btn-enviar-final").disabled = false;
-        alert("Erro de comunicação: " + err.message);
-      }).salvarRelato({ colaborador: colabEnvio, tipo: estado.tipo, local: estado.local, descricao: estado.descricaoFinal, imagemBase64: estado.imagemBase64 });
+
+      google.script.run
+        .withSuccessHandler(function (resposta) {
+          document.getElementById("loader").classList.add("hidden");
+          document.getElementById("btn-enviar-final").disabled = false;
+          if (resposta.status === "sucesso") {
+            const nomeSalvo = resposta.colaboradorSalvo || colabEnvio;
+            delete estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(colabEnvio)];
+            delete estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(nomeSalvo)];
+            irParaPasso("sucesso");
+            carregarResumoMes();
+          } else {
+            alert(resposta.mensagem);
+          }
+        })
+        .withFailureHandler(function (erro) {
+          document.getElementById("loader").classList.add("hidden");
+          document.getElementById("btn-enviar-final").disabled = false;
+          alert("Erro de comunicação com o servidor: " + erro.message);
+        })
+        .salvarRelato({
+          colaborador: colabEnvio,
+          tipo: estado.tipo,
+          local: estado.local,
+          descricao: estado.descricaoFinal,
+          imagemBase64: estado.imagemBase64
+        });
     }
 
-    function resetarFormulario() { estado.colaborador = estado.colaboradorLogado; estado.tipo = ""; estado.local = ""; estado.descricaoFinal = ""; document.getElementById("texto-relato-unico").value = ""; removerFoto(); irParaPasso(1); carregarResumoMes(); }
+    function resetarFormulario() {
+      estado.colaborador = estado.colaboradorLogado;
+      estado.tipo = "";
+      estado.local = "";
+      estado.descricaoFinal = "";
+      estado.valoresChaves = {};
+      document.getElementById("texto-relato-unico").value = "";
+      removerFoto();
+      irParaPasso(1);
+      carregarResumoMes();
+    }
 
-    function atualizarBadgeNotificacoesHeader() { if (!estado.colaboradorLogado) return; google.script.run.withSuccessHandler(res => { if (res && res.status === "sucesso") { cacheNotificacoesMural = res.notificacoesPendentes || []; atualizarBadgesNotificacao(); } }).listarMuralRelatos(estado.colaboradorLogado); }
-    function atualizarBadgesNotificacao() { const t = (cacheNotificacoesMural||[]).length + (Number(totalAtividadesNaoLidasMural)||0); ["badge-notificacoes-header","badge-notificacoes-mural"].forEach(id=>{const el=document.getElementById(id);if(el){el.innerText=String(t);el.classList.toggle("hidden",t<=0);}}); }
-    function abrirModalMural() { document.getElementById("modal-mural-seguranca").classList.remove("hidden"); carregarFeedMural(); }
+    // ============================================================
+    // MURAL SOCIAL DE SEGURANÇA + NOTIFICAÇÕES
+    // ============================================================
+    function atualizarBadgeNotificacoesHeader() {
+      if (!estado.colaboradorLogado) return;
+      const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          cacheNotificacoesMural = res.notificacoesPendentes || [];
+          atualizarBadgesNotificacao();
+        }
+      }).withFailureHandler(function () {}).listarMuralRelatos(usuarioAtual);
+      carregarAtividadesNotificacoesMural(usuarioAtual);
+    }
+
+    function atualizarBadgesNotificacao() {
+      const total = (cacheNotificacoesMural || []).length + (Number(totalAtividadesNaoLidasMural) || 0);
+      ["badge-notificacoes-header", "badge-notificacoes-mural"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (total > 0) { el.innerText = total > 99 ? "99+" : String(total); el.classList.remove("hidden"); }
+        else { el.innerText = "0"; el.classList.add("hidden"); }
+      });
+    }
+
+    function carregarAtividadesNotificacoesMural(usuarioAtual, callback) {
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          cacheAtividadesMural = Array.isArray(res.atividades) ? res.atividades : (Array.isArray(res.notificacoes) ? res.notificacoes : []);
+          totalAtividadesNaoLidasMural = Number(res.naoLidas !== undefined ? res.naoLidas : (res.totalNaoLidas !== undefined ? res.totalNaoLidas : 0)) || 0;
+        } else { cacheAtividadesMural = []; totalAtividadesNaoLidasMural = 0; }
+        atualizarBadgesNotificacao();
+        if (abaAtualMural === "notificacoes") { renderizarNotificacoesMural(); marcarAtividadesMuralComoLidas(); }
+        if (typeof callback === "function") callback();
+      }).withFailureHandler(function () {
+        cacheAtividadesMural = []; totalAtividadesNaoLidasMural = 0; atualizarBadgesNotificacao();
+        if (abaAtualMural === "notificacoes") renderizarNotificacoesMural();
+        if (typeof callback === "function") callback();
+      }).listarNotificacoesAtividadeMural(usuarioAtual);
+    }
+
+    function marcarAtividadesMuralComoLidas() {
+      const ids = (cacheAtividadesMural || []).filter(n => !n.lida && n.idInteracao).map(n => n.idInteracao);
+      if (!ids.length) return;
+      const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          const idsLidos = new Set(ids);
+          cacheAtividadesMural.forEach(n => { if (idsLidos.has(n.idInteracao)) n.lida = true; });
+          totalAtividadesNaoLidasMural = Math.max(0, Number(res.naoLidasRestantes || 0));
+          atualizarBadgesNotificacao();
+          renderizarNotificacoesMural();
+        }
+      }).withFailureHandler(function () {}).marcarNotificacoesAtividadeMuralComoLidas({ ids, usuario: usuarioAtual });
+    }
+
+    function abrirModalMural() { document.getElementById("modal-mural-seguranca").classList.remove("hidden"); alternarAbaMural("feed"); carregarFeedMural(); }
     function fecharModalMural() { document.getElementById("modal-mural-seguranca").classList.add("hidden"); }
-    function alternarAbaMural(aba) { abaAtualMural = aba; document.getElementById("feed-mural-container").classList.toggle("hidden", aba!=="feed"); document.getElementById("notificacoes-mural-container").classList.toggle("hidden", aba!=="notificacoes"); }
-    function carregarFeedMural() { google.script.run.withSuccessHandler(res => { if (res && res.status === "sucesso") { cachePostsMural = res.posts || []; cacheNotificacoesMural = res.notificacoesPendentes || []; atualizarBadgesNotificacao(); renderizarFeedMural(); } }).listarMuralRelatos(estado.colaboradorLogado); }
-    function renderizarFeedMural() { const c = document.getElementById("feed-mural-container"); c.innerHTML = cachePostsMural.length ? cachePostsMural.map(p => `<div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2"><div class="flex justify-between text-xs"><strong class="text-white">${escaparHtmlRelato(p.autor)}</strong><span class="text-slate-400">${escaparHtmlRelato(p.dataHora)}</span></div><p class="text-xs text-slate-200 whitespace-pre-wrap">${escaparHtmlRelato(p.descricao)}</p></div>`).join("") : `<div class="text-center py-8 text-slate-400 text-xs">Nenhum relato no mural.</div>`; }
-    function atualizarContadorInteracaoRelato() { const c = document.getElementById("texto-modal-interacao-relato"), k = document.getElementById("contador-modal-interacao-relato"); if (c && k) k.innerText = `${c.value.length} / 5000`; }
-    function fecharModalInteracaoRelato() { document.getElementById("modal-interacao-relato").classList.add("hidden"); }
-    function salvarInteracaoRelatoModal() { fecharModalInteracaoRelato(); }
+
+    function alternarAbaMural(aba) {
+      abaAtualMural = aba;
+      const feedEl = document.getElementById("feed-mural-container"), notifEl = document.getElementById("notificacoes-mural-container");
+      const btnFeed = document.getElementById("btn-aba-feed-mural"), btnNotif = document.getElementById("btn-aba-notificacoes-mural");
+      if (aba === "notificacoes") {
+        feedEl.classList.add("hidden"); notifEl.classList.remove("hidden");
+        btnNotif.className = "text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 transition flex items-center gap-1.5";
+        btnFeed.className = "text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition flex items-center gap-1";
+        renderizarNotificacoesMural(); marcarAtividadesMuralComoLidas();
+      } else {
+        notifEl.classList.add("hidden"); feedEl.classList.remove("hidden");
+        btnFeed.className = "text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-600/25 border border-emerald-500/50 text-emerald-300 transition flex items-center gap-1";
+        btnNotif.className = "text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition flex items-center gap-1.5";
+      }
+    }
+
+    function carregarFeedMural() {
+      const container = document.getElementById("feed-mural-container");
+      if (container) container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs"><i class="fa-solid fa-rotate fa-spin mr-2 text-emerald-400"></i>Carregando mural e notificações...</div>`;
+      const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          cachePostsMural = Array.isArray(res.posts) ? res.posts : [];
+          cacheNotificacoesMural = Array.isArray(res.notificacoesPendentes) ? res.notificacoesPendentes : [];
+          atualizarBadgesNotificacao();
+          renderizarFeedMural();
+          renderizarNotificacoesMural();
+          carregarFotosDosRelatos(cachePostsMural, function () { renderizarFeedMural(); });
+          carregarAtividadesNotificacoesMural(usuarioAtual);
+        } else if (container) {
+          container.innerHTML = `<div class="text-center py-8 text-rose-400 text-xs">${escaparHtmlRelato((res && res.mensagem) || "Erro ao carregar mural.")}</div>`;
+        }
+      }).withFailureHandler(function (err) {
+        if (container) container.innerHTML = `<div class="text-center py-8 text-rose-400 text-xs">Falha de comunicação: ${escaparHtmlRelato(err.message)}</div>`;
+      }).listarMuralRelatos(usuarioAtual);
+    }
+
+    function obterComentariosDoPostMural(post) {
+      if (!post) return [];
+      const lista = post.comentarios || post.listaComentarios || post.interacoesComentarios || [];
+      return Array.isArray(lista) ? lista : [];
+    }
+
+    function normalizarComentarioMural(c) {
+      if (typeof c === "string") return { usuario: "Colaborador", texto: c, dataHora: "" };
+      c = c || {};
+      return {
+        usuario: c.usuario || c.autor || c.colaborador || c.nome || "Colaborador",
+        texto: c.texto || c.comentario || c.mensagem || c.descricao || "",
+        dataHora: c.dataHora || c.data || c.timestamp || ""
+      };
+    }
+
+    function usuarioPodeEditarPostMural(post) {
+      const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
+      const autorPost = obterNomeUsuarioBase(post && post.autor);
+      return !!usuarioAtual && !!autorPost && chaveSemAcentoFront(usuarioAtual) === chaveSemAcentoFront(autorPost);
+    }
+
+    function renderizarFeedMural() {
+      const container = document.getElementById("feed-mural-container");
+      if (!container) return;
+      if (!cachePostsMural.length) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs"><i class="fa-regular fa-comment-dots text-3xl text-slate-600 mb-2 block"></i>Nenhum relato publicado no mural ainda.</div>`;
+        return;
+      }
+
+      container.innerHTML = cachePostsMural.map(function (p, idx) {
+        let corTag = "bg-amber-500/15 text-amber-300 border-amber-500/40";
+        if (p.tipo === "CONDIÇÃO INSEGURA") corTag = "bg-rose-500/15 text-rose-300 border-rose-500/40";
+        if (p.tipo === "RECONHECIMENTO") corTag = "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
+        const iniciais = String(p.autor || "?").split(" ").filter(Boolean).slice(0, 2).map(n => n[0].toUpperCase()).join("");
+        const btnLikeClass = p.usuarioCurtiu ? "bg-blue-600/25 border-blue-500/70 text-blue-300" : "bg-slate-900 border-slate-700/80 text-slate-300 hover:bg-slate-800 hover:text-blue-300";
+        const comentarios = obterComentariosDoPostMural(p).map(normalizarComentarioMural).filter(c => String(c.texto || "").trim());
+        const totalComentarios = Number(p.totalComentarios || p.quantidadeComentarios || comentarios.length || 0);
+        const fotoHtml = renderizarFotoRelatoHTML(p);
+
+        const comentariosHtml = comentarios.length ? `
+          <div class="mt-3 pt-3 border-t border-slate-800/80 space-y-2.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Comentários</div>
+            ${comentarios.map(c => `
+              <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-bold text-blue-300">${escaparHtmlRelato(c.usuario)}</span>
+                  ${c.dataHora ? `<span class="text-[10px] text-slate-500">${escaparHtmlRelato(c.dataHora)}</span>` : ""}
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-wrap break-words">${escaparHtmlRelato(c.texto)}</p>
+              </div>`).join("")}
+          </div>` : (totalComentarios > 0 ? `<div class="mt-2 text-[11px] text-slate-500">${totalComentarios} comentário(s) registrado(s).</div>` : "");
+
+        let btnConfHtml = p.usuarioConfirmou
+          ? `<button type="button" disabled class="flex-1 min-w-[145px] py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 bg-emerald-600/25 border-emerald-500/60 text-emerald-300 cursor-default"><i class="fa-solid fa-check-double"></i><span>Presença Confirmada (${p.confirmacoes || 0})</span></button>`
+          : p.usuarioSolicitou
+            ? `<button type="button" disabled class="flex-1 min-w-[145px] py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 bg-amber-500/20 border-amber-500/50 text-amber-300 cursor-default"><i class="fa-solid fa-hourglass-half"></i><span>Aguardando Autor</span></button>`
+            : `<button type="button" onclick="acaoSolicitarConfirmacaoMural(${idx})" class="flex-1 min-w-[125px] py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-2 bg-slate-900 border-slate-700/80 text-slate-300 hover:bg-emerald-600/20 hover:border-emerald-500/50 hover:text-emerald-200"><i class="fa-solid fa-handshake"></i><span>Complementar (${p.confirmacoes || 0})</span></button>`;
+
+        const editarHtml = usuarioPodeEditarPostMural(p) ? `
+          <button type="button" onclick="abrirEdicaoRelatoMural(${idx})" class="text-[11px] font-semibold text-slate-400 hover:text-amber-300 transition inline-flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-amber-500/10">
+            <i class="fa-solid fa-pen-to-square"></i><span>Editar relato</span>
+          </button>` : "";
+
+        return `
+          <div data-mural-post="${idx}" class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-extrabold text-blue-300 shrink-0">${escaparHtmlRelato(iniciais)}</div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-100 truncate">${escaparHtmlRelato(p.autor)}</div>
+                  <div class="text-[11px] text-slate-400 flex items-center gap-1.5 flex-wrap">
+                    <span><i class="fa-regular fa-clock mr-1"></i>${escaparHtmlRelato(p.dataHora)}</span>
+                    ${p.local ? `<span>• <i class="fa-solid fa-location-dot mr-0.5 text-slate-500"></i>${escaparHtmlRelato(p.local)}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded border shrink-0 ${corTag}">${escaparHtmlRelato(p.tipo)}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] text-slate-500">${p.editadoEm ? `Editado em ${escaparHtmlRelato(p.editadoEm)}` : ""}</span>
+              ${editarHtml}
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words">${escaparHtmlRelato(p.descricao)}</p>
+            ${fotoHtml}
+            <div class="pt-2.5 border-t border-slate-800/80 flex items-center gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="acaoCurtirMural(${idx})" class="w-10 h-10 rounded-full border transition flex items-center justify-center text-base ${btnLikeClass}">
+                  <i class="${p.usuarioCurtiu ? "fa-solid" : "fa-regular"} fa-thumbs-up"></i>
+                </button>
+                <span class="text-xs font-semibold text-slate-400 tabular-nums">${p.curtidas || 0}</span>
+              </div>
+              ${btnConfHtml}
+              <button type="button" onclick="abrirComentarioMural(${idx})" class="flex-1 min-w-[115px] py-2 px-3 rounded-xl border border-slate-700/80 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-blue-300 text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-regular fa-comment-dots"></i><span>Comentar</span>${totalComentarios ? `<span class="text-[10px] text-slate-400">(${totalComentarios})</span>` : ""}
+              </button>
+            </div>
+            ${comentariosHtml}
+          </div>`;
+      }).join("");
+    }
+
+    function acaoCurtirMural(idx) {
+      const post = cachePostsMural[idx];
+      if (!post) return;
+      const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
+      const estavaCurtido = !!post.usuarioCurtiu;
+      post.usuarioCurtiu = !estavaCurtido;
+      post.curtidas = Math.max(0, (Number(post.curtidas) || 0) + (estavaCurtido ? -1 : 1));
+      renderizarFeedMural();
+
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          if (typeof res.ativo === "boolean") post.usuarioCurtiu = res.ativo;
+          if (typeof res.curtidas === "number") post.curtidas = res.curtidas;
+          renderizarFeedMural();
+        } else {
+          post.usuarioCurtiu = estavaCurtido;
+          post.curtidas = Math.max(0, (Number(post.curtidas) || 0) + (estavaCurtido ? 1 : -1));
+          renderizarFeedMural();
+          alert((res && res.mensagem) || "Não foi possível registrar a curtida.");
+        }
+      }).withFailureHandler(function (err) {
+        post.usuarioCurtiu = estavaCurtido;
+        post.curtidas = Math.max(0, (Number(post.curtidas) || 0) + (estavaCurtido ? 1 : -1));
+        renderizarFeedMural();
+        alert("Erro ao registrar curtida: " + (err && err.message ? err.message : err));
+      }).interagirMuralRelato({ acao: "CURTIDA", idRelato: post.idRelato, autorOriginal: post.autor, usuario: usuarioAtual });
+    }
+
+    function abrirComentarioMural(idx) {
+      const post = cachePostsMural[idx];
+      if (!post) return;
+      origemInteracaoModal = "mural"; objetoRelatoResumoSelecionado = null; indicePostInteracaoMural = idx; tipoInteracaoModalMural = "COMENTARIO";
+      document.getElementById("titulo-modal-interacao-relato").innerText = "Comentar relato";
+      document.getElementById("subtitulo-modal-interacao-relato").innerText = "O comentário será registrado no histórico de interações.";
+      document.getElementById("texto-btn-salvar-interacao-relato").innerText = "Publicar comentário";
+      document.getElementById("texto-modal-interacao-relato").value = "";
+      document.getElementById("texto-modal-interacao-relato").placeholder = "Escreva um comentário sobre este relato...";
+      document.getElementById("aviso-modal-interacao-relato").classList.add("hidden");
+      atualizarContadorInteracaoRelato();
+      document.getElementById("modal-interacao-relato").classList.remove("hidden");
+      setTimeout(() => document.getElementById("texto-modal-interacao-relato").focus(), 60);
+    }
+
+    function abrirEdicaoRelatoMural(idx) {
+      const post = cachePostsMural[idx];
+      if (!post || !usuarioPodeEditarPostMural(post)) { alert("Somente o autor do relato pode editá-lo."); return; }
+      origemInteracaoModal = "mural"; objetoRelatoResumoSelecionado = null; indicePostInteracaoMural = idx; tipoInteracaoModalMural = "EDITAR_RELATO";
+      document.getElementById("titulo-modal-interacao-relato").innerText = "Editar relato";
+      document.getElementById("subtitulo-modal-interacao-relato").innerText = "A alteração será registrada no histórico de interações.";
+      document.getElementById("texto-btn-salvar-interacao-relato").innerText = "Salvar alterações";
+      document.getElementById("texto-modal-interacao-relato").value = String(post.descricao || "");
+      const aviso = document.getElementById("aviso-modal-interacao-relato");
+      aviso.innerText = "A edição altera a descrição do relato original e registra o texto anterior e o novo no histórico.";
+      aviso.classList.remove("hidden");
+      atualizarContadorInteracaoRelato();
+      document.getElementById("modal-interacao-relato").classList.remove("hidden");
+      setTimeout(() => document.getElementById("texto-modal-interacao-relato").focus(), 60);
+    }
+
+    function atualizarContadorInteracaoRelato() {
+      const campo = document.getElementById("texto-modal-interacao-relato"), contador = document.getElementById("contador-modal-interacao-relato");
+      if (campo && contador) contador.innerText = `${campo.value.length} / 5000`;
+    }
+
+    function fecharModalInteracaoRelato() {
+      const modal = document.getElementById("modal-interacao-relato");
+      if (modal) modal.classList.add("hidden");
+      indicePostInteracaoMural = -1; objetoRelatoResumoSelecionado = null; origemInteracaoModal = "mural";
+      const campo = document.getElementById("texto-modal-interacao-relato");
+      if (campo) { campo.maxLength = 5000; campo.value = ""; }
+    }
+
+    function salvarInteracaoRelatoModal() {
+      const itemResumo = origemInteracaoModal === "meus-relatos" ? objetoRelatoResumoSelecionado : null;
+      const post = itemResumo ? itemResumo.post : cachePostsMural[indicePostInteracaoMural];
+      const campo = document.getElementById("texto-modal-interacao-relato");
+      const texto = String(campo ? campo.value : "").trim();
+      const botao = document.getElementById("btn-salvar-interacao-relato");
+      const textoBotao = document.getElementById("texto-btn-salvar-interacao-relato");
+
+      if (!post) { alert("Não foi possível localizar o relato selecionado."); fecharModalInteracaoRelato(); return; }
+      if (!texto) { alert(tipoInteracaoModalMural === "COMENTARIO" ? "Digite um comentário." : "A descrição não pode ficar vazia."); return; }
+      if (tipoInteracaoModalMural === "EDITAR_RELATO" && texto === String(post.descricao || "").trim()) { fecharModalInteracaoRelato(); return; }
+
+      const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
+      const acao = tipoInteracaoModalMural;
+      const payload = { acao, idRelato: post.idRelato, autorOriginal: post.autorOriginal || post.autor, usuario: usuarioAtual, tipo: post.tipo, local: post.local, descricaoOriginal: String(post.descricao || "") };
+      if (acao === "COMENTARIO") { payload.comentario = texto; payload.texto = texto; }
+      else { payload.descricaoAnterior = String(post.descricao || ""); payload.descricaoNova = texto; payload.descricao = texto; }
+
+      botao.disabled = true; botao.classList.add("opacity-60", "cursor-wait"); textoBotao.innerText = "Salvando...";
+      google.script.run.withSuccessHandler(function (res) {
+        botao.disabled = false; botao.classList.remove("opacity-60", "cursor-wait");
+        textoBotao.innerText = acao === "COMENTARIO" ? "Publicar comentário" : "Salvar alterações";
+        if (res && res.status === "sucesso") {
+          if (acao === "EDITAR_RELATO") {
+            post.descricao = texto; post.editadoEm = res.dataHora || res.editadoEm || "";
+            if (origemInteracaoModal === "meus-relatos" && itemResumo) {
+              itemResumo.relato.descricao = texto; itemResumo.post.descricao = texto;
+              const contexto = contextoMeusRelatosAtual; fecharModalInteracaoRelato();
+              if (contexto) renderizarResumoEUsuariosNoModal(contexto.nome, contexto.contadores, contexto.metas, contexto.relatos);
+              carregarResumoMes(); atualizarBadgeNotificacoesHeader();
+              alert("Relato atualizado. A alteração foi registrada no histórico de interações.");
+              return;
+            }
+          } else {
+            if (!Array.isArray(post.comentarios)) post.comentarios = [];
+            post.comentarios.push(res.comentario || { usuario: usuarioAtual, texto, dataHora: res.dataHora || new Date().toLocaleString("pt-BR") });
+            post.totalComentarios = Math.max(Number(post.totalComentarios || 0), post.comentarios.length);
+          }
+          fecharModalInteracaoRelato(); renderizarFeedMural(); carregarFeedMural();
+          alert(acao === "COMENTARIO" ? "Comentário registrado no histórico de interações." : "Relato atualizado. A edição foi registrada no histórico de interações.");
+        } else {
+          alert((res && res.mensagem) || "Não foi possível salvar a interação.");
+        }
+      }).withFailureHandler(function (err) {
+        botao.disabled = false; botao.classList.remove("opacity-60", "cursor-wait");
+        textoBotao.innerText = acao === "COMENTARIO" ? "Publicar comentário" : "Salvar alterações";
+        alert("Erro ao salvar interação: " + (err && err.message ? err.message : err));
+      }).interagirMuralRelato(payload);
+    }
+
+    function acaoSolicitarConfirmacaoMural(idx) {
+      const post = cachePostsMural[idx];
+      if (!post || post.usuarioConfirmou || post.usuarioSolicitou) return;
+      if (!confirm('Enviar solicitação para "' + post.autor + '" confirmar que você também presenciou este fato?')) return;
+      const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
+      const loader = document.getElementById("loader");
+      document.getElementById("texto-loader").innerText = "Enviando solicitação ao autor...";
+      loader.classList.remove("hidden");
+      google.script.run.withSuccessHandler(function (res) {
+        loader.classList.add("hidden"); document.getElementById("texto-loader").innerText = "Salvando na Planilha...";
+        if (res && res.status === "sucesso") { alert(res.mensagem); carregarFeedMural(); }
+        else alert((res && res.mensagem) || "Não foi possível enviar a solicitação.");
+      }).withFailureHandler(function (err) {
+        loader.classList.add("hidden"); document.getElementById("texto-loader").innerText = "Salvando na Planilha...";
+        alert("Erro de comunicação: " + err.message);
+      }).interagirMuralRelato({ acao: "SOLICITAR_CONFIRMACAO", idRelato: post.idRelato, autorOriginal: post.autor, tipo: post.tipo, local: post.local, descricaoOriginal: post.descricao, usuario: usuarioAtual });
+    }
+
+    function renderizarNotificacoesMural() {
+      const container = document.getElementById("notificacoes-mural-container");
+      if (!container) return;
+      const pendentes = Array.isArray(cacheNotificacoesMural) ? cacheNotificacoesMural : [];
+      const atividades = Array.isArray(cacheAtividadesMural) ? cacheAtividadesMural : [];
+      if (!pendentes.length && !atividades.length) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs"><i class="fa-regular fa-bell-slash text-3xl text-slate-600 mb-2 block"></i>Você não possui notificações no momento.</div>`;
+        return;
+      }
+      let html = "";
+      if (pendentes.length) {
+        html += `<section class="space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300"><i class="fa-solid fa-user-check mr-1.5"></i>Solicitações de complementação</h3><span class="text-[10px] text-slate-500">${pendentes.length} pendente(s)</span></div>` +
+          pendentes.map((n, idx) => `
+            <div class="bg-slate-950 border border-amber-500/40 rounded-2xl p-4 space-y-3">
+              <div class="text-xs font-bold text-white"><span class="text-amber-300">${escaparHtmlRelato(n.solicitante)}</span> também presenciou seu relato.</div>
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-300">${escaparHtmlRelato(n.descricaoOriginal)}</div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="responderSolicitacaoMural(${idx}, 'APROVAR')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"><i class="fa-solid fa-check mr-1"></i>Confirmar</button>
+                <button type="button" onclick="responderSolicitacaoMural(${idx}, 'RECUSAR')" class="py-2.5 px-3.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 border border-rose-700/60 text-rose-300 text-xs font-bold"><i class="fa-solid fa-xmark mr-1"></i>Recusar</button>
+              </div>
+            </div>`).join("") + `</section>`;
+      }
+      if (atividades.length) {
+        html += `<section class="space-y-3 ${pendentes.length ? "pt-3 border-t border-slate-800" : ""}"><h3 class="text-[11px] font-extrabold uppercase tracking-wider text-blue-300"><i class="fa-solid fa-bell mr-1.5"></i>Atividades nos seus relatos</h3>` +
+          atividades.map((n, idx) => {
+            const ehCurtida = ["CURTIDA", "LIKE"].includes(String(n.tipo || n.acao || "").toUpperCase());
+            const ator = n.ator || n.usuario || n.colaborador || "Um colaborador";
+            const comentario = n.comentario || n.texto || n.descricao || "";
+            return `
+              <div class="${!n.lida ? "border-blue-500/40 bg-blue-950/15" : "border-slate-800 bg-slate-950/80"} border rounded-xl p-3.5 space-y-2">
+                <div class="text-xs font-semibold text-slate-100"><span class="text-blue-300">${escaparHtmlRelato(ator)}</span> ${ehCurtida ? "curtiu um relato seu." : "comentou em um relato seu."}</div>
+                ${!ehCurtida && comentario ? `<div class="bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-300">${escaparHtmlRelato(comentario)}</div>` : ""}
+                <button type="button" onclick="abrirRelatoDaNotificacaoMural(${idx})" class="text-[10px] font-bold text-blue-300 hover:text-blue-200"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Ver relato no mural</button>
+              </div>`;
+          }).join("") + `</section>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function abrirRelatoDaNotificacaoMural(idx) {
+      const notificacao = cacheAtividadesMural[idx];
+      if (!notificacao) return;
+      const idRelato = String(notificacao.idRelato || "").trim();
+      alternarAbaMural("feed");
+      const indice = cachePostsMural.findIndex(p => String(p.idRelato || "").trim() === idRelato);
+      if (indice >= 0) {
+        setTimeout(() => {
+          const card = document.querySelector('#feed-mural-container [data-mural-post="' + indice + '"]');
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 80);
+      } else {
+        alert("Este relato não está entre as publicações carregadas atualmente no feed.");
+      }
+    }
+
+    function responderSolicitacaoMural(idx, decisao) {
+      const notif = cacheNotificacoesMural[idx];
+      if (!notif) return;
+      if (!confirm(decisao === "APROVAR" ? 'Confirmar que "' + notif.solicitante + '" também estava presente?' : 'Recusar a solicitação de "' + notif.solicitante + '"?')) return;
+      const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
+      const loader = document.getElementById("loader");
+      document.getElementById("texto-loader").innerText = decisao === "APROVAR" ? "Confirmando e criando relato..." : "Recusando solicitação...";
+      loader.classList.remove("hidden");
+      google.script.run.withSuccessHandler(function (res) {
+        loader.classList.add("hidden"); document.getElementById("texto-loader").innerText = "Salvando na Planilha...";
+        if (res && res.status === "sucesso") { alert(res.mensagem); carregarResumoMes(); carregarFeedMural(); }
+        else alert((res && res.mensagem) || "Não foi possível processar a resposta.");
+      }).withFailureHandler(function (err) {
+        loader.classList.add("hidden"); document.getElementById("texto-loader").innerText = "Salvando na Planilha...";
+        alert("Erro de comunicação: " + err.message);
+      }).responderSolicitacaoConfirmacao({ idInteracao: notif.idInteracao, decisao, autorLogado: usuarioAtual });
+    }
 
     function inicializarApp() {
       renderizarLocais();
