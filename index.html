@@ -1,58 +1,60 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OutLog - Relatos de Segurança</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Relatos de Segurança V2 • OutLog</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
-    .step-hidden { display: none; }
-    .btn-option { transition: all 0.15s ease; }
-    .btn-option:active { transform: scale(0.98); }
+    body {
+      background-color: #020617;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .step-hidden { display: none !important; }
     .farol-lamp-verde {
-      background: radial-gradient(circle at 30% 30%, #6ee7b7, #10b981 65%, #047857);
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.75);
+      background: #10b981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.75);
     }
     .farol-lamp-vermelho {
-      background: radial-gradient(circle at 30% 30%, #fda4af, #f43f5e 65%, #be123c);
-      box-shadow: 0 0 14px rgba(244, 63, 94, 0.75);
+      background: #f43f5e;
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.75);
     }
     .farol-lamp-amarelo {
-      background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b 65%, #b45309);
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+      background: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.65);
     }
+    .btn-option:active { transform: scale(0.985); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100">
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100">
 
   <!-- ========================================== -->
-  <!-- MODAL DE LOGIN (APENAS MATRÍCULA)          -->
+  <!-- MODAL DE LOGIN POR MATRÍCULA               -->
   <!-- ========================================== -->
-  <div id="modal-login-matricula" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[100] flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
-      <div class="bg-slate-950 px-5 py-4 border-b border-slate-800 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
-          <i class="fa-solid fa-shield-halved text-lg"></i>
+  <div id="modal-login-matricula" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[90] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl p-6 space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 text-2xl">
+          <i class="fa-solid fa-shield-halved"></i>
         </div>
-        <div>
-          <h2 class="text-sm font-bold text-white uppercase tracking-wider">OutLog • Relatos</h2>
-          <p class="text-[11px] text-slate-400">Informe sua matrícula para acessar</p>
-        </div>
+        <h1 class="text-lg font-extrabold tracking-wide text-white uppercase">Relatos V2 • OutLog</h1>
+        <p class="text-xs text-slate-400">Informe sua matrícula para acessar o sistema de segurança</p>
       </div>
 
-      <form onsubmit="event.preventDefault(); fazerLogin(false);" class="p-5 space-y-4">
+      <form onsubmit="event.preventDefault(); fazerLogin(false);" class="space-y-4">
         <div>
-          <label for="usuario" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Matrícula
-          </label>
-          <input type="text" id="usuario" autocomplete="off" inputmode="text"
-            placeholder="Digite sua matrícula..."
-            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-xl px-4 py-3 text-sm text-white">
+          <label for="usuario" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Matrícula</label>
+          <input type="text" id="usuario" placeholder="Digite sua matrícula..." autocomplete="username"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500" />
         </div>
-
         <button type="submit" id="btnLogin"
-          class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+          class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold tracking-wider uppercase transition flex items-center justify-center gap-2 shadow-lg">
           <i class="fa-solid fa-right-to-bracket"></i>
           <span>ACESSAR SISTEMA</span>
         </button>
@@ -60,309 +62,271 @@
     </div>
   </div>
 
-  <div>
-    <!-- Cabeçalho Compacto -->
-    <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between flex-wrap gap-2">
-      <div class="flex items-center gap-2">
-        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
-        <h1 class="text-sm font-bold tracking-wider uppercase text-slate-100">OutLog • Relatos</h1>
-        <span id="badge-usuario-logado" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300"></span>
+  <!-- ========================================== -->
+  <!-- CABEÇALHO                                  -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800 px-3 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 shrink-0">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-white truncate">Relatos de Segurança V2</div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="badge-usuario-logado" class="hidden text-[10px] font-bold text-emerald-400 truncate"></span>
+            <span id="status-sync-meta" class="text-[10px] text-slate-400"></span>
+          </div>
+        </div>
       </div>
-      <div class="flex items-center gap-2 flex-wrap">
+
+      <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" onclick="abrirModalMural()"
-          class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/50 text-emerald-300 flex items-center gap-1.5 transition relative">
-          <i class="fa-solid fa-users"></i>
-          <span>Mural</span>
-          <span id="badge-notificacoes-header" aria-label="Notificações não lidas" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black leading-tight animate-pulse">0</span>
+          class="relative px-2.5 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-comments"></i>
+          <span class="hidden sm:inline">Mural</span>
+          <span id="badge-notificacoes-header" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-black leading-none">0</span>
         </button>
 
         <button type="button" onclick="abrirModalMeusRelatos()"
-          class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-clock-rotate-left"></i>
-          <span>Meus Relatos (<span id="badge-total-mes">0</span>)</span>
+          class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-chart-simple text-amber-400"></i>
+          <span class="hidden sm:inline">Meus Relatos</span>
+          <span id="badge-total-mes" class="px-1.5 py-0.5 rounded bg-slate-900 text-[10px] font-extrabold text-amber-300">0</span>
         </button>
 
-        <button type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center gap-1.5 transition" onclick="carregarResumoMes(); atualizarBadgeNotificacoesHeader();">
-          Atualizar
+        <button type="button" onclick="sairDoSistema()" title="Sair"
+          class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 hover:border-rose-500/50 text-slate-300 hover:text-rose-200 flex items-center justify-center transition">
+          <i class="fa-solid fa-right-from-bracket text-xs"></i>
         </button>
-
-        <button type="button" onclick="sairDoSistema()" title="Trocar matrícula"
-          class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900 border border-rose-800/60 text-rose-300 flex items-center gap-1 transition">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Sair</span>
-        </button>
-
-        <span id="step-indicator" class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-800 text-slate-300">Passo 1 de 4</span>
       </div>
     </div>
+  </header>
 
+  <!-- ========================================== -->
+  <!-- CONTEÚDO PRINCIPAL                         -->
+  <!-- ========================================== -->
+  <main class="flex-1 w-full max-w-3xl mx-auto p-3.5 pb-10 space-y-4">
     <!-- Barra de Progresso -->
-    <div class="w-full bg-slate-800 h-1.5">
-      <div id="progress-bar" class="bg-blue-500 h-1.5 transition-all duration-300" style="width: 25%"></div>
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 space-y-2">
+      <div class="flex items-center justify-between gap-2 text-[11px]">
+        <span id="step-indicator" class="font-bold text-blue-400 uppercase tracking-wider">Passo 1 de 4</span>
+        <div id="breadcrumb" class="hidden flex items-center gap-1.5 flex-wrap text-[10px]"></div>
+      </div>
+      <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-blue-500 transition-all duration-300" style="width: 25%"></div>
+      </div>
     </div>
 
-    <!-- Resumo das Seleções Anteriores -->
-    <div id="breadcrumb" class="hidden bg-slate-800/60 px-4 py-2 border-b border-slate-800 text-xs text-slate-300 flex flex-wrap gap-2 items-center">
-    </div>
+    <!-- PASSO 1: TIPO DE RELATO -->
+    <section id="step-1" class="space-y-3">
+      <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider px-1">Selecione o tipo de relato</h2>
 
-    <div class="p-4 space-y-4">
-
-      <!-- ========================================== -->
-      <!-- PASSO 1: TIPO DE RELATO (COM META MENSAL)  -->
-      <!-- ========================================== -->
-      <div id="step-1" class="space-y-4">
-        <div>
-          <div class="flex items-center justify-between mb-2.5">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Selecione o Tipo de Relato</label>
-            <span id="status-sync-meta" class="text-[11px] text-slate-400">
-              <i class="fa-solid fa-rotate fa-spin mr-1 text-blue-400"></i>Aguardando login...
-            </span>
+      <button type="button" id="card-tipo-abordagem" onclick="selecionarTipo('ABORDAGEM POSITIVA (ATO INSEGURO)')"
+        class="btn-option w-full p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/50 transition flex items-center justify-between gap-3 text-left">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="icon-tipo-abordagem" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
+            <i class="fa-solid fa-triangle-exclamation"></i>
           </div>
-
-          <div class="space-y-2.5">
-            <button type="button" id="card-tipo-abordagem" onclick="selecionarTipo('ABORDAGEM POSITIVA (ATO INSEGURO)')"
-              class="btn-option w-full text-left p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div id="icon-tipo-abordagem" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
-                  <i class="fa-solid fa-user-shield text-base"></i>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-sm font-bold text-slate-100 truncate">ABORDAGEM POSITIVA (ATO INSEGURO)</div>
-                  <div class="text-xs text-slate-400 mt-0.5 truncate" id="sub-tipo-abordagem">Orientação preventiva de comportamento e Regras de Ouro</div>
-                </div>
-              </div>
-              <div id="meta-tipo-abordagem" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
-                <span>0/2</span>
-                <i class="fa-solid fa-xmark text-rose-400"></i>
-              </div>
-            </button>
-
-            <button type="button" id="card-tipo-condicao" onclick="selecionarTipo('CONDIÇÃO INSEGURA')"
-              class="btn-option w-full text-left p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div id="icon-tipo-condicao" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
-                  <i class="fa-solid fa-triangle-exclamation text-base"></i>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-sm font-bold text-slate-100 truncate">CONDIÇÃO INSEGURA</div>
-                  <div class="text-xs text-slate-400 mt-0.5 truncate" id="sub-tipo-condicao">Risco físico, estrutural, carga ou equipamento</div>
-                </div>
-              </div>
-              <div id="meta-tipo-condicao" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
-                <span>0/2</span>
-                <i class="fa-solid fa-xmark text-rose-400"></i>
-              </div>
-            </button>
-
-            <button type="button" id="card-tipo-reconhecimento" onclick="selecionarTipo('RECONHECIMENTO')"
-              class="btn-option w-full text-left p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div id="icon-tipo-reconhecimento" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
-                  <i class="fa-solid fa-award text-base"></i>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-sm font-bold text-slate-100 truncate">RECONHECIMENTO</div>
-                  <div class="text-xs text-slate-400 mt-0.5 truncate" id="sub-tipo-reconhecimento">Boa prática, cumprimento das Regras de Ouro ou atitude exemplar</div>
-                </div>
-              </div>
-              <div id="meta-tipo-reconhecimento" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
-                <span>0/1</span>
-                <i class="fa-solid fa-xmark text-rose-400"></i>
-              </div>
-            </button>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-white">Abordagem Positiva (Ato Inseguro)</div>
+            <div class="text-[11px] text-slate-400">Orientação preventiva realizada no local</div>
           </div>
         </div>
+        <div id="meta-tipo-abordagem" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
+          <span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i>
+        </div>
+      </button>
+
+      <button type="button" id="card-tipo-condicao" onclick="selecionarTipo('CONDIÇÃO INSEGURA')"
+        class="btn-option w-full p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-rose-500/50 transition flex items-center justify-between gap-3 text-left">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="icon-tipo-condicao" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
+            <i class="fa-solid fa-circle-exclamation"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-white">Condição Insegura</div>
+            <div class="text-[11px] text-slate-400">Risco físico, estrutural ou de equipamento</div>
+          </div>
+        </div>
+        <div id="meta-tipo-condicao" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
+          <span>0/2</span><i class="fa-solid fa-xmark text-rose-400"></i>
+        </div>
+      </button>
+
+      <button type="button" id="card-tipo-reconhecimento" onclick="selecionarTipo('RECONHECIMENTO')"
+        class="btn-option w-full p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 transition flex items-center justify-between gap-3 text-left">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="icon-tipo-reconhecimento" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-white">Reconhecimento</div>
+            <div class="text-[11px] text-slate-400">Elogio por boa prática e atitude segura</div>
+          </div>
+        </div>
+        <div id="meta-tipo-reconhecimento" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-rose-500/60 text-slate-200 font-bold text-xs tracking-wide flex items-center gap-1.5">
+          <span>0/1</span><i class="fa-solid fa-xmark text-rose-400"></i>
+        </div>
+      </button>
+    </section>
+
+    <!-- PASSO 2: LOCAL -->
+    <section id="step-2" class="step-hidden space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider">Selecione o local da ocorrência</h2>
+        <button type="button" onclick="irParaPasso(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition">
+          <i class="fa-solid fa-arrow-left mr-1"></i>Voltar
+        </button>
+      </div>
+      <div id="grid-locais" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+    </section>
+
+    <!-- PASSO 3: DESCRIÇÃO + FOTO + ENVIO -->
+    <section id="step-3" class="step-hidden space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="titulo-passo-3" class="text-sm font-bold text-slate-200 uppercase tracking-wider truncate">Escolha o Modelo ou Texto Livre</h2>
+        <button type="button" onclick="voltarDoPasso3()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 shrink-0 transition">
+          <i class="fa-solid fa-arrow-left mr-1"></i>Voltar
+        </button>
       </div>
 
-      <!-- ========================================== -->
-      <!-- PASSO 2: SELEÇÃO DO LOCAL                  -->
-      <!-- ========================================== -->
-      <div id="step-2" class="step-hidden space-y-3">
-        <div class="flex items-center justify-between">
-          <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Onde ocorreu?</label>
-          <button type="button" onclick="irParaPasso(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-blue-400 hover:bg-slate-700">
-            <i class="fa-solid fa-arrow-left mr-1"></i>Voltar
-          </button>
-        </div>
-        <div id="grid-locais" class="grid grid-cols-2 gap-2.5"></div>
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <button type="button" id="tab-pre" onclick="alternarModoDescricao('pre')" class="py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition">
+          <i class="fa-solid fa-list-check mr-1"></i>Modelos Prontos
+        </button>
+        <button type="button" id="tab-livre" onclick="alternarModoDescricao('livre')" class="py-2.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-pen mr-1"></i>Texto Livre
+        </button>
       </div>
 
-      <!-- ========================================== -->
-      <!-- PASSO 3: MODELO / TEXTO LIVRE + CAIXA ÚNICA -->
-      <!-- ========================================== -->
-      <div id="step-3" class="step-hidden space-y-4">
-        <div class="flex items-center justify-between">
-          <label id="titulo-passo-3" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Escolha o Modelo</label>
-          <button type="button" onclick="voltarDoPasso3()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-blue-400 hover:bg-slate-700">
-            <i class="fa-solid fa-arrow-left mr-1"></i>Voltar
-          </button>
-        </div>
+      <div id="box-pre-escolha" class="space-y-2.5">
+        <div id="grid-exemplos-botoes" class="space-y-2"></div>
+      </div>
 
-        <div id="bloco-ocorrencia-escolha" class="space-y-4">
-          <div class="grid grid-cols-2 gap-2 p-1 bg-slate-950 rounded-xl border border-slate-800">
-            <button type="button" id="tab-pre" onclick="alternarModoDescricao('pre')" class="py-2.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition">
-              <i class="fa-solid fa-list-check mr-1"></i> Modelos
+      <div id="visualizador-relato-inline" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="titulo-exemplo-escolhido" class="text-xs font-bold text-blue-300 uppercase tracking-wider truncate">Texto Livre</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-editar-campos-modelo" onclick="reabrirModalCamposModelo()"
+              class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-amber-300">
+              <i class="fa-solid fa-pen-to-square mr-1"></i>Campos
             </button>
-            <button type="button" id="tab-livre" onclick="alternarModoDescricao('livre')" class="py-2.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">
-              <i class="fa-solid fa-pen-to-square mr-1"></i> Texto Livre
+            <button type="button" id="btn-trocar-modelo-visualizador" onclick="alternarListaModelos()"
+              class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-300">
+              <i class="fa-solid fa-repeat mr-1"></i>Trocar
             </button>
-          </div>
-
-          <div id="box-pre-escolha" class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-                Selecione um modelo:
-              </label>
-              <button type="button" id="btn-toggle-modelos" onclick="alternarListaModelos()" class="hidden text-xs font-bold text-blue-400 hover:text-blue-300">
-                <i class="fa-solid fa-layer-group mr-1"></i>Trocar modelo
-              </button>
-            </div>
-            <div id="grid-exemplos-botoes" class="grid grid-cols-1 gap-2.5"></div>
-          </div>
-
-          <!-- CAIXA ÚNICA LIMPA: TEXTO EDITÁVEL + MÍDIA + ENVIO -->
-          <div id="visualizador-relato-inline" class="hidden bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3.5 shadow-xl">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="min-w-0">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-blue-400">Relato</span>
-                <strong id="titulo-exemplo-escolhido" class="text-sm text-white truncate block"></strong>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" id="btn-editar-campos-modelo" onclick="reabrirModalCamposModelo()" class="hidden text-xs px-2.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 font-semibold">
-                  <i class="fa-solid fa-sliders mr-1"></i>Campos
-                </button>
-                <button type="button" onclick="copiarRelatoVisualizador()" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">
-                  <i class="fa-regular fa-copy mr-1"></i>Copiar
-                </button>
-                <button type="button" id="btn-trocar-modelo-visualizador" onclick="mostrarListaModelos()" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">
-                  <i class="fa-solid fa-rotate mr-1"></i>Modelos
-                </button>
-              </div>
-            </div>
-
-            <textarea id="texto-relato-unico" rows="6"
-              placeholder="Digite ou personalize o texto do relato aqui antes de enviar..."
-              oninput="estado.descricaoFinal = this.value"
-              class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-xl p-3.5 text-sm text-slate-100 leading-relaxed resize-y"></textarea>
-
-            <!-- Inserir Imagem: Câmera ou Galeria -->
-            <div class="border-2 border-dashed border-slate-700 rounded-xl p-3 bg-slate-900/40">
-              <input type="file" id="input-foto-camera" accept="image/*" capture="environment" class="hidden" onchange="processarImagem(event)">
-              <input type="file" id="input-foto-galeria" accept="image/*" class="hidden" onchange="processarImagem(event)">
-
-              <div id="area-sem-foto" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <div class="flex items-center gap-2.5 text-left">
-                  <i class="fa-solid fa-camera text-xl text-slate-400 shrink-0"></i>
-                  <div>
-                    <div class="text-xs font-bold text-slate-200">Evidência (opcional)</div>
-                    <div class="text-[11px] text-slate-400">Tire uma foto ou escolha da galeria</div>
-                  </div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="document.getElementById('input-foto-camera').click()"
-                    class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition">
-                    <i class="fa-solid fa-camera mr-1 text-blue-400"></i>Câmera
-                  </button>
-                  <button type="button" onclick="document.getElementById('input-foto-galeria').click()"
-                    class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition">
-                    <i class="fa-solid fa-images mr-1 text-emerald-400"></i>Galeria
-                  </button>
-                </div>
-              </div>
-
-              <div id="area-com-foto" class="hidden space-y-2 text-center">
-                <img id="preview-foto" src="" alt="Preview" class="max-h-40 mx-auto rounded-lg border border-slate-700 object-contain">
-                <div class="flex justify-center gap-2 pt-1">
-                  <button type="button" onclick="document.getElementById('input-foto-camera').click()" class="px-3 py-1.5 bg-slate-800 text-xs rounded text-slate-200">Câmera</button>
-                  <button type="button" onclick="document.getElementById('input-foto-galeria').click()" class="px-3 py-1.5 bg-slate-800 text-xs rounded text-slate-200">Galeria</button>
-                  <button type="button" onclick="removerFoto()" class="px-3 py-1.5 bg-rose-950/60 text-rose-400 border border-rose-800/50 text-xs rounded">Remover</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Botão de Envio Direto -->
-            <button type="button" id="btn-enviar-final" onclick="iniciarFluxoEnvioRelato()"
-              class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50">
-              <i class="fa-solid fa-paper-plane"></i>
-              <span id="txt-btn-enviar">Enviar Relato sem Imagem</span>
+            <button type="button" onclick="copiarRelatoVisualizador()"
+              class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-300">
+              <i class="fa-regular fa-copy"></i>
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- ========================================== -->
-      <!-- TELA DE SUCESSO                            -->
-      <!-- ========================================== -->
-      <div id="step-sucesso" class="step-hidden py-6 text-center space-y-4">
-        <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-2xl">
-          <i class="fa-solid fa-check"></i>
-        </div>
-        <div>
-          <h2 class="text-base font-bold text-white">Relato Enviado!</h2>
-          <p class="text-xs text-slate-400 mt-1">Os dados já foram gravados na aba RELATOS.</p>
-        </div>
-        <div class="flex flex-wrap justify-center gap-2.5">
-          <button type="button" onclick="resetarFormulario()" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
-            <i class="fa-solid fa-plus mr-1"></i> Registrar Novo Relato
-          </button>
-          <button type="button" onclick="abrirModalMeusRelatos()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">
-            <i class="fa-solid fa-list-ul mr-1"></i> Ver Meus Relatos
-          </button>
-        </div>
-      </div>
+        <button type="button" id="btn-toggle-modelos" onclick="mostrarListaModelos()"
+          class="hidden w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-300">
+          Ver lista de modelos novamente
+        </button>
 
-    </div>
-  </div>
+        <div class="relative">
+          <textarea id="texto-relato-unico" rows="6" placeholder="Descreva o relato com detalhes..."
+            oninput="estado.descricaoFinal=this.value; atualizarSugestoesMencaoReconhecimento(this);"
+            onblur="programarOcultarSugestoesMencaoReconhecimento(this)"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 resize-y"></textarea>
+          <div id="sugestoes-mencao-reconhecimento"
+            class="hidden absolute z-[80] left-0 right-0 top-full mt-1 max-h-52 overflow-y-auto rounded-xl border border-emerald-500/40 bg-slate-950 shadow-2xl"></div>
+        </div>
+
+        <!-- Evidência fotográfica -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2.5">
+          <div class="text-xs font-bold text-slate-300 uppercase tracking-wider">
+            <i class="fa-solid fa-camera mr-1.5 text-blue-400"></i>Evidência Fotográfica (Opcional)
+          </div>
+          <div id="area-sem-foto" class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-camera text-blue-400"></i><span>Câmera</span>
+              <input type="file" id="input-foto-camera" accept="image/*" capture="environment" onchange="processarImagem(event)" class="hidden" />
+            </label>
+            <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-image text-emerald-400"></i><span>Galeria</span>
+              <input type="file" id="input-foto-galeria" accept="image/*" onchange="processarImagem(event)" class="hidden" />
+            </label>
+          </div>
+          <div id="area-com-foto" class="hidden space-y-2">
+            <img id="preview-foto" src="" alt="Prévia da foto" class="max-h-56 w-full object-contain rounded-lg border border-slate-700 bg-black/30" />
+            <button type="button" onclick="removerFoto()" class="w-full py-2 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-700/60 text-rose-200 text-xs font-bold transition">
+              <i class="fa-solid fa-trash mr-1"></i>Remover foto
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-enviar-final" onclick="iniciarFluxoEnvioRelato()"
+          class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-lg">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span id="txt-btn-enviar">Enviar Relato sem Imagem</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PASSO SUCESSO -->
+    <section id="step-sucesso" class="step-hidden bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div class="space-y-1">
+        <h2 class="text-lg font-extrabold text-white">Relato enviado com sucesso!</h2>
+        <p class="text-xs text-slate-400">O registro já foi salvo na planilha e suas metas do mês foram atualizadas.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button type="button" onclick="resetarFormulario()"
+          class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold uppercase tracking-wider transition">
+          <i class="fa-solid fa-plus mr-1"></i>Novo Relato
+        </button>
+        <button type="button" onclick="abrirModalMural()"
+          class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 text-xs font-extrabold uppercase tracking-wider transition">
+          <i class="fa-solid fa-comments mr-1"></i>Ver no Mural
+        </button>
+      </div>
+    </section>
+  </main>
 
   <!-- ========================================== -->
-  <!-- MODAL RÁPIDO: PREENCHER DADOS DO MODELO    -->
+  <!-- MODAL: PREENCHER CAMPOS DO MODELO          -->
   <!-- ========================================== -->
-  <div id="modal-campos-modelo" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[60] flex items-center justify-center p-3">
-    <div class="bg-slate-900 border border-blue-500/40 rounded-2xl w-full max-w-md flex flex-col shadow-2xl overflow-hidden max-h-[90vh]">
+  <div id="modal-campos-modelo" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <h2 class="text-sm font-bold text-white uppercase tracking-wider truncate">Preencher Modelo</h2>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider">Preencher Modelo</h3>
           <p id="subtitulo-modal-campos-modelo" class="text-[11px] text-blue-300 truncate"></p>
         </div>
-        <button type="button" onclick="fecharModalCamposModelo(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center shrink-0">
+        <button type="button" onclick="fecharModalCamposModelo(true)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
-      <div id="corpo-modal-campos-modelo" class="p-4 space-y-3 overflow-y-auto"></div>
-
-      <div class="bg-slate-950/80 px-4 py-3 border-t border-slate-800 flex items-center gap-2">
-        <button type="button" onclick="fecharModalCamposModelo(true)"
-          class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
-          Pular e editar no texto
+      <div id="corpo-modal-campos-modelo" class="p-4 space-y-3 overflow-y-auto flex-1"></div>
+      <div class="bg-slate-950 px-4 py-3 border-t border-slate-800 flex items-center gap-2">
+        <button type="button" onclick="fecharModalCamposModelo(true)" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
+          Pular
         </button>
-        <button type="button" onclick="aplicarModalCamposModelo()"
-          class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-check"></i>
-          <span>Montar Relato</span>
+        <button type="button" onclick="aplicarModalCamposModelo()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
+          Aplicar no Texto
         </button>
       </div>
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- MODAL: ESCOLHER COLABORADOR ([Administrador]) -->
+  <!-- MODAL: ESCOLHER COLABORADOR (ADMIN)        -->
   <!-- ========================================== -->
   <div id="modal-escolher-colaborador" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3">
-    <div class="bg-slate-900 border border-amber-500/50 rounded-2xl w-full max-w-md flex flex-col shadow-2xl overflow-hidden">
-      <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-user-tie text-amber-400 text-sm"></i>
-          <div>
-            <h2 class="text-sm font-bold text-white uppercase tracking-wider">Relato de Terceiro</h2>
-            <p class="text-[11px] text-amber-300/90">Modo [Administrador]: selecione ou digite o colaborador</p>
-          </div>
-        </div>
+    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+        <h3 class="text-sm font-bold text-white uppercase tracking-wider">Enviar em nome de qual colaborador?</h3>
         <button type="button" onclick="fecharModalEscolherColaborador()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
       <div class="p-4 space-y-3.5">
         <div>
           <label for="select-colaborador-terceiro" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
@@ -713,6 +677,10 @@
     let origemInteracaoModal = "mural";
     let objetoRelatoResumoSelecionado = null;
     let contextoMeusRelatosAtual = null;
+    let sugestoesMencaoReconhecimentoAtuais = [];
+    let intervaloAtualMencaoReconhecimento = null;
+    let campoMencaoReconhecimentoAtivo = null;
+    let caixaMencaoReconhecimentoAtiva = null;
 
     function limparEspacosFront(valor) {
       return String(valor || "").replace(/\s+/g, " ").trim();
@@ -889,6 +857,7 @@
       estado.matricula = "";
       estado.acessos = [];
       estado.resumoPorUsuarioAdmin = {};
+      ocultarSugestoesMencaoReconhecimento();
       document.getElementById("badge-usuario-logado").classList.add("hidden");
       document.getElementById("usuario").value = "";
       document.getElementById("modal-login-matricula").classList.remove("hidden");
@@ -912,6 +881,180 @@
         }
       }
       return limpo;
+    }
+
+    function obterNomesPadraoParaMencao() {
+      const mapa = new Map();
+      (Array.isArray(estado.listaApelidosCadastro) ? estado.listaApelidosCadastro : []).forEach(function (item) {
+        item = item || {};
+        const nomePadrao = limparEspacosFront(item.nomePadrao || item.nomeResumido);
+        const nomeResumido = limparEspacosFront(item.nomeResumido);
+        if (!nomePadrao) return;
+        const chave = chaveSemAcentoFront(nomePadrao);
+        if (!mapa.has(chave)) mapa.set(chave, { nome: nomePadrao, apelidos: [nomePadrao, nomeResumido].filter(Boolean) });
+        else if (nomeResumido) mapa.get(chave).apelidos.push(nomeResumido);
+      });
+      return Array.from(mapa.values()).sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
+    }
+
+    function obterCaixaSugestoesMencaoReconhecimento(campo, criar) {
+      if (!campo) return null;
+      if (campo.id === "texto-relato-unico") {
+        return document.getElementById("sugestoes-mencao-reconhecimento");
+      }
+      const wrapper = campo.closest
+        ? campo.closest(".campo-mencao-reconhecimento-wrapper")
+        : campo.parentElement;
+      if (!wrapper) return null;
+      let caixa = wrapper.querySelector(".sugestoes-mencao-reconhecimento-dinamica");
+      if (!caixa && criar) {
+        caixa = document.createElement("div");
+        caixa.className = "sugestoes-mencao-reconhecimento-dinamica hidden absolute z-[80] left-0 right-0 top-full mt-1 max-h-52 overflow-y-auto rounded-xl border border-emerald-500/40 bg-slate-950 shadow-2xl";
+        wrapper.appendChild(caixa);
+      }
+      return caixa;
+    }
+
+    function programarOcultarSugestoesMencaoReconhecimento(campo) {
+      setTimeout(function () {
+        if (campo && campoMencaoReconhecimentoAtivo && campoMencaoReconhecimentoAtivo !== campo) return;
+        const caixa = caixaMencaoReconhecimentoAtiva;
+        const foco = document.activeElement;
+        if (foco && (foco === campo || (caixa && caixa.contains(foco)))) return;
+        ocultarSugestoesMencaoReconhecimento();
+      }, 180);
+    }
+
+    function ocultarSugestoesMencaoReconhecimento() {
+      const caixas = document.querySelectorAll(
+        "#sugestoes-mencao-reconhecimento, .sugestoes-mencao-reconhecimento-dinamica"
+      );
+      caixas.forEach(function (caixa) {
+        caixa.classList.add("hidden");
+        caixa.innerHTML = "";
+      });
+      sugestoesMencaoReconhecimentoAtuais = [];
+      intervaloAtualMencaoReconhecimento = null;
+      campoMencaoReconhecimentoAtivo = null;
+      caixaMencaoReconhecimentoAtiva = null;
+    }
+
+    function atualizarSugestoesMencaoReconhecimento(campo) {
+      campo = campo || document.getElementById("texto-relato-unico");
+      if (!campo) return;
+      const caixa = obterCaixaSugestoesMencaoReconhecimento(campo, true);
+      if (!caixa) return;
+      if (String(estado.tipo || "").toUpperCase() !== "RECONHECIMENTO") {
+        ocultarSugestoesMencaoReconhecimento();
+        return;
+      }
+
+      const valorCampo = String(campo.value || "");
+      const cursor = typeof campo.selectionStart === "number" ? campo.selectionStart : valorCampo.length;
+      const antes = valorCampo.slice(0, cursor);
+      const separadores = [antes.lastIndexOf(" "), antes.lastIndexOf("\n"), antes.lastIndexOf("\t")];
+      const inicioTrecho = Math.max.apply(null, separadores) + 1;
+      const trecho = antes.slice(inicioTrecho);
+      const termo = trecho.replace(/^@/, "").replace(/^[^A-Za-zÀ-ÿ0-9]+/, "").replace(/[^A-Za-zÀ-ÿ0-9._-]+$/, "");
+
+      if (termo.length < 2) {
+        caixa.classList.add("hidden");
+        caixa.innerHTML = "";
+        if (caixaMencaoReconhecimentoAtiva === caixa) {
+          sugestoesMencaoReconhecimentoAtuais = [];
+          intervaloAtualMencaoReconhecimento = null;
+          campoMencaoReconhecimentoAtivo = null;
+          caixaMencaoReconhecimentoAtiva = null;
+        }
+        return;
+      }
+
+      const chaveBusca = chaveSemAcentoFront(termo);
+      const nomes = obterNomesPadraoParaMencao();
+      const encontrados = nomes.filter(function (item) {
+        return item.apelidos.some(function (apelido) {
+          return chaveSemAcentoFront(apelido).startsWith(chaveBusca);
+        }) || chaveSemAcentoFront(item.nome).startsWith(chaveBusca);
+      }).slice(0, 12);
+
+      if (!encontrados.length) {
+        caixa.classList.add("hidden");
+        caixa.innerHTML = "";
+        if (caixaMencaoReconhecimentoAtiva === caixa) {
+          sugestoesMencaoReconhecimentoAtuais = [];
+          intervaloAtualMencaoReconhecimento = null;
+          campoMencaoReconhecimentoAtivo = null;
+          caixaMencaoReconhecimentoAtiva = null;
+        }
+        return;
+      }
+
+      document.querySelectorAll(
+        "#sugestoes-mencao-reconhecimento, .sugestoes-mencao-reconhecimento-dinamica"
+      ).forEach(function (outraCaixa) {
+        if (outraCaixa !== caixa) {
+          outraCaixa.classList.add("hidden");
+          outraCaixa.innerHTML = "";
+        }
+      });
+
+      intervaloAtualMencaoReconhecimento = { inicio: inicioTrecho, fim: cursor };
+      sugestoesMencaoReconhecimentoAtuais = encontrados;
+      campoMencaoReconhecimentoAtivo = campo;
+      caixaMencaoReconhecimentoAtiva = caixa;
+      caixa.innerHTML = `<div class="px-3 py-2 border-b border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-500"><i class="fa-solid fa-at mr-1 text-emerald-400"></i>Selecione o colaborador para mencionar</div>` +
+        encontrados.map(function (item, indice) {
+          return `<button type="button" onmousedown="event.preventDefault()" onclick="selecionarMencaoReconhecimento(${indice})" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-emerald-500/10 border-b border-slate-800/70 last:border-b-0 transition">
+            <span class="min-w-0"><span class="block text-xs font-semibold text-slate-100">${escaparHtmlRelato(item.nome)}</span><span class="block text-[10px] text-slate-500">Inserir @${escaparHtmlRelato(item.nome.replace(/\s+/g, "_"))}</span></span>
+            <i class="fa-solid fa-plus text-emerald-400 text-xs"></i>
+          </button>`;
+        }).join("");
+      caixa.classList.remove("hidden");
+    }
+
+    function selecionarMencaoReconhecimento(indice) {
+      const campo = campoMencaoReconhecimentoAtivo;
+      const item = sugestoesMencaoReconhecimentoAtuais[indice];
+      const intervalo = intervaloAtualMencaoReconhecimento;
+      if (!campo || !item || !intervalo) return;
+
+      const valor = String(campo.value || "");
+      const cursorFim = typeof campo.selectionEnd === "number" ? campo.selectionEnd : intervalo.fim;
+      const prefixo = valor.slice(0, intervalo.inicio);
+      const sufixo = valor.slice(cursorFim);
+      const nomeToken = item.nome
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      const token = "@" + nomeToken;
+      const novoValor = prefixo + token + " " + sufixo;
+
+      campo.value = novoValor;
+      if (campo.id === "texto-relato-unico") {
+        estado.descricaoFinal = novoValor;
+      } else if (campo.id && campo.id.indexOf("mc_") === 0) {
+        const chaveCampo = campo.id.substring(3);
+        estado.valoresChaves[chaveCampo] = novoValor;
+      }
+
+      const novaPosicao = (prefixo + token + " ").length;
+      ocultarSugestoesMencaoReconhecimento();
+      campo.focus();
+      if (typeof campo.setSelectionRange === "function") {
+        campo.setSelectionRange(novaPosicao, novaPosicao);
+      }
+    }
+
+    function extrairMencoesReconhecimento(texto) {
+      const resultado = [];
+      const vistos = new Set();
+      const regex = /@([A-Za-zÀ-ÿ0-9]+(?:[_-][A-Za-zÀ-ÿ0-9]+)*)/g;
+      let correspondencia;
+      while ((correspondencia = regex.exec(String(texto || ""))) !== null) {
+        const nome = limparEspacosFront(correspondencia[1].replace(/[_-]+/g, " "));
+        const chave = chaveSemAcentoFront(nome);
+        if (nome && !vistos.has(chave)) { vistos.add(chave); resultado.push(nome); }
+      }
+      return resultado;
     }
 
     function obterNomeUsuarioBase(valor) {
@@ -1067,9 +1210,6 @@
       if (badgeTotal) badgeTotal.innerText = estado.resumoMes.relatos.length;
     }
 
-    // ============================================================
-    // ABAS DO ADMINISTRADOR, FAROL E MEUS RELATOS
-    // ============================================================
     function alternarAbaAdmin(aba) {
       abaAtualAdmin = aba;
       const farol = document.getElementById("conteudo-tab-admin-farol");
@@ -1442,9 +1582,6 @@
 
     function fecharModalMeusRelatos() { document.getElementById("modal-meus-relatos").classList.add("hidden"); }
 
-    // ============================================================
-    // MODELOS, MODAL RÁPIDO DE CAMPOS E CAIXA ÚNICA
-    // ============================================================
     function obterModelosDoTipoAtual() {
       return (PADRAO_RELATOS || []).filter(item => normalizarChaveUsuario(item.tipo) === normalizarChaveUsuario(estado.tipo));
     }
@@ -1733,8 +1870,13 @@
         ${campos.map(c => `
           <div>
             <label for="mc_${c.id}" class="block text-xs font-semibold text-slate-400 mb-1">${escaparHtmlRelato(c.label)}</label>
-            <input type="text" id="mc_${c.id}" value="${escaparHtmlRelato(estado.valoresChaves[c.id] || "")}" placeholder="Informe ${escaparHtmlRelato(c.label.toLowerCase())}..."
-              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-400">
+            <div class="campo-mencao-reconhecimento-wrapper relative">
+              <input type="text" id="mc_${c.id}" value="${escaparHtmlRelato(estado.valoresChaves[c.id] || "")}" placeholder="Informe ${escaparHtmlRelato(c.label.toLowerCase())}..."
+                oninput="atualizarSugestoesMencaoReconhecimento(this)"
+                onblur="programarOcultarSugestoesMencaoReconhecimento(this)"
+                autocomplete="off"
+                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+            </div>
           </div>
         `).join("")}
       `;
@@ -1926,6 +2068,7 @@
 
     function selecionarTipo(tipo) {
       estado.tipo = tipo;
+      ocultarSugestoesMencaoReconhecimento();
       estado.local = tipo === "RECONHECIMENTO" ? "GERAL" : "";
       estado.indiceExemploSelecionado = 0;
       if (tipo === "RECONHECIMENTO") { configurarTelaPasso3(); irParaPasso(3); }
@@ -2014,33 +2157,82 @@
 
     function enviarRelatoFinal(colaboradorDestino) {
       const colabEnvio = obterNomeUsuarioBase(colaboradorDestino || estado.colaborador || "");
-      document.getElementById("loader").classList.remove("hidden");
-      document.getElementById("btn-enviar-final").disabled = true;
+      const tipoEnvio = String(estado.tipo || "").trim();
+      const descricaoEnvio = String(estado.descricaoFinal || document.getElementById("texto-relato-unico").value || "").trim();
+      const mencoes = tipoEnvio.toUpperCase() === "RECONHECIMENTO" ? extrairMencoesReconhecimento(descricaoEnvio) : [];
+      const botaoEnviar = document.getElementById("btn-enviar-final");
+      const loader = document.getElementById("loader");
+      const textoLoader = document.getElementById("texto-loader");
+
+      loader.classList.remove("hidden");
+      if (botaoEnviar) botaoEnviar.disabled = true;
+      if (textoLoader) textoLoader.innerText = "Salvando na Planilha...";
+
+      function concluirEnvioComSucesso(resposta, avisoMencoes) {
+        loader.classList.add("hidden");
+        if (textoLoader) textoLoader.innerText = "Salvando na Planilha...";
+        if (botaoEnviar) botaoEnviar.disabled = false;
+        const nomeSalvo = (resposta && resposta.colaboradorSalvo) || colabEnvio;
+        delete estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(colabEnvio)];
+        delete estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(nomeSalvo)];
+        ocultarSugestoesMencaoReconhecimento();
+        irParaPasso("sucesso");
+        carregarResumoMes();
+        atualizarBadgeNotificacoesHeader();
+        if (avisoMencoes) alert("Relato salvo com sucesso, mas houve um problema ao notificar os reconhecidos: " + avisoMencoes);
+      }
 
       google.script.run
         .withSuccessHandler(function (resposta) {
-          document.getElementById("loader").classList.add("hidden");
-          document.getElementById("btn-enviar-final").disabled = false;
-          if (resposta.status === "sucesso") {
+          if (resposta && resposta.status === "sucesso") {
             const nomeSalvo = resposta.colaboradorSalvo || colabEnvio;
-            delete estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(colabEnvio)];
-            delete estado.resumoPorUsuarioAdmin[chaveSemAcentoFront(nomeSalvo)];
-            irParaPasso("sucesso");
-            carregarResumoMes();
+            if (tipoEnvio.toUpperCase() === "RECONHECIMENTO" && mencoes.length) {
+              if (textoLoader) textoLoader.innerText = "Enviando notificações aos reconhecidos...";
+              const payloadMencoes = {
+                tipo: tipoEnvio,
+                colaborador: nomeSalvo,
+                autorPublicacao: obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador),
+                local: estado.local || "GERAL",
+                descricao: descricaoEnvio,
+                mencoes: mencoes,
+                linhaRelato: resposta.linhaRelato || resposta.linha || resposta.rowNumber || "",
+                idRelato: resposta.idRelato || ""
+              };
+              google.script.run
+                .withSuccessHandler(function (retornoMencoes) {
+                  let aviso = "";
+                  if (!retornoMencoes || retornoMencoes.status !== "sucesso") {
+                    aviso = (retornoMencoes && retornoMencoes.mensagem) || "não foi possível concluir o envio das notificações.";
+                  } else if (Number(retornoMencoes.naoEncontrados || 0) > 0) {
+                    aviso = (retornoMencoes.naoEncontrados + " menção(ões) não foram reconhecidas na aba apelidosCadastro.");
+                  }
+                  concluirEnvioComSucesso(resposta, aviso);
+                })
+                .withFailureHandler(function (erroMencoes) {
+                  concluirEnvioComSucesso(resposta, erroMencoes && erroMencoes.message ? erroMencoes.message : String(erroMencoes || "falha de comunicação"));
+                })
+                .registrarMencoesReconhecimento(payloadMencoes);
+            } else {
+              concluirEnvioComSucesso(resposta, "");
+            }
           } else {
-            alert(resposta.mensagem);
+            loader.classList.add("hidden");
+            if (botaoEnviar) botaoEnviar.disabled = false;
+            if (textoLoader) textoLoader.innerText = "Salvando na Planilha...";
+            alert((resposta && resposta.mensagem) || "Não foi possível salvar o relato.");
           }
         })
         .withFailureHandler(function (erro) {
-          document.getElementById("loader").classList.add("hidden");
-          document.getElementById("btn-enviar-final").disabled = false;
-          alert("Erro de comunicação com o servidor: " + erro.message);
+          loader.classList.add("hidden");
+          if (botaoEnviar) botaoEnviar.disabled = false;
+          if (textoLoader) textoLoader.innerText = "Salvando na Planilha...";
+          alert("Erro de comunicação com o servidor: " + (erro && erro.message ? erro.message : erro));
         })
         .salvarRelato({
           colaborador: colabEnvio,
-          tipo: estado.tipo,
+          tipo: tipoEnvio,
           local: estado.local,
-          descricao: estado.descricaoFinal,
+          descricao: descricaoEnvio,
           imagemBase64: estado.imagemBase64
         });
     }
@@ -2051,15 +2243,13 @@
       estado.local = "";
       estado.descricaoFinal = "";
       estado.valoresChaves = {};
+      ocultarSugestoesMencaoReconhecimento();
       document.getElementById("texto-relato-unico").value = "";
       removerFoto();
       irParaPasso(1);
       carregarResumoMes();
     }
 
-    // ============================================================
-    // MURAL SOCIAL DE SEGURANÇA + NOTIFICAÇÕES
-    // ============================================================
     function atualizarBadgeNotificacoesHeader() {
       if (!estado.colaboradorLogado) return;
       const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
@@ -2083,34 +2273,90 @@
     }
 
     function carregarAtividadesNotificacoesMural(usuarioAtual, callback) {
+      let atividadesExistentes = [];
+      let mencoesRecebidas = [];
+      let naoLidasExistentes = 0;
+      let naoLidasMencoes = 0;
+      let concluidas = 0;
+      let finalizado = false;
+
+      function concluirCarregamento() {
+        concluidas++;
+        if (concluidas < 2 || finalizado) return;
+        finalizado = true;
+        cacheAtividadesMural = atividadesExistentes.concat(mencoesRecebidas);
+        totalAtividadesNaoLidasMural = naoLidasExistentes + naoLidasMencoes;
+        atualizarBadgesNotificacao();
+        if (abaAtualMural === "notificacoes") {
+          renderizarNotificacoesMural();
+          marcarAtividadesMuralComoLidas();
+        }
+        if (typeof callback === "function") callback();
+      }
+
       google.script.run.withSuccessHandler(function (res) {
         if (res && res.status === "sucesso") {
-          cacheAtividadesMural = Array.isArray(res.atividades) ? res.atividades : (Array.isArray(res.notificacoes) ? res.notificacoes : []);
-          totalAtividadesNaoLidasMural = Number(res.naoLidas !== undefined ? res.naoLidas : (res.totalNaoLidas !== undefined ? res.totalNaoLidas : 0)) || 0;
-        } else { cacheAtividadesMural = []; totalAtividadesNaoLidasMural = 0; }
-        atualizarBadgesNotificacao();
-        if (abaAtualMural === "notificacoes") { renderizarNotificacoesMural(); marcarAtividadesMuralComoLidas(); }
-        if (typeof callback === "function") callback();
-      }).withFailureHandler(function () {
-        cacheAtividadesMural = []; totalAtividadesNaoLidasMural = 0; atualizarBadgesNotificacao();
-        if (abaAtualMural === "notificacoes") renderizarNotificacoesMural();
-        if (typeof callback === "function") callback();
-      }).listarNotificacoesAtividadeMural(usuarioAtual);
+          atividadesExistentes = Array.isArray(res.atividades) ? res.atividades : (Array.isArray(res.notificacoes) ? res.notificacoes : []);
+          naoLidasExistentes = Number(res.naoLidas !== undefined ? res.naoLidas : (res.totalNaoLidas !== undefined ? res.totalNaoLidas : 0)) || 0;
+        }
+        concluirCarregamento();
+      }).withFailureHandler(function () { concluirCarregamento(); }).listarNotificacoesAtividadeMural(usuarioAtual);
+
+      google.script.run.withSuccessHandler(function (res) {
+        if (res && res.status === "sucesso") {
+          const lista = Array.isArray(res.atividades) ? res.atividades : (Array.isArray(res.notificacoes) ? res.notificacoes : []);
+          mencoesRecebidas = lista.map(function (n) {
+            return {
+              idNotificacao: n.idNotificacao || n.idInteracao || "",
+              idInteracao: n.idNotificacao || n.idInteracao || "",
+              idRelato: n.idRelato || "",
+              linhaRelato: n.linhaRelato || n.linha || "",
+              tipo: "MENCAO_RECONHECIMENTO",
+              ator: n.autorPublicacao || n.ator || n.autor || "Um colaborador",
+              colaboradorRelato: n.colaboradorRelato || "",
+              comentario: n.descricao || n.comentario || "",
+              descricao: n.descricao || "",
+              dataHora: n.dataHora || "",
+              lida: n.lida === true || String(n.lida).toUpperCase() === "TRUE",
+              origemMencao: true
+            };
+          });
+          naoLidasMencoes = Number(res.naoLidas !== undefined ? res.naoLidas : (res.totalNaoLidas !== undefined ? res.totalNaoLidas : mencoesRecebidas.filter(n => !n.lida).length)) || 0;
+        }
+        concluirCarregamento();
+      }).withFailureHandler(function () { concluirCarregamento(); }).listarNotificacoesMencoesReconhecimento(usuarioAtual);
     }
 
     function marcarAtividadesMuralComoLidas() {
-      const ids = (cacheAtividadesMural || []).filter(n => !n.lida && n.idInteracao).map(n => n.idInteracao);
-      if (!ids.length) return;
       const usuarioAtual = obterNomeUsuarioBase(estado.colaboradorLogado || estado.colaborador);
-      google.script.run.withSuccessHandler(function (res) {
-        if (res && res.status === "sucesso") {
-          const idsLidos = new Set(ids);
-          cacheAtividadesMural.forEach(n => { if (idsLidos.has(n.idInteracao)) n.lida = true; });
-          totalAtividadesNaoLidasMural = Math.max(0, Number(res.naoLidasRestantes || 0));
-          atualizarBadgesNotificacao();
-          renderizarNotificacoesMural();
-        }
-      }).withFailureHandler(function () {}).marcarNotificacoesAtividadeMuralComoLidas({ ids, usuario: usuarioAtual });
+      const idsExistentes = (cacheAtividadesMural || []).filter(n => !n.lida && !n.origemMencao && n.idInteracao).map(n => n.idInteracao);
+      const idsMencoes = (cacheAtividadesMural || []).filter(n => !n.lida && n.origemMencao && (n.idNotificacao || n.idInteracao)).map(n => n.idNotificacao || n.idInteracao);
+
+      function atualizarContagemLocal() {
+        totalAtividadesNaoLidasMural = (cacheAtividadesMural || []).filter(n => !n.lida).length;
+        atualizarBadgesNotificacao();
+        renderizarNotificacoesMural();
+      }
+
+      if (idsExistentes.length) {
+        google.script.run.withSuccessHandler(function (res) {
+          if (res && res.status === "sucesso") {
+            const idsLidos = new Set(idsExistentes);
+            cacheAtividadesMural.forEach(n => { if (!n.origemMencao && idsLidos.has(n.idInteracao)) n.lida = true; });
+            atualizarContagemLocal();
+          }
+        }).withFailureHandler(function () {}).marcarNotificacoesAtividadeMuralComoLidas({ ids: idsExistentes, usuario: usuarioAtual });
+      }
+
+      if (idsMencoes.length) {
+        google.script.run.withSuccessHandler(function (res) {
+          if (res && res.status === "sucesso") {
+            const idsLidos = new Set(idsMencoes);
+            cacheAtividadesMural.forEach(n => { if (n.origemMencao && idsLidos.has(n.idNotificacao || n.idInteracao)) n.lida = true; });
+            atualizarContagemLocal();
+          }
+        }).withFailureHandler(function () {}).marcarNotificacoesMencoesReconhecimentoComoLidas({ ids: idsMencoes, usuario: usuarioAtual });
+      }
     }
 
     function abrirModalMural() { document.getElementById("modal-mural-seguranca").classList.remove("hidden"); alternarAbaMural("feed"); carregarFeedMural(); }
@@ -2175,6 +2421,27 @@
       return !!usuarioAtual && !!autorPost && chaveSemAcentoFront(usuarioAtual) === chaveSemAcentoFront(autorPost);
     }
 
+    function renderizarDescricaoPostMural(post) {
+      const descricao = String(post && post.descricao || "");
+      if (String(post && post.tipo || "").trim().toUpperCase() !== "RECONHECIMENTO") {
+        return escaparHtmlRelato(descricao);
+      }
+      const regex = /(^|[\s.,;:!?()[\]{}])@([A-Za-zÀ-ÿ0-9]+(?:[_-][A-Za-zÀ-ÿ0-9]+)*)/g;
+      let resultado = "";
+      let ultimaPosicao = 0;
+      let correspondencia;
+
+      while ((correspondencia = regex.exec(descricao)) !== null) {
+        resultado += escaparHtmlRelato(descricao.slice(ultimaPosicao, correspondencia.index));
+        resultado += escaparHtmlRelato(correspondencia[1]);
+        const nomeExibicao = limparEspacosFront(correspondencia[2].replace(/[_-]+/g, " "));
+        resultado += '<strong class="font-extrabold text-emerald-300">' + escaparHtmlRelato(nomeExibicao) + '</strong>';
+        ultimaPosicao = regex.lastIndex;
+      }
+      resultado += escaparHtmlRelato(descricao.slice(ultimaPosicao));
+      return resultado;
+    }
+
     function renderizarFeedMural() {
       const container = document.getElementById("feed-mural-container");
       if (!container) return;
@@ -2236,7 +2503,7 @@
               <span class="text-[10px] text-slate-500">${p.editadoEm ? `Editado em ${escaparHtmlRelato(p.editadoEm)}` : ""}</span>
               ${editarHtml}
             </div>
-            <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words">${escaparHtmlRelato(p.descricao)}</p>
+            <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words">${renderizarDescricaoPostMural(p)}</p>
             ${fotoHtml}
             <div class="pt-2.5 border-t border-slate-800/80 flex items-center gap-2 flex-wrap">
               <div class="flex items-center gap-1.5 shrink-0">
@@ -2420,13 +2687,16 @@
       if (atividades.length) {
         html += `<section class="space-y-3 ${pendentes.length ? "pt-3 border-t border-slate-800" : ""}"><h3 class="text-[11px] font-extrabold uppercase tracking-wider text-blue-300"><i class="fa-solid fa-bell mr-1.5"></i>Atividades nos seus relatos</h3>` +
           atividades.map((n, idx) => {
-            const ehCurtida = ["CURTIDA", "LIKE"].includes(String(n.tipo || n.acao || "").toUpperCase());
+            const tipoAtividade = String(n.tipo || n.acao || "").toUpperCase();
+            const ehCurtida = ["CURTIDA", "LIKE"].includes(tipoAtividade);
+            const ehMencao = n.origemMencao || tipoAtividade === "MENCAO_RECONHECIMENTO";
             const ator = n.ator || n.usuario || n.colaborador || "Um colaborador";
             const comentario = n.comentario || n.texto || n.descricao || "";
+            const mensagemAtividade = ehMencao ? "mencionou você em um reconhecimento." : (ehCurtida ? "curtiu um relato seu." : "comentou em um relato seu.");
             return `
               <div class="${!n.lida ? "border-blue-500/40 bg-blue-950/15" : "border-slate-800 bg-slate-950/80"} border rounded-xl p-3.5 space-y-2">
-                <div class="text-xs font-semibold text-slate-100"><span class="text-blue-300">${escaparHtmlRelato(ator)}</span> ${ehCurtida ? "curtiu um relato seu." : "comentou em um relato seu."}</div>
-                ${!ehCurtida && comentario ? `<div class="bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-300">${escaparHtmlRelato(comentario)}</div>` : ""}
+                <div class="text-xs font-semibold text-slate-100"><span class="text-blue-300">${escaparHtmlRelato(ator)}</span> ${mensagemAtividade}</div>
+                ${comentario ? `<div class="bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-300">${escaparHtmlRelato(comentario.length > 220 ? comentario.slice(0, 220) + "…" : comentario)}</div>` : ""}
                 <button type="button" onclick="abrirRelatoDaNotificacaoMural(${idx})" class="text-[10px] font-bold text-blue-300 hover:text-blue-200"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Ver relato no mural</button>
               </div>`;
           }).join("") + `</section>`;
@@ -2438,8 +2708,16 @@
       const notificacao = cacheAtividadesMural[idx];
       if (!notificacao) return;
       const idRelato = String(notificacao.idRelato || "").trim();
+      const linhaRelato = String(notificacao.linhaRelato || "").trim();
       alternarAbaMural("feed");
-      const indice = cachePostsMural.findIndex(p => String(p.idRelato || "").trim() === idRelato);
+      const indice = cachePostsMural.findIndex(p => {
+        const ids = [p.idRelato, p.id, p.identificador, p.rowNumber, p.linhaRelato, p.linhaPlanilha, p.numeroLinha, p.numeroLinhaPlanilha].map(v => String(v || "").trim());
+        const correspondeId = idRelato && ids.includes(idRelato);
+        const correspondeLinha = linhaRelato && ids.some(function (valor) {
+          return valor === linhaRelato || valor.endsWith("-" + linhaRelato) || valor.endsWith("_" + linhaRelato);
+        });
+        return !!(correspondeId || correspondeLinha);
+      });
       if (indice >= 0) {
         setTimeout(() => {
           const card = document.querySelector('#feed-mural-container [data-mural-post="' + indice + '"]');
